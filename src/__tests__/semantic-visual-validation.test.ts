@@ -307,3 +307,251 @@ describe('validateGeneratedArtifacts', () => {
     ).rejects.toMatchObject({ code: 'E_VISUAL_REGRESSION' });
   });
 });
+
+// ---------------------------------------------------------------------------
+// G1-REVIEW-04 — render-path binding and dynamic-color fallbacks.
+// ---------------------------------------------------------------------------
+
+describe('G1-REVIEW-04 Finding 1: SVG extraction is bound to the render path', () => {
+  it('an unused matching SVG cannot validate a component that renders different content', async () => {
+    // The file contains the *correct* circle SVG, but it is defined in a helper
+    // that the exported component never returns. The exported component renders
+    // a square. A textual hunter would match the circle and pass; render-path
+    // binding must extract the square (so the regression is caught).
+    const source = `const CorrectIcon = () => (
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#3b82f6" /></svg>
+);
+
+export const Circle = () => (
+  <svg viewBox="0 0 24 24"><rect x="0" y="0" width="24" height="24" fill="#3b82f6" /></svg>
+);`;
+    const result = await extract(source, 'react');
+    expect(result.kind).toBe('svg');
+    if (result.kind !== 'svg') return;
+    expect(result.svg).toContain('<rect');
+    expect(result.svg).not.toContain('<circle');
+  });
+
+  it('end-to-end: an unused matching SVG does not rescue a wrong rendered square', async () => {
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'svger-rp-'));
+    const sourcePath = path.join(dir, 'Circle.svg');
+    await fs.writeFile(sourcePath, SOURCE_SVG, 'utf8');
+    const component = `const Correct = () => (
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#3b82f6" /></svg>
+);
+export const Circle = () => (
+  <svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#000" /></svg>
+);`;
+    const colorPresence = jest.fn(async (before: string, after: string) => {
+      const ok = before.includes('#3b82f6') && after.includes('#3b82f6');
+      return { passed: ok, message: 'compared', mismatchPercent: ok ? 0 : 100 };
+    });
+    try {
+      await expect(
+        validateGeneratedArtifacts(
+          [
+            {
+              name: 'Circle',
+              source: sourcePath,
+              content: component,
+              framework: 'react',
+              typescript: true,
+              extension: 'tsx',
+            },
+          ],
+          { compare: colorPresence }
+        )
+      ).rejects.toMatchObject({ code: 'E_VISUAL_REGRESSION' });
+    } finally {
+      await fs.rm(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('G1-REVIEW-04 Finding 2: dynamic color fallbacks are preserved', () => {
+  it('resolves a literal fill fallback exactly (never drops the color)', async () => {
+    const source = `export const C = ({ fill }: any) => (
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill={fill || "#3b82f6"} /></svg>
+);`;
+    const result = await extract(source, 'react');
+    expect(result.kind).toBe('svg');
+    if (result.kind !== 'svg') return;
+    expect(result.svg).toContain('fill="#3b82f6"');
+  });
+
+  it('resolves a chained color fallback to its terminal literal', async () => {
+    const source = `export const C = ({ color, fill }: any) => (
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill={color || fill || "#3b82f6"} /></svg>
+);`;
+    const result = await extract(source, 'react');
+    expect(result.kind).toBe('svg');
+    if (result.kind !== 'svg') return;
+    expect(result.svg).toContain('fill="#3b82f6"');
+  });
+
+  it('classifies a non-literal color fallback as unsupported', async () => {
+    const source = `export const C = ({ fill, theme }: any) => (
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill={fill || theme.primary} /></svg>
+);`;
+    const result = await extract(source, 'react');
+    expect(result.kind).toBe('unsupported');
+  });
+
+  it('detects a changed default fill via comparison', async () => {
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'svger-fill-'));
+    const sourcePath = path.join(dir, 'Circle.svg');
+    await fs.writeFile(sourcePath, SOURCE_SVG, 'utf8');
+    // Default fill changed from #3b82f6 to #000: the extracted color differs.
+    const component = `export const C = ({ fill }: any) => (
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill={fill || "#000000"} /></svg>
+);`;
+    const colorPresence = jest.fn(async (before: string, after: string) => {
+      const ok = before.includes('#3b82f6') && after.includes('#3b82f6');
+      return { passed: ok, message: 'compared', mismatchPercent: ok ? 0 : 100 };
+    });
+    try {
+      await expect(
+        validateGeneratedArtifacts(
+          [
+            {
+              name: 'Circle',
+              source: sourcePath,
+              content: component,
+              framework: 'react',
+              typescript: true,
+              extension: 'tsx',
+            },
+          ],
+          { compare: colorPresence }
+        )
+      ).rejects.toMatchObject({ code: 'E_VISUAL_REGRESSION' });
+      // The extracted "after" must carry the changed color, not the original.
+      const [, after] = colorPresence.mock.calls[0];
+      expect(after).toContain('#000000');
+      expect(after).not.toContain('#3b82f6');
+    } finally {
+      await fs.rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('classifies a changed-but-unresolvable default fill as E_VALIDATION_UNSUPPORTED', async () => {
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'svger-fill2-'));
+    const sourcePath = path.join(dir, 'Circle.svg');
+    await fs.writeFile(sourcePath, SOURCE_SVG, 'utf8');
+    const component = `export const C = ({ fill, palette }: any) => (
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill={fill || palette.primary} /></svg>
+);`;
+    try {
+      await expect(
+        validateGeneratedArtifacts(
+          [
+            {
+              name: 'Circle',
+              source: sourcePath,
+              content: component,
+              framework: 'react',
+              typescript: true,
+              extension: 'tsx',
+            },
+          ],
+          {
+            compare: jest.fn(async () => ({
+              passed: true,
+              message: 'ok',
+              mismatchPercent: 0,
+            })),
+          }
+        )
+      ).rejects.toMatchObject({ code: 'E_VALIDATION_UNSUPPORTED' });
+    } finally {
+      await fs.rm(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('G1-REVIEW-04 Evidence 2: component that stopped rendering SVG', () => {
+  it('fails closed instead of silently excluding a non-SVG component when a sibling validates', async () => {
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'svger-nosvg-'));
+    const sourcePath = path.join(dir, 'Circle.svg');
+    await fs.writeFile(sourcePath, SOURCE_SVG, 'utf8');
+    const faithful = `export const Circle = () => (
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#3b82f6" /></svg>
+);`;
+    const stoppedRenderingSvg = `export const Broken = () => <div>no svg here</div>;`;
+    const passing = jest.fn(async () => ({
+      passed: true,
+      message: 'ok',
+      mismatchPercent: 0,
+    }));
+    try {
+      await expect(
+        validateGeneratedArtifacts(
+          [
+            {
+              name: 'Circle',
+              source: sourcePath,
+              content: faithful,
+              framework: 'react',
+              typescript: true,
+              extension: 'tsx',
+            },
+            {
+              name: 'Broken',
+              source: sourcePath,
+              content: stoppedRenderingSvg,
+              framework: 'react',
+              typescript: true,
+              extension: 'tsx',
+            },
+          ],
+          { compare: passing }
+        )
+      ).rejects.toMatchObject({ code: 'E_VALIDATION_UNSUPPORTED' });
+    } finally {
+      await fs.rm(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('G1-REVIEW-04 Evidence 4: default (no-flag) generation is unchanged', () => {
+  it('the no-flag component propagates a changed default fill (regression is visible)', async () => {
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'svger-nf-'));
+    const sourcePath = path.join(dir, 'Circle.svg');
+    await fs.writeFile(sourcePath, SOURCE_SVG, 'utf8');
+    // Shape of the generator output: the source fill is a default that props
+    // may override. A changed default fill changes the rendered output.
+    const original = `export const Circle = (props: any) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill={props.fill || "#3b82f6"} {...props}>
+    <circle cx="12" cy="12" r="9" fill={props.fill || "#3b82f6"} />
+  </svg>
+);`;
+    const changedDefault = original.split('#3b82f6').join('#000000');
+    const colorPresence = jest.fn(async (before: string, after: string) => {
+      const ok = before.includes('#3b82f6') === after.includes('#3b82f6');
+      return { passed: ok, message: 'compared', mismatchPercent: ok ? 0 : 100 };
+    });
+    const artifact = (content: string): ValidationArtifact => ({
+      name: 'Circle',
+      source: sourcePath,
+      content,
+      framework: 'react',
+      typescript: true,
+      extension: 'tsx',
+    });
+    try {
+      // Faithful default passes.
+      const ok = await validateGeneratedArtifacts([artifact(original)], {
+        compare: colorPresence,
+      });
+      expect(ok.compared).toBe(1);
+      // Changed default fill is detected as a regression, not dropped.
+      await expect(
+        validateGeneratedArtifacts([artifact(changedDefault)], {
+          compare: colorPresence,
+        })
+      ).rejects.toMatchObject({ code: 'E_VISUAL_REGRESSION' });
+    } finally {
+      await fs.rm(dir, { recursive: true, force: true });
+    }
+  });
+});

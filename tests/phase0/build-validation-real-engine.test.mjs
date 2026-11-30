@@ -118,14 +118,29 @@ async function snapshot(directory) {
   await fs.writeFile(path.join(sourceDir, 'logo.svg'), SOURCE_SVG);
 
   // The compiler constructs a fresh template engine per build, so patch the
-  // shared prototype to yield a visibly different SVG (wrong geometry/colors);
-  // the real engine must then flag a regression.
+  // shared prototype to emit a *valid component* that renders a visibly
+  // different SVG (wrong geometry/colors); the real engine must then flag a
+  // regression.
   const { FrameworkTemplateEngine } = await import(
     '../../dist/core/framework-templates.js'
   );
   const realGenerate = FrameworkTemplateEngine.prototype.generateComponent;
-  FrameworkTemplateEngine.prototype.generateComponent = () =>
-    `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><rect width="48" height="48" fill="#000"/></svg>`;
+  FrameworkTemplateEngine.prototype.generateComponent = options =>
+    `import React from "react";
+
+const ${options.componentName} = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="48"
+    height="48"
+    viewBox="0 0 48 48"
+  >
+    <rect width="48" height="48" fill="#000000" />
+  </svg>
+);
+
+export default ${options.componentName};
+`;
 
   const compiler = await createSVGCompiler({ cwd: fixture });
   let report;

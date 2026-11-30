@@ -38,13 +38,26 @@ than scraping the first `<svg>` tag it finds). Each framework has a dedicated ex
 colour, dimension, and visibility bindings are preserved where they can be resolved from the
 component's render context.
 
-- A component that does not render an SVG root (barrel/index re-exports, HOCs, non-renderable
-  modules) is excluded from comparison. An empty source selection under `--validate` fails closed.
-- When a framework expression cannot be resolved structurally (for example a geometry or colour
-  binding derived from an unknown variable), validation reports `E_VALIDATION_UNSUPPORTED` and fails
-  non-zero rather than silently discarding the binding.
+- The extracted SVG is bound to the actual render path of the exported target component. An `<svg>`
+  tree that is defined but never returned by the exported component (for example an unused helper or
+  an unrelated fragment) is not treated as that component's rendering.
+- A barrel/index re-export module is excluded from comparison. A generated module that was expected
+  to render an SVG but renders no SVG root at all is reported as `E_VALIDATION_UNSUPPORTED` (it is
+  never silently excluded). An empty source selection under `--validate` fails closed.
+- Colour and geometry fallbacks that have a verifiable default (for example
+  `props.fill || "#3b82f6"` or a chained `a || b || "#000"`) are resolved exactly to their terminal
+  literal, so a changed default is detected as a regression. When a default cannot be resolved
+  structurally (for example a binding derived from an unknown variable), validation reports
+  `E_VALIDATION_UNSUPPORTED` and fails non-zero rather than silently discarding the binding.
 - When the rasterizer is unavailable on an otherwise unchanged build, validation still runs and
   fails closed with `E_VALIDATION_UNAVAILABLE` instead of skipping comparison.
+
+The real-engine validation suite (`tests/phase0/build-validation-real-engine.test.mjs` and the
+companion fail-closed suite) self-skips when `sharp` is absent so the default CI matrix does not
+fail on an unavailable engine. To guarantee the real engine is exercised, CI runs a dedicated
+`Build Validation - Real Engine Qualification` job that installs the tested optional set on purpose
+and then requires an explicit `PASS` from `scripts/report-validation-outcome.mjs`; a zero-exit
+self-skip is reported as `SKIP` and fails that required job.
 
 Known unsupported combinations:
 

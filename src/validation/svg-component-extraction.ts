@@ -90,91 +90,123 @@ function normalizeExpression(expression: string): string {
   return expression.replace(/\s+/gu, ' ').trim();
 }
 
-/** `dimensions.width` / `dimensions.height` (React) rendered dimension. */
-function dimensionsAxis(expression: string): 'width' | 'height' | undefined {
-  const match = /^dimensions\.(width|height)$/u.exec(
-    normalizeExpression(expression)
-  );
-  return match?.[1] as 'width' | 'height' | undefined;
-}
-
 function isReference(expression: string): boolean {
   return /^[A-Za-z_$][\w$]*(\.[\w$]+)*$/u.test(normalizeExpression(expression));
 }
 
+/** Static textual/numeric value of a literal argument, or undefined. */
+function literalValue(node: BabelNode): string | undefined {
+  if (node.type === 'StringLiteral') return node.value;
+  if (node.type === 'NumericLiteral') return String(node.value);
+  return undefined;
+}
+
 /**
- * Resolve a JSX/TSX boolean-or expression `<prop> || <fallback>` where the
- * fallback is a static literal equal to the source-derived default. When the
- * prop is provided at runtime the value becomes dynamic, but the generator's
- * default (no props) rendering is the fallback — that is what the static
- * comparison represents. Returns the fallback value, or `undefined` when the
- * expression is not of that shape.
+ * Resolve the terminal default of a `||` chain: every non-final operand must be
+ * a reference and the final operand a literal (`a || b || "x"` => `"x"`). Any
+ * other shape (an embedded call, a non-literal default) is unverifiable.
  */
-function resolveOrFallback(
-  expression: string,
-  expected: string | undefined
-): string | undefined {
-  const match = /^(.+?)\s*\|\|\s*(.+)$/u.exec(normalizeExpression(expression));
-  if (!match) return undefined;
-  const [, left, right] = match;
-  if (!isReference(left)) return undefined;
-  const literal = right.trim();
-  let fallback: string | undefined;
-  if (/^-?\d+(?:\.\d+)?$/u.test(literal)) {
-    fallback = String(Number(literal));
-  } else {
-    const quoted = /^(['"])(.*)\1$/u.exec(literal);
-    if (quoted) fallback = quoted[2];
+function orFallbackLiteral(node: BabelNode): string | undefined {
+  if (node.type !== 'LogicalExpression' || node.operator !== '||') {
+    return literalValue(node);
   }
-  if (fallback === undefined) return undefined;
-  if (expected !== undefined && Number.isNaN(Number(expected))) {
-    return fallback === expected ? fallback : undefined;
+  // `a || b || c` parses left-associatively as `(a || b) || c`: the left side
+  // may itself be a `||` chain. Every non-terminal operand must be a reference.
+  const leftOk =
+    isReferenceNode(node.left) ||
+    (node.left.type === 'LogicalExpression' && node.left.operator === '||');
+  if (!leftOk) return undefined;
+  return orFallbackLiteral(node.right);
+}
+
+/**
+ * Evaluate a JSX children conditional (`<test> ? <a> : <b>`) down to the branch
+ * the generator renders by default (no runtime props). The default branch is the
+ * *alternate* (`: <b>`), because generated conditionals are always of the form
+ * `{size ? scaled : <default-markup>}`. A fragment alternate is inlined. An
+ * alternate that is not markup is unverifiable (`null`).
+ */
+function defaultBranch(cond: BabelNode): BabelNode | null {
+  if (
+    cond.type === 'JSXFragment' ||
+    cond.type === 'JSXElement' ||
+    cond.type === 'StringLiteral'
+  ) {
+    return cond;
   }
-  if (expected !== undefined) {
-    return Number(fallback) === Number(expected) ? fallback : undefined;
-  }
-  return fallback;
+  if (cond.type === 'ConditionalExpression')
+    return defaultBranch(cond.alternate);
+  return null;
 }
 
 /**
  * Decide whether a JSX attribute's dynamic expression is one the generator
- * emits by default. Returns the static value to render, or `undefined` when the
- * attribute only matches a static-class passthrough, or `null` when the value is
- * unverifiable.
+ * emits by default. Returns the static value to render, `undefined` when the
+ * attribute is a static-class/style passthrough (renders no SVG geometry or
+ * colour and is omitted), or `null` when the value is unverifiable.
+ *
+ * The resolution is structural (AST), not textual. A `<ref> || <literal>`
+ * fallback renders the *literal* by default; color fallbacks are NOT dropped:
+ * they resolve to the literal exactly, or the attribute is unverifiable.
  */
 function resolveJsxDynamic(
-  name: string,
-  expression: string,
+  rawName: string,
+  node: BabelNode,
   ctx: RenderContext
 ): string | undefined | null {
-  const axis = dimensionsAxis(expression);
+  const name = rawName.toLowerCase();
   switch (name) {
     case 'width':
-      if (axis === 'width') return ctx.width;
-      return resolveOrFallback(expression, ctx.width) ?? null;
-    case 'height':
-      if (axis === 'height') return ctx.height;
-      return resolveOrFallback(expression, ctx.height) ?? null;
-    case 'fill':
-    case 'stroke':
+    case 'height': {
+      const expected = name === 'width' ? ctx.width : ctx.height;
       if (
-        /^(?:props\.|this\.)?(?:fill|color|stroke)(?:\s*\|\|\s*(.+))?$/u.test(
-          normalizeExpression(expression)
-        )
+        node.type === 'MemberExpression' &&
+        node.object.type === 'Identifier' &&
+        node.object.name === 'dimensions' &&
+        node.property.type === 'Identifier' &&
+        node.property.name === name
       ) {
-        return undefined;
+        return expected;
       }
-      return resolveOrFallback(expression, undefined) ?? null;
+      if (node.type === 'LogicalExpression' && node.operator === '||') {
+        const fallback = orFallbackLiteral(node);
+        if (fallback === undefined) return null;
+        return Number(fallback) === Number(expected) ? expected : fallback;
+      }
+      return null;
+    }
+    case 'fill':
+    case 'stroke': {
+      if (node.type === 'LogicalExpression' && node.operator === '||') {
+        // A runtime fallback (e.g. `color || props.fill || "currentColor"`)
+        // that changes the rendered colour. Resolve the terminal default
+        // exactly (the value rendered with no props), or refuse — never
+        // silently drop the fallback.
+        const fallback = orFallbackLiteral(node);
+        return fallback ?? null;
+      }
+      if (isReferenceNode(node)) return undefined; // props-derived colour
+      return null;
+    }
     case 'class':
     case 'classname':
-    case 'className':
     case 'style':
     case 'ref':
     case 'key':
-      return isReference(expression) ? undefined : null;
+      return isReferenceNode(node) ? undefined : null;
     default:
       return null;
   }
+}
+
+/** True when an AST node is a plain (possibly member) identifier reference. */
+function isReferenceNode(node: BabelNode): boolean {
+  if (node.type === 'Identifier') return true;
+  if (node.type === 'MemberExpression' && !node.computed) {
+    if (node.property.type === 'Identifier')
+      return isReferenceNode(node.object);
+  }
+  return false;
 }
 
 const JSX_TEXT_TAGS = new Set(['style', 'title', 'desc', 'text', 'tspan']);
@@ -211,6 +243,44 @@ function reactNativeTagName(tag: string): string {
 
 function reactNativeAttributeName(name: string): string {
   return REACT_NATIVE_ATTRIBUTE_TO_SVG[name] ?? name;
+}
+
+/** Render a children branch (element, fragment, or text literal) to markup. */
+function renderJsxBranch(
+  branch: BabelNode,
+  source: string,
+  ctx: RenderContext,
+  reactNative: boolean
+): ExtractResult {
+  if (branch.type === 'JSXElement') {
+    return renderJsxElement(branch, source, ctx, reactNative);
+  }
+  let markup = '';
+  const children = branch.type === 'JSXFragment' ? branch.children : [branch];
+  for (const child of children) {
+    if (child.type === 'JSXText') {
+      markup += child.value;
+      continue;
+    }
+    if (child.type === 'JSXElement') {
+      const rendered = renderJsxElement(child, source, ctx, reactNative);
+      if (rendered.kind !== 'svg') return rendered;
+      markup += rendered.svg;
+      continue;
+    }
+    if (child.type === 'StringLiteral') {
+      markup += child.value;
+      continue;
+    }
+    if (
+      child.type === 'JSXExpressionContainer' &&
+      child.expression.type === 'JSXEmptyExpression'
+    ) {
+      continue;
+    }
+    return unsupported('JSX conditional branch contains an unverifiable node');
+  }
+  return { kind: 'svg', svg: markup };
 }
 
 function renderJsxElement(
@@ -258,11 +328,7 @@ function renderJsxElement(
       );
       continue;
     }
-    const raw =
-      typeof expression.start === 'number' && typeof expression.end === 'number'
-        ? source.slice(expression.start, expression.end)
-        : expression.type;
-    const resolved = resolveJsxDynamic(attrName, raw, ctx);
+    const resolved = resolveJsxDynamic(attrName, expression, ctx);
     if (resolved === null) {
       return unsupported(
         `JSX <${name}> attribute "${attrName}" uses an unverifiable dynamic expression`
@@ -305,6 +371,20 @@ function renderJsxElement(
         children += css;
         continue;
       }
+      // `{cond ? <scaled/> : <defaultMarkup>}`: the default (no-props) render
+      // is the alternate branch. Render that branch structurally.
+      if (expr.type === 'ConditionalExpression') {
+        const branch = defaultBranch(expr.alternate);
+        if (branch === null) {
+          return unsupported(
+            `JSX <${name}> contains a conditional whose default branch is unverifiable`
+          );
+        }
+        const rendered = renderJsxBranch(branch, source, ctx, reactNative);
+        if (rendered.kind !== 'svg') return rendered;
+        children += rendered.svg;
+        continue;
+      }
       return unsupported(
         `JSX <${name}> contains an unverifiable dynamic child expression`
       );
@@ -331,22 +411,101 @@ function extractJsx(
       `component could not be parsed: ${error instanceof Error ? error.message : String(error)}`
     );
   }
-  // react-native-svg renders via PascalCase components (`<Svg>`, `<Path>`,
-  // `<Circle>`) whose props are camelCase renames of SVG properties. The
-  // renderer lowercases those back to SVG so it rasterizes identically.
-  const renderSource = source;
-  const roots: JSXElement[] = [];
-  const stack: BabelNode[] = [ast];
-  while (stack.length > 0) {
-    const node = stack.pop()!;
-    if (
-      node.type === 'JSXElement' &&
-      node.openingElement.name.type === 'JSXIdentifier' &&
-      (node.openingElement.name.name.toLowerCase() === 'svg' ||
-        (reactNative && node.openingElement.name.name === 'Svg'))
-    ) {
-      roots.push(node);
-      continue;
+  // We do NOT scan the whole file for any `<svg>`. We must prove the SVG is the
+  // value that the *exported component* renders; a matching but unused or
+  // unreachable SVG (a helper that is never exported, a comment, a string) must
+  // not satisfy validation.
+  const isSvgElement = (node: BabelNode): node is JSXElement =>
+    node.type === 'JSXElement' &&
+    node.openingElement.name.type === 'JSXIdentifier' &&
+    (node.openingElement.name.name.toLowerCase() === 'svg' ||
+      (reactNative && node.openingElement.name.name === 'Svg'));
+
+  const bindings = collectRenderBindings(ast);
+  // Prefer the exported component's render path. Only when the module exports
+  // nothing renderable do we look at every render path (still bounded to
+  // functions that can actually render, never arbitrary fragments).
+  const exported = bindings.filter(binding => binding.exported);
+  const candidates = exported.length > 0 ? exported : bindings;
+  const roots = candidates
+    .map(binding => binding.node)
+    .filter((node): node is JSXElement => isSvgElement(node));
+
+  if (roots.length === 0) {
+    // No SVG on any reachable render path. A pure re-export barrel is
+    // excluded; a component that renders something else (or nothing) is a
+    // component that should have rendered SVG — report it, so the caller can
+    // fail closed rather than silently pass.
+    if (isBarrelModule(source)) return excluded('barrel');
+    return excluded('non-renderable');
+  }
+  if (roots.length > 1)
+    return unsupported('conflicting SVG roots were generated');
+  const rendered = renderJsxElement(roots[0], source, ctx, reactNative);
+  return rendered.kind === 'svg'
+    ? { kind: 'svg', svg: ensureRootNamespace(rendered.svg) }
+    : rendered;
+}
+
+/** A renderable value (a returned JSX expression) and whether it is exported. */
+interface RenderBinding {
+  node: BabelNode;
+  exported: boolean;
+}
+
+/**
+ * Collect the render output of each component in the module together with
+ * whether that component is exported. A "component" is a function declaration,
+ * a function/arrow expression bound to a variable, or that variable's
+ * identifier (for `export default Icon`). Unrelated JSX that no function
+ * returns, and helper functions that are not exported, are not render output of
+ * the exported component and are ignored by callers.
+ */
+function collectRenderBindings(ast: BabelFile): RenderBinding[] {
+  // Names that are exported (named export specifier, `export default <Name>`,
+  // or an inline `export const/function`). Only these count as render output.
+  const exportedNames = new Set<string>();
+  // Canonical render-function declarations/initializers by binding name.
+  const declarations = new Map<string, BabelNode>();
+
+  const nameOf = (node: BabelNode): string | undefined =>
+    node.type === 'Identifier' ? node.name : undefined;
+
+  const registerDeclaration = (node: BabelNode): void => {
+    if (node.type === 'FunctionDeclaration' && node.id) {
+      declarations.set(node.id.name, node);
+    } else if (node.type === 'VariableDeclaration') {
+      for (const decl of node.declarations) {
+        const name = nameOf(decl.id);
+        if (name && decl.init) declarations.set(name, decl.init);
+      }
+    }
+  };
+
+  const visit = (node: BabelNode): void => {
+    if (node.type === 'ExportDefaultDeclaration') {
+      const declaration = node.declaration;
+      // `export default Icon` (identifier) or an inline default component.
+      const name = nameOf(declaration);
+      if (name) {
+        exportedNames.add(name);
+      } else {
+        recordInlineExport(declaration);
+      }
+    } else if (node.type === 'ExportNamedDeclaration') {
+      const declaration = node.declaration;
+      if (declaration) {
+        // `export const X = ...` / `export function X() {}`
+        recordInlineExport(declaration);
+      }
+      for (const specifier of node.specifiers ?? []) {
+        if (specifier.type === 'ExportSpecifier') {
+          const local = nameOf(specifier.local);
+          if (local) exportedNames.add(local);
+        }
+      }
+    } else {
+      registerDeclaration(node);
     }
     for (const key of Object.keys(node) as (keyof typeof node)[]) {
       if (
@@ -359,21 +518,107 @@ function extractJsx(
       if (Array.isArray(value)) {
         for (const child of value) {
           if (child && typeof child === 'object' && 'type' in child) {
-            stack.push(child as BabelNode);
+            visit(child as BabelNode);
           }
         }
       } else if (value && typeof value === 'object' && 'type' in value) {
-        stack.push(value as BabelNode);
+        visit(value as BabelNode);
+      }
+    }
+  };
+
+  // An export declaration that *also declares* its binding: register it and
+  // mark the binding name exported.
+  function recordInlineExport(node: BabelNode): void {
+    if (node.type === 'FunctionDeclaration' && node.id) {
+      exportedNames.add(node.id.name);
+      declarations.set(node.id.name, node);
+    } else if (node.type === 'VariableDeclaration') {
+      for (const decl of node.declarations) {
+        const name = nameOf(decl.id);
+        if (name && decl.init) {
+          exportedNames.add(name);
+          declarations.set(name, decl.init);
+        }
       }
     }
   }
-  if (roots.length === 0) return excluded('non-renderable');
-  if (roots.length > 1)
-    return unsupported('conflicting SVG roots were generated');
-  const rendered = renderJsxElement(roots[0], renderSource, ctx, reactNative);
-  return rendered.kind === 'svg'
-    ? { kind: 'svg', svg: ensureRootNamespace(rendered.svg) }
-    : rendered;
+
+  visit(ast);
+
+  // Unwrap component wrappers that take a render function as their first
+  // function argument (`React.forwardRef((props, ref) => ...)`, `memo(...)`,
+  // `React.memo(...)`). A non-function wrapper result has no static render body.
+  const unwrapRender = (node: BabelNode): BabelNode | undefined => {
+    if (
+      node.type === 'FunctionDeclaration' ||
+      node.type === 'FunctionExpression' ||
+      node.type === 'ArrowFunctionExpression'
+    ) {
+      return node;
+    }
+    if (node.type === 'CallExpression') {
+      for (const argument of node.arguments) {
+        if (Array.isArray(argument)) continue;
+        const inner = unwrapRender(argument);
+        if (inner) return inner;
+      }
+    }
+    return undefined;
+  };
+
+  const renderOf = (fn: BabelNode): BabelNode[] => {
+    const out: BabelNode[] = [];
+    const render = unwrapRender(fn);
+    if (!render) return out;
+    fn = render;
+    if (
+      fn.type !== 'FunctionDeclaration' &&
+      fn.type !== 'FunctionExpression' &&
+      fn.type !== 'ArrowFunctionExpression'
+    ) {
+      return out;
+    }
+    if (fn.body.type !== 'BlockStatement') {
+      out.push(fn.body);
+      return out;
+    }
+    const walk = (node: BabelNode): void => {
+      if (node.type === 'ReturnStatement' && node.argument) {
+        out.push(node.argument);
+        return;
+      }
+      for (const key of Object.keys(node) as (keyof typeof node)[]) {
+        if (
+          key === 'loc' ||
+          key === 'leadingComments' ||
+          key === 'trailingComments'
+        )
+          continue;
+        const value = (node as unknown as Record<string, unknown>)[key];
+        if (Array.isArray(value)) {
+          for (const child of value) {
+            if (child && typeof child === 'object' && 'type' in child) {
+              walk(child as BabelNode);
+            }
+          }
+        } else if (value && typeof value === 'object' && 'type' in value) {
+          walk(value as BabelNode);
+        }
+      }
+    };
+    walk(fn.body);
+    return out;
+  };
+
+  const bindings: RenderBinding[] = [];
+  for (const [name, init] of declarations) {
+    const exported = exportedNames.has(name);
+    for (const node of renderOf(init)) {
+      bindings.push({ node, exported });
+    }
+  }
+  return bindings;
 }
 
 // ============================================================================

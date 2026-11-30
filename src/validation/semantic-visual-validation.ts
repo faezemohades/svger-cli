@@ -173,6 +173,23 @@ export async function validateGeneratedArtifacts(
       dimensions
     );
     if (extracted.kind === 'excluded') {
+      // A barrel re-export carries no visual contract and is legitimately
+      // skipped. But a component artifact (not a `.ts`/`.js` barrel, already
+      // filtered above) that the extractor reaches *without finding an SVG on
+      // the render path* is a component that stopped rendering SVG. Silently
+      // excluding it would let a regression pass as long as any sibling
+      // artifact validated — so this is a hard failure.
+      if (extracted.reason === 'non-renderable') {
+        throw new DiagnosticError(
+          'E_VALIDATION_UNSUPPORTED',
+          `--validate could not find an SVG on the render path of ${artifact.name}. The exported component no longer renders the SVG it was generated from; refusing to exclude it from validation.`,
+          {
+            exitCode: ExitCode.VisualRegression,
+            file: artifact.source,
+            metadata: { reason: extracted.reason },
+          }
+        );
+      }
       excluded.push(artifact.name);
       continue;
     }
