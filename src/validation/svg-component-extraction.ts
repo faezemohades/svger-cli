@@ -104,19 +104,32 @@ function literalValue(node: BabelNode): string | undefined {
 /**
  * Resolve the terminal default of a `||` chain: every non-final operand must be
  * a reference and the final operand a literal (`a || b || "x"` => `"x"`). Any
- * other shape (an embedded call, a non-literal default) is unverifiable.
+ * other shape (an embedded call, a non-literal default, a literal in a
+ * non-terminal position) is unverifiable.
+ *
+ * The whole chain is validated recursively: `a || b || c` parses
+ * left-associatively as `(a || b) || c`, so every operand of the *entire* chain
+ * — including those nested on the left — must be either a reference (non-final)
+ * or the terminal literal (final). A non-reference, non-literal operand
+ * anywhere in the chain (e.g. `getColor() || "x" || "#000"`) makes the default
+ * unverifiable and returns `undefined`; it is never silently accepted.
+ *
+ * `final` tracks whether this operand occupies the terminal (default) position
+ * of the chain. Only the terminal operand may be a literal.
  */
-function orFallbackLiteral(node: BabelNode): string | undefined {
-  if (node.type !== 'LogicalExpression' || node.operator !== '||') {
-    return literalValue(node);
+function orFallbackLiteral(node: BabelNode, final = true): string | undefined {
+  if (node.type === 'LogicalExpression' && node.operator === '||') {
+    // The left side of the chain is never the terminal default.
+    const left = orFallbackLiteral(node.left, false);
+    if (left === undefined) return undefined;
+    // The right side inherits the caller's terminal status.
+    return orFallbackLiteral(node.right, final);
   }
-  // `a || b || c` parses left-associatively as `(a || b) || c`: the left side
-  // may itself be a `||` chain. Every non-terminal operand must be a reference.
-  const leftOk =
-    isReferenceNode(node.left) ||
-    (node.left.type === 'LogicalExpression' && node.left.operator === '||');
-  if (!leftOk) return undefined;
-  return orFallbackLiteral(node.right);
+  if (final) return literalValue(node);
+  // A non-terminal operand must be a plain reference to be verifiable; a
+  // literal or expression here would change the runtime fallback semantics in a
+  // way we cannot statically resolve.
+  return isReferenceNode(node) ? '' : undefined;
 }
 
 /**
@@ -583,11 +596,24 @@ function collectRenderBindings(ast: BabelFile): RenderBinding[] {
       out.push(fn.body);
       return out;
     }
+    // Collect only the return values of the component function itself. Nested
+    // functions (helper arrows/expressions, inner declarations, closures passed
+    // to `.map`/`.forEach`, class bodies) are their own render scopes: their
+    // `return`s are NOT the component's render output and must not be confused
+    // with it. We therefore do not descend into any nested function/class body.
+    const isScopeBoundary = (node: BabelNode): boolean =>
+      node.type === 'FunctionDeclaration' ||
+      node.type === 'FunctionExpression' ||
+      node.type === 'ArrowFunctionExpression' ||
+      node.type === 'ClassDeclaration' ||
+      node.type === 'ClassExpression';
     const walk = (node: BabelNode): void => {
-      if (node.type === 'ReturnStatement' && node.argument) {
-        out.push(node.argument);
+      if (node.type === 'ReturnStatement') {
+        if (node.argument) out.push(node.argument);
         return;
       }
+      // Stop at the boundary of a nested scope; its returns are not ours.
+      if (isScopeBoundary(node)) return;
       for (const key of Object.keys(node) as (keyof typeof node)[]) {
         if (
           key === 'loc' ||

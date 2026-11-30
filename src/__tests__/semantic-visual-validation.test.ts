@@ -555,3 +555,105 @@ describe('G1-REVIEW-04 Evidence 4: default (no-flag) generation is unchanged', (
     }
   });
 });
+
+describe('G1-REVIEW-05 Defect 1: renderOf must not enter internal function bodies', () => {
+  it('an inner helper that returns a matching SVG is NOT the component render', async () => {
+    // The exported component returns a <div> (it does not render an SVG). An
+    // inner function declaration returns a matching <svg>. Collecting returns
+    // from inside the inner function would wrongly treat that SVG as the
+    // component's render output. The render path is only the component's own
+    // returns, so this is "non-renderable" and must NOT be accepted as SVG.
+    // (On the pre-fix SHA this returned `kind: 'svg'` and could pass.)
+    const source = `export const C = () => {
+  function inner() { return <svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#3b82f6" /></svg>; }
+  return <div>not an svg</div>;
+};`;
+    const result = await extract(source, 'react');
+    expect(result.kind).not.toBe('svg');
+    expect(result.kind).toBe('excluded');
+  });
+
+  it('an inner expression function that returns SVG is not the component render', async () => {
+    // The component returns `null`; an inner function expression returns a
+    // matching SVG. Descending into the inner function body would mis-collect
+    // that SVG as the render output.
+    const source = `export const C = () => {
+  const render = function () { return <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#3b82f6" /></svg>; };
+  return null;
+};`;
+    const result = await extract(source, 'react');
+    expect(result.kind).not.toBe('svg');
+    expect(result.kind).toBe('excluded');
+  });
+
+  it('end-to-end: an unused inner-function SVG cannot rescue a non-rendering component', async () => {
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'svger-inner-'));
+    const sourcePath = path.join(dir, 'Circle.svg');
+    await fs.writeFile(sourcePath, SOURCE_SVG, 'utf8');
+    const component = `export const Circle = () => {
+  const makeSvg = function () { return <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#3b82f6" /></svg>; };
+  return <div>stopped rendering svg</div>;
+};`;
+    try {
+      await expect(
+        validateGeneratedArtifacts(
+          [
+            {
+              name: 'Circle',
+              source: sourcePath,
+              content: component,
+              framework: 'react',
+              typescript: true,
+              extension: 'tsx',
+            },
+          ],
+          {
+            compare: jest.fn(async () => ({
+              passed: true,
+              message: 'ok',
+              mismatchPercent: 0,
+            })),
+          }
+        )
+      ).rejects.toMatchObject({ code: 'E_VALIDATION_UNSUPPORTED' });
+    } finally {
+      await fs.rm(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('G1-REVIEW-05 Defect 2: every operand of a || chain is validated', () => {
+  it('rejects a call expression on the left of a || chain as unsupported', async () => {
+    // `getColor() || "x" || "#3b82f6"` — the left side of the chain contains a
+    // call expression. The default value cannot be proven statically, so the
+    // whole binding is unverifiable. (On the pre-fix SHA this resolved to
+    // `#3b82f6` because the nested left chain was accepted wholesale.)
+    const source = `export const C = ({ fill }: any) => (
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill={getColor() || "x" || "#3b82f6"} /></svg>
+);`;
+    const result = await extract(source, 'react');
+    expect(result.kind).toBe('unsupported');
+  });
+
+  it('rejects a call expression in the middle of a || chain as unsupported', async () => {
+    // `fill || foo.bar() || "#3b82f6"` — a non-reference, non-literal operand
+    // in a non-terminal position makes the default unverifiable.
+    const source = `export const C = ({ fill }: any) => (
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill={fill || foo.bar() || "#3b82f6"} /></svg>
+);`;
+    const result = await extract(source, 'react');
+    expect(result.kind).toBe('unsupported');
+  });
+
+  it('still resolves a fully-reference chain to its terminal literal', async () => {
+    // Valid chains (all references, terminal literal) must keep resolving so a
+    // changed default continues to be detectable.
+    const source = `export const C = ({ color, fill }: any) => (
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill={color || fill || "#3b82f6"} /></svg>
+);`;
+    const result = await extract(source, 'react');
+    expect(result.kind).toBe('svg');
+    if (result.kind !== 'svg') return;
+    expect(result.svg).toContain('fill="#3b82f6"');
+  });
+});
