@@ -438,7 +438,10 @@ export class SVGProcessor {
         safeContent,
         optimizationLevel
       );
-      applySVGInputSafety(optimizedContent, {
+      // The optimization step transforms the admitted source and may itself
+      // introduce unsafe constructs. Re-screen its output (always 'reject')
+      // and template the *verified* result — never the raw optimizer output.
+      const verifiedContent = applySVGInputSafety(optimizedContent, {
         maxInputSizeBytes: options.maxInputSizeBytes,
         source: componentName,
         unsafeInputPolicy: 'reject',
@@ -450,7 +453,7 @@ export class SVGProcessor {
       const component = this.frameworkTemplateEngine.generateComponent({
         ...options,
         componentName,
-        svgContent: optimizedContent,
+        svgContent: verifiedContent,
       });
 
       this.logger.debug(
