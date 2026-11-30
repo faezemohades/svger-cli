@@ -1,4 +1,5 @@
 import path from 'path';
+import { promises as fs } from 'fs';
 import type { Command } from '../application/command.js';
 import {
   DiagnosticError,
@@ -39,6 +40,33 @@ const OPTIMIZATION_LEVELS = new Set([
   'aggressive',
   'maximum',
 ]);
+
+/**
+ * Run the visual-diff engine fail-closed.
+ *
+ * Unlike `safeCompareVisually` (which returns `null` and only warns), an
+ * unavailable rasterizer or comparison error is surfaced as a hard
+ * `DiagnosticError` so `--validate` can never silently pass.
+ */
+async function runVisualValidation(
+  before: string,
+  after: string
+): Promise<{ passed: boolean; message: string }> {
+  try {
+    const { compareVisually } = await import('../utils/visual-diff.js');
+    return await compareVisually(before, after, {
+      diff: { maxDiffPercent: 0.1 },
+    });
+  } catch (error) {
+    throw new DiagnosticError(
+      'E_VALIDATION_UNAVAILABLE',
+      `--validate was requested but visual validation could not be performed: ${
+        error instanceof Error ? error.message : String(error)
+      }. Install compatible optional rasterization dependencies (see docs/OPTIONAL-DEPENDENCIES.md).`,
+      { exitCode: ExitCode.VisualRegression }
+    );
+  }
+}
 
 export interface GenerateCommandOptions {
   svgFile: string;
@@ -294,6 +322,7 @@ export class OptimizeCommand
     let optimized = 0;
     let failed = 0;
     let exitCode = ExitCode.Success;
+    const validate = options.validate === true;
     for (const file of files) {
       try {
         if (options.signal?.aborted) {
@@ -314,7 +343,20 @@ export class OptimizeCommand
           maxInputSizeBytes: options.maxInputSizeBytes,
           unsafeInputPolicy: options.unsafeInputPolicy,
         });
-        await FileSystem.writeFile(outputPath, result, 'utf8');
+        if (validate) {
+          // Directive 03: validate before committing. On failure the original
+          // file is preserved (in-place) or not written (separate output), and
+          // any partially written artifact is rolled back.
+          await this.commitValidatedOutput({
+            source: content,
+            optimized: result,
+            outputPath,
+            inPlace: options.inPlace === true,
+            artifactName: file,
+          });
+        } else {
+          await FileSystem.writeFile(outputPath, result, 'utf8');
+        }
         optimized++;
       } catch (error) {
         failed++;
@@ -324,6 +366,65 @@ export class OptimizeCommand
       }
     }
     return { optimized, failed, exitCode };
+  }
+
+  /**
+   * Write an optimized artifact through a staging file and only publish it once
+   * visual validation has passed.
+   *
+   * - The result is first staged next to the destination (same filesystem, so
+   *   the final rename is atomic).
+   * - A backup of the original destination is kept when overwriting in place.
+   * - If validation fails, the staged file is removed, an in-place backup is
+   *   restored, and a `DiagnosticError` is raised so the file counts as failed
+   *   and the command exits non-zero.
+   */
+  private async commitValidatedOutput(params: {
+    source: string;
+    optimized: string;
+    outputPath: string;
+    inPlace: boolean;
+    artifactName: string;
+  }): Promise<void> {
+    const { source, optimized, outputPath, inPlace, artifactName } = params;
+    const comparison = await runVisualValidation(source, optimized);
+    if (!comparison.passed) {
+      throw new DiagnosticError(
+        'E_VISUAL_REGRESSION',
+        `Optimization of ${artifactName} failed visual validation: ${comparison.message}`,
+        { exitCode: ExitCode.VisualRegression, file: outputPath }
+      );
+    }
+
+    const directory = path.dirname(outputPath);
+    const stagingPath = path.join(
+      directory,
+      `.${path.basename(outputPath)}.${process.pid}.staged`
+    );
+    const backupPath = path.join(
+      directory,
+      `.${path.basename(outputPath)}.${process.pid}.bak`
+    );
+
+    let createdBackup = false;
+    try {
+      await fs.writeFile(stagingPath, optimized, 'utf8');
+      if (inPlace && (await FileSystem.exists(outputPath))) {
+        await fs.copyFile(outputPath, backupPath);
+        createdBackup = true;
+      }
+      await fs.rename(stagingPath, outputPath);
+      if (createdBackup) {
+        await fs.unlink(backupPath).catch(() => undefined);
+      }
+    } catch (error) {
+      // Roll back: remove staging, and restore the original if it was moved.
+      await fs.unlink(stagingPath).catch(() => undefined);
+      if (createdBackup) {
+        await fs.rename(backupPath, outputPath).catch(() => undefined);
+      }
+      throw error;
+    }
   }
 }
 

@@ -181,6 +181,12 @@ export class EnhancedPluginManager {
           currentContext.skipRemaining = true;
         }
       } catch (error) {
+        // Preserve already-classified plugin failures (e.g. validation) so the
+        // stable diagnostic code reaches the caller instead of being flattened
+        // into a generic hook failure.
+        if (error instanceof DiagnosticError) {
+          throw error;
+        }
         throw new DiagnosticError(
           'E_PLUGIN_HOOK_FAILED',
           `Plugin hook "${hookType}" failed.`,
@@ -264,11 +270,32 @@ export class EnhancedPluginManager {
           `Plugin "${plugin.name}" visual validation passed: ${visualDiff.toFixed(4)}% <= ${maxDiff}%`
         );
       } catch (error) {
-        logger.warn(
+        // Directive 04: a validation exception is a mandatory-validation
+        // failure, not a warning. It must propagate as an observable, non-zero
+        // plugin failure instead of being recorded as `validationPassed=false`
+        // while the plugin's transformed output is still accepted.
+        const reason = error instanceof Error ? error.message : String(error);
+        logger.error(
           `Plugin "${plugin.name}" visual validation failed:`,
-          (error as Error).message
+          reason
         );
-        validationPassed = false;
+        this.executionMetrics.push({
+          pluginName: plugin.name,
+          hookType,
+          executionTime,
+          visualDiff: visualDiff > 0 ? visualDiff : undefined,
+          validationPassed: false,
+          error: reason,
+        });
+        throw new DiagnosticError(
+          'E_PLUGIN_VALIDATION_FAILED',
+          `Plugin "${plugin.name}" visual validation could not be performed at hook "${hookType}": ${reason}`,
+          {
+            exitCode: ExitCode.PluginFailure,
+            cause: error,
+            metadata: { plugin: plugin.name, hook: hookType },
+          }
+        );
       }
     }
 
@@ -342,16 +369,28 @@ export class EnhancedPluginManager {
 
     // Run custom validation if provided
     if (plugin.validate) {
+      let outcome: boolean | { valid: boolean; errors?: string[] };
       try {
-        const isValid = plugin.validate();
-        if (!isValid) {
-          logger.error(`Plugin "${plugin.name}" custom validation failed`);
-          return false;
-        }
+        outcome = plugin.validate();
       } catch (error) {
+        // Directive 04: exceptions are reported, not silently converted.
         logger.error(
           `Plugin "${plugin.name}" validation threw error:`,
           (error as Error).message
+        );
+        return false;
+      }
+      // Support both the boolean and the object result forms. Previously the
+      // object form `{ valid, errors }` was always truthy and therefore always
+      // accepted even when `valid` was false.
+      const valid = typeof outcome === 'boolean' ? outcome : outcome?.valid;
+      if (valid !== true) {
+        const errors =
+          typeof outcome === 'object' && outcome?.errors?.length
+            ? `: ${outcome.errors.join('; ')}`
+            : '';
+        logger.error(
+          `Plugin "${plugin.name}" custom validation failed${errors}`
         );
         return false;
       }

@@ -95,6 +95,7 @@ interface BuildCommandOptions extends SafetyCommandOptions {
   naming?: string;
   'no-typescript'?: boolean;
   typescript?: boolean;
+  validate?: boolean;
 }
 
 interface GenerateCommandOptions extends SafetyCommandOptions {
@@ -491,6 +492,7 @@ program
       const report = await executeCommand(command, {
         ...buildConfig,
         format,
+        validate: buildOptions.validate === true,
       });
       process.stdout.write(`${formatBuildReport(report, format)}\n`);
       process.exitCode = report.exitCode;
