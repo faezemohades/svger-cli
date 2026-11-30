@@ -47,7 +47,24 @@ assert.match(releaseAuthorization.stderr, /SEC-INC-001/u);
 for (const file of activeWorkflows) {
   const contents = await fs.readFile(path.join(workflowDirectory, file), 'utf8');
   assert.match(contents, /^permissions:\s*\n\s+contents:\s*read\s*$/mu, `${file} needs least-privilege defaults`);
-  assert.match(contents, /npm ci/u, `${file} must install from the lockfile`);
+  // Lockfile-install policy applies to workflows that actually consume the
+  // Node project (node_modules or npm scripts). Dependency-free experiments
+  // (e.g. the Windows C++/CMake recovery qualifications) install nothing and
+  // must not be forced to run `npm ci`; instead they must prove they consume
+  // no Node dependencies at all.
+  const consumesNodeProject =
+    /(^|[\s/\\])node_modules([\s/\\]|$)/mu.test(contents) ||
+    /\bnpm\s+(ci|install|run|test|exec)\b/u.test(contents) ||
+    /npx\s+\S/u.test(contents);
+  if (consumesNodeProject) {
+    assert.match(contents, /npm ci/u, `${file} consumes Node deps and must install from the lockfile`);
+  } else {
+    assert.doesNotMatch(
+      contents,
+      /(^|[\s/\\])node_modules([\s/\\]|$)/mu,
+      `${file} has no lockfile install and must not reference node_modules`
+    );
+  }
   for (const match of contents.matchAll(/^\s*uses:\s*([^\s#]+)\s*$/gmu)) {
     assert.match(
       match[1],
