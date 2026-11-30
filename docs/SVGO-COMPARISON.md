@@ -62,6 +62,14 @@ the aspirational `OptConfig` flags.
 | `aggressive`      | `basic-cleaning` + `numeric` | Same cleaning as `basic`, but numeric attribute values are rounded to **2 decimal places**.                                                                                        |
 | `maximum`         | `basic-cleaning` + `numeric` | Same cleaning as `basic`, but numeric attribute values are rounded to **1 decimal place**.                                                                                         |
 
+> **Precision applies to numeric attributes, not path data.** The `numeric` stage transforms
+> attribute values (e.g. `x`, `y`, `width`, `cx`, `r`, `viewBox`) but deliberately leaves the path
+> `d` attribute untouched, because rounding path coordinates independently of a path-aware
+> simplifier can deform geometry. Measured on the built `dist/`: `<path d="M1.23456 …">` is
+> unchanged at every level, while `<rect x="1.23456">` becomes `1.235` / `1.23` / `1.2` at
+> `basic` / `aggressive` / `maximum` respectively. To round path data you must add the (currently
+> unregistered) `pathOptimizationStage`, which is off by default at every level.
+
 Example (built `dist/`, input `width="10.123456" fill="#ffffff"` plus an XML declaration and a
 comment):
 
