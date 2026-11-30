@@ -247,28 +247,6 @@ export class EnhancedPluginManager {
         );
 
         visualDiff = compareResult.mismatchPercent;
-        const maxDiff = plugin.validation.maxDiffPercent ?? 5;
-        validationPassed = visualDiff <= maxDiff;
-
-        if (!validationPassed) {
-          const errorMsg = `Plugin "${plugin.name}" exceeded visual diff threshold: ${visualDiff.toFixed(4)}% > ${maxDiff}%`;
-          logger.error(errorMsg);
-
-          // Return original content and stop execution on validation failure
-          return {
-            content: originalContent,
-            skipRemaining: true,
-            metadata: {
-              visualDiff,
-              validationPassed: false,
-              error: errorMsg,
-            },
-          };
-        }
-
-        logger.debug(
-          `Plugin "${plugin.name}" visual validation passed: ${visualDiff.toFixed(4)}% <= ${maxDiff}%`
-        );
       } catch (error) {
         // Directive 04: a validation exception is a mandatory-validation
         // failure, not a warning. It must propagate as an observable, non-zero
@@ -297,6 +275,42 @@ export class EnhancedPluginManager {
           }
         );
       }
+
+      const maxDiff = plugin.validation.maxDiffPercent ?? 5;
+      validationPassed = visualDiff <= maxDiff;
+
+      // Directive 04: exceeding the visual diff threshold is a mandatory
+      // validation failure. Previously this returned the original content with
+      // `skipRemaining: true`, which the caller saw as SUCCESS (a fail-open
+      // rejection). It must instead surface as an observable, classified,
+      // non-zero plugin failure. Throw OUTSIDE the try above so the engine
+      // catch does not re-wrap it and lose its threshold metadata.
+      if (!validationPassed) {
+        const errorMsg = `Plugin "${plugin.name}" exceeded visual diff threshold: ${visualDiff.toFixed(4)}% > ${maxDiff}%`;
+        logger.error(errorMsg);
+        this.executionMetrics.push({
+          pluginName: plugin.name,
+          hookType,
+          executionTime,
+          visualDiff,
+          validationPassed: false,
+          error: errorMsg,
+        });
+        throw new DiagnosticError('E_PLUGIN_VALIDATION_FAILED', errorMsg, {
+          exitCode: ExitCode.PluginFailure,
+          metadata: {
+            plugin: plugin.name,
+            hook: hookType,
+            visualDiff: Number(visualDiff.toFixed(4)),
+            maxDiffPercent: maxDiff,
+            reason: 'threshold-exceeded',
+          },
+        });
+      }
+
+      logger.debug(
+        `Plugin "${plugin.name}" visual validation passed: ${visualDiff.toFixed(4)}% <= ${maxDiff}%`
+      );
     }
 
     // Record metrics

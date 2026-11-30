@@ -47,6 +47,10 @@ import {
   commitOutputTransaction,
   type OutputContent,
 } from './output-transaction.js';
+import {
+  validateGeneratedArtifacts,
+  type ValidationArtifact,
+} from '../validation/semantic-visual-validation.js';
 import { discoverSVGInputs } from './source-discovery.js';
 import {
   createCacheKey,
@@ -78,6 +82,13 @@ export interface BuildRequest {
   batchSize?: number;
   preserveCommitOrder?: boolean;
   signal?: AbortSignal;
+  /**
+   * When true, run a semantic visual-regression validation of every generated
+   * component BEFORE any output is published. Fails closed (nothing written).
+   */
+  validate?: boolean;
+  /** Maximum acceptable per-artifact visual difference percentage. */
+  maxVisualDiffPercent?: number;
 }
 
 export interface ApplicationServiceContext {
@@ -253,6 +264,25 @@ export class SVGCompilerApplicationService {
     );
 
     if (plan.items.length === 0) {
+      if (request.validate === true) {
+        // `--validate` promises that output was validated. With nothing to
+        // build there is nothing to validate, so a silent success would be a
+        // false pass. Fail closed instead.
+        return createBuildReport({
+          mode,
+          discovered: sources.length,
+          exitCode: ExitCode.VisualRegression,
+          diagnostics: [
+            ...plan.diagnostics,
+            {
+              code: 'E_VALIDATION_NO_INPUTS',
+              severity: 'error',
+              message:
+                '--validate was requested but no SVG inputs matched the build request; refusing to report success without validating any output.',
+            },
+          ],
+        });
+      }
       return createBuildReport({
         mode,
         discovered: sources.length,
@@ -401,7 +431,63 @@ export class SVGCompilerApplicationService {
     }
 
     if (mode === 'write') {
-      await commitOutputTransaction(outputDir, outputContents);
+      // Collect the renderable components (with their original SVG source) so
+      // --validate can compare them semantically before publishing anything.
+      const validationArtifacts: ValidationArtifact[] =
+        request.validate === true
+          ? work.flatMap(result =>
+              result.content === undefined
+                ? []
+                : [
+                    {
+                      name: result.item.componentName,
+                      source: result.item.absolutePath,
+                      content: result.content,
+                      framework: config.framework,
+                      typescript: config.typescript,
+                      extension: this.context.processor.getFileExtension(
+                        config.framework,
+                        config.typescript
+                      ),
+                    },
+                  ]
+            )
+          : [];
+      const preCommitValidate =
+        request.validate === true
+          ? async (): Promise<void> => {
+              // `--validate` promises that generated output was validated. The
+              // artifacts above are derived from every generated component
+              // (including unchanged ones), so this runs even when the
+              // transaction publishes nothing. If planning produced work but no
+              // renderable artifacts could be collected, fail closed rather
+              // than report a vacuous success.
+              if (validationArtifacts.length === 0) {
+                throw new DiagnosticError(
+                  'E_VALIDATION_NO_COMPARISONS',
+                  '--validate was requested but no generated artifacts could be validated; refusing to report success without validating any output.',
+                  { exitCode: ExitCode.VisualRegression }
+                );
+              }
+              // Load the real engine lazily so ordinary builds never touch the
+              // optional rasterizer.
+              const { compareVisually } = await import(
+                '../utils/visual-diff.js'
+              );
+              await validateGeneratedArtifacts(validationArtifacts, {
+                maxDiffPercent: request.maxVisualDiffPercent ?? 0.1,
+                compare: (before, after) =>
+                  compareVisually(before, after, {
+                    diff: {
+                      maxDiffPercent: request.maxVisualDiffPercent ?? 0.1,
+                    },
+                  }),
+              });
+            }
+          : undefined;
+      await commitOutputTransaction(outputDir, outputContents, {
+        ...(preCommitValidate === undefined ? {} : { preCommitValidate }),
+      });
       if (config.cache) {
         for (const result of work) {
           if (

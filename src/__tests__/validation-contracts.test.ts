@@ -58,44 +58,59 @@ describe('BuildCommand --validate (Directive 02)', () => {
     mockedCompare.mockReset();
   });
 
-  function fakeCompiler(reportExit = ExitCode.Success): SVGCompiler {
-    const artifact = {
-      source: srcPath,
-      output: outPath,
-      componentName: 'Icon',
-      status: 'created' as const,
-      byteLength: SVG.length,
-      sha256: 'deadbeef',
-    };
+  /**
+   * A compiler stand-in that records the request it received and returns a
+   * report. Visual validation now happens inside the compiler's pre-commit
+   * transaction hook (see semantic-visual-validation.test.ts and
+   * output-transaction tests), so here we assert BuildCommand correctly
+   * forwards `--validate` rather than re-implementing raw comparison.
+   */
+  function fakeCompiler(reportExit = ExitCode.Success): {
+    compiler: SVGCompiler;
+    build: jest.Mock;
+  } {
+    const build = jest.fn(async () =>
+      createBuildReport({ exitCode: reportExit })
+    );
     return {
-      build: async () =>
-        createBuildReport({ exitCode: reportExit, artifacts: [artifact] }),
-      config: { explain: () => [] },
-    } as unknown as SVGCompiler;
+      compiler: {
+        build,
+        config: { explain: () => [] },
+      } as unknown as SVGCompiler,
+      build,
+    };
   }
 
-  it('runs the visual comparison over generated artifacts', async () => {
-    mockedCompare.mockResolvedValue({
-      passed: true,
-      mismatchCount: 0,
-      mismatchPercent: 0,
-      totalPixels: 100,
-      message: 'ok',
-    });
-    const report = await new BuildCommand(fakeCompiler()).execute({
+  it('forwards validate=true to the compiler (validation runs pre-commit)', async () => {
+    const { compiler, build } = fakeCompiler();
+    const report = await new BuildCommand(compiler).execute({
       src: srcPath,
       out: outPath,
       validate: true,
     } as never);
-    expect(mockedCompare).toHaveBeenCalledTimes(1);
+    expect(build).toHaveBeenCalledTimes(1);
+    expect(build.mock.calls[0][0]).toMatchObject({ validate: true });
     expect(report.exitCode).toBe(ExitCode.Success);
+    // The raw source file must NOT be re-rasterized by the command anymore.
+    expect(mockedCompare).not.toHaveBeenCalled();
   });
 
-  it('fails with a non-zero exit code when validation is unavailable', async () => {
-    mockedCompare.mockRejectedValue(
-      new Error('Visual rasterization requires the optional sharp dependency')
-    );
-    const report = await new BuildCommand(fakeCompiler()).execute({
+  it('surfaces a fail-closed validation report from the compiler', async () => {
+    const failed = createBuildReport({
+      exitCode: ExitCode.VisualRegression,
+      diagnostics: [
+        {
+          code: 'E_VALIDATION_UNAVAILABLE',
+          severity: 'error',
+          message: 'engine unavailable',
+        },
+      ],
+    });
+    const compiler = {
+      build: async () => failed,
+      config: { explain: () => [] },
+    } as unknown as SVGCompiler;
+    const report = await new BuildCommand(compiler).execute({
       src: srcPath,
       out: outPath,
       validate: true,
@@ -107,36 +122,18 @@ describe('BuildCommand --validate (Directive 02)', () => {
     );
   });
 
-  it('fails with VisualRegression when a diff threshold is exceeded', async () => {
-    mockedCompare.mockResolvedValue({
-      passed: false,
-      mismatchCount: 50,
-      mismatchPercent: 12.5,
-      totalPixels: 400,
-      message: 'Visual diff failed',
-    });
-    const report = await new BuildCommand(fakeCompiler()).execute({
-      src: srcPath,
-      out: outPath,
-      validate: true,
-    } as never);
-    expect(report.exitCode).toBe(ExitCode.VisualRegression);
-    expect(report.diagnostics.map(d => d.code)).toContain(
-      'E_VISUAL_REGRESSION'
-    );
-  });
-
-  it('does not invoke validation when --validate is absent', async () => {
-    const report = await new BuildCommand(fakeCompiler()).execute({
+  it('does not request validation when --validate is absent', async () => {
+    const { compiler, build } = fakeCompiler();
+    await new BuildCommand(compiler).execute({
       src: srcPath,
       out: outPath,
     } as never);
-    expect(mockedCompare).not.toHaveBeenCalled();
-    expect(report.exitCode).toBe(ExitCode.Success);
+    expect(build.mock.calls[0][0]).not.toMatchObject({ validate: true });
   });
 
   it('rejects --validate with planning-only modes', () => {
-    const command = new BuildCommand(fakeCompiler());
+    const { compiler } = fakeCompiler();
+    const command = new BuildCommand(compiler);
     expect(() =>
       command.validate({
         src: srcPath,
@@ -292,6 +289,35 @@ describe('EnhancedPluginManager validation (Directive 04)', () => {
       code: 'E_PLUGIN_VALIDATION_FAILED',
       exitCode: ExitCode.PluginFailure,
     });
+    const metrics = manager.getMetrics();
+    expect(metrics[metrics.length - 1].validationPassed).toBe(false);
+  });
+
+  it('a diff-threshold violation is a classified non-zero failure, not a fail-open skip', async () => {
+    // The transform meaningfully changes the rendering.
+    mockedCompare.mockResolvedValue({
+      passed: false,
+      mismatchCount: 51,
+      mismatchPercent: 51.75,
+      totalPixels: 100,
+      message: 'Visual diff failed',
+    });
+    manager.registerPlugin(
+      plugin({
+        validation: { enabled: true, maxDiffPercent: 1 } as never,
+      })
+    );
+    await expect(
+      manager.executeHook('after-serialize', {
+        content: SVG,
+        metadata: new Map(),
+      } as never)
+    ).rejects.toMatchObject({
+      code: 'E_PLUGIN_VALIDATION_FAILED',
+      exitCode: ExitCode.PluginFailure,
+      metadata: expect.objectContaining({ reason: 'threshold-exceeded' }),
+    });
+    // The fail-open path used to mutate context with skipRemaining instead.
     const metrics = manager.getMetrics();
     expect(metrics[metrics.length - 1].validationPassed).toBe(false);
   });

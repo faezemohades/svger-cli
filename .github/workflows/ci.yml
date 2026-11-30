@@ -101,6 +101,49 @@ jobs:
       - name: Type-check
         run: npx tsc --noEmit -p tsconfig.json
 
+  build-validation-real-engine:
+    name: Build Validation - Real Engine Qualification
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24.x
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install optional rasterizer set (sharp + pixelmatch + pngjs)
+        # The default matrix intentionally omits sharp; this qualification job
+        # installs the tested optional set on purpose so the real visual-diff
+        # engine runs instead of self-skipping. Installed without touching the
+        # lockfile or the public dependency contract.
+        run: npm install --no-save --package-lock=false sharp@^0.35.5 pixelmatch pngjs
+
+      - name: Run build-validation real-engine suite
+        id: real-engine
+        shell: bash
+        run: |
+          set +e
+          npm run test:build-validation:real-engine 2>&1 | tee "$RUNNER_TEMP/real-engine.log"
+          suite_status=${PIPESTATUS[0]}
+          echo "suite_status=${suite_status}" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Require explicit PASS (a zero-exit self-skip is not success)
+        run: node scripts/report-validation-outcome.mjs "$RUNNER_TEMP/real-engine.log" "build-validation real-engine"
+
+      - name: Fail if the suite exited non-zero
+        if: steps.real-engine.outputs.suite_status != '0'
+        run: |
+          echo "real-engine suite exited with status ${{ steps.real-engine.outputs.suite_status }}"
+          exit 1
+
   build:
     name: Build Package
     runs-on: ubuntu-latest

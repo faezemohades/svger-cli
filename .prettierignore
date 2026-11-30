@@ -18,3 +18,5 @@ yarn-error.log*
 *.swp
 *.swo
 *~
+# Golden generation baseline: verbatim generator output, must stay byte-identical.
+tests/__fixtures__/g1-generation/

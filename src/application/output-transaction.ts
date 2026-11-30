@@ -117,10 +117,10 @@ async function assertNoSymlinkEscape(
   candidate: string,
   label: string
 ): Promise<void> {
-  if (!isDescendant(recoveryDirectory, candidate)) {
-    throw new Error(`${label} escapes the authorized recovery directory.`);
-  }
-
+  // The physical (realpath) candidate must live inside the physical
+  // authorization boundary. Resolving BOTH sides keeps the check exact even
+  // when leading directories are platform symlinks (e.g. macOS `/var` ->
+  // `/private/var`, which backs os.tmpdir()).
   let ancestor = candidate;
   let stat = await lstatOrUndefined(ancestor);
   if (stat?.isSymbolicLink()) {
@@ -139,9 +139,10 @@ async function assertNoSymlinkEscape(
   }
 
   const physicalAncestor = await fs.realpath(ancestor);
+  const physicalRoot = await fs.realpath(recoveryDirectory);
   if (
-    !isDescendant(recoveryDirectory, physicalAncestor) &&
-    physicalAncestor !== recoveryDirectory
+    !isDescendant(physicalRoot, physicalAncestor) &&
+    physicalAncestor !== physicalRoot
   ) {
     throw new Error(`${label} escapes through a symbolic link.`);
   }
@@ -317,6 +318,24 @@ export interface OutputContent {
   content: string;
 }
 
+/**
+ * Optional pre-commit validation hook.
+ *
+ * Invoked after all outputs are staged privately but BEFORE any file is
+ * published to the output directory. Throwing aborts the transaction with no
+ * user-visible changes, and staging is cleaned up. This lets callers validate
+ * generated content (e.g. visual-regression checks) without ever publishing
+ * invalid artifacts.
+ */
+export type PreCommitValidation = (
+  staged: readonly OutputContent[]
+) => Promise<void>;
+
+export interface CommitOutputTransactionOptions {
+  /** Validate staged outputs before they are published to the output dir. */
+  preCommitValidate?: PreCommitValidation;
+}
+
 // Serialize in-process transactions targeting the same output directory. Each
 // transaction still stages privately; the lock only protects the shared final
 // names and the hadOriginal snapshots from interleaving with another commit.
@@ -401,8 +420,12 @@ async function writeJournalAtomic(
 }
 
 async function rollbackJournal(journal: TransactionJournal): Promise<void> {
-  // Use the same marker-backed rollback path as recovery. If this process is
-  // interrupted, the journal and per-entry markers remain resumable.
+  // Use the same marker-backed, symlink-guarded rollback path as recovery. If
+  // this process is interrupted, the journal and per-entry markers remain
+  // resumable. The boundary is the lexical parent of the staging directory;
+  // `assertNoSymlinkEscape` compares realpaths on both sides, so this stays
+  // correct even when the temporary root is a platform symlink
+  // (macOS `/var` -> `/private/var`, which backs os.tmpdir()).
   await rollbackValidatedJournal({
     ...journal,
     recoveryDirectory: path.dirname(journal.stageDir),
@@ -509,20 +532,43 @@ async function removeValidatedStageDirectory(
   await fs.rm(journal.stageDir, { recursive: true, force: true });
 }
 
+/**
+ * Keep only the last content for each output name so the same output is never
+ * staged/renamed twice (which would corrupt the backup/rollback bookkeeping).
+ */
+function dedupeOutputContents(
+  contents: readonly OutputContent[]
+): readonly OutputContent[] {
+  const byName = new Map<string, OutputContent>();
+  for (const item of contents) byName.set(item.outputFileName, item);
+  return [...byName.values()];
+}
+
 /** Commit a complete set of files through same-filesystem atomic renames. */
 export async function commitOutputTransaction(
   outputDir: string,
-  contents: readonly OutputContent[]
+  contents: readonly OutputContent[],
+  options: CommitOutputTransactionOptions = {}
 ): Promise<void> {
-  if (contents.length === 0) return;
+  const unique = dedupeOutputContents(contents);
+  if (unique.length === 0) {
+    // An unchanged build publishes nothing, but a requested pre-commit
+    // validation must STILL run. Silently returning here would let an
+    // unchanged build report success without validating any output.
+    if (options.preCommitValidate) {
+      await options.preCommitValidate([]);
+    }
+    return;
+  }
   return withOutputDirectoryLock(outputDir, () =>
-    commitOutputTransactionLocked(outputDir, contents)
+    commitOutputTransactionLocked(outputDir, unique, options)
   );
 }
 
 async function commitOutputTransactionLocked(
   outputDir: string,
-  contents: readonly OutputContent[]
+  contents: readonly OutputContent[],
+  options: CommitOutputTransactionOptions = {}
 ): Promise<void> {
   const resolvedOutputDir = path.resolve(outputDir);
   const parentDir = path.dirname(resolvedOutputDir);
@@ -543,6 +589,9 @@ async function commitOutputTransactionLocked(
   );
   let committedJournalPersisted = false;
   let journal: TransactionJournal | undefined;
+  // Preserve the pre-commit validation error (e.g. E_VISUAL_REGRESSION) so it
+  // can be re-thrown with its own stable code once rollback completes.
+  let preCommitError: unknown;
 
   try {
     for (const item of contents) {
@@ -579,6 +628,30 @@ async function commitOutputTransactionLocked(
       entries,
     };
     await writeJournalAtomic(journalPath, journal);
+
+    // Run optional validation on staged content BEFORE publishing. A thrown
+    // error aborts here; the catch block rolls back (nothing was published, so
+    // rollback only cleans staging) and the caller receives the validation
+    // error with its own stable code.
+    if (options.preCommitValidate) {
+      // `entries` is built in the same order as `contents`, so staged output
+      // and content line up by index.
+      try {
+        await options.preCommitValidate(
+          contents.map((item, index) => ({
+            outputFileName: path.relative(
+              resolvedOutputDir,
+              entries[index].outputPath
+            ),
+            content: item.content,
+          }))
+        );
+      } catch (validationError) {
+        preCommitError = validationError;
+        throw validationError;
+      }
+    }
+
     await fs.mkdir(resolvedOutputDir, { recursive: true });
     journal.state = 'committing';
     await writeJournalAtomic(journalPath, journal);
@@ -640,6 +713,13 @@ async function commitOutputTransactionLocked(
           },
         }
       );
+    }
+    // Rollback succeeded and nothing was published. Surface the original
+    // pre-commit validation error with its own stable code (e.g.
+    // E_VISUAL_REGRESSION) rather than a generic transaction failure, so
+    // callers can classify the cause deterministically across platforms.
+    if (preCommitError !== undefined) {
+      throw preCommitError;
     }
     if (
       typeof error === 'object' &&
@@ -706,13 +786,14 @@ export interface RecoveryReport {
 export async function recoverOutputTransactions(
   searchDirectory: string
 ): Promise<RecoveryReport> {
-  let directory = path.resolve(searchDirectory);
+  // Keep the caller-supplied lexical directory as the authorization boundary
+  // and join journal paths from it. `assertNoSymlinkEscape` realpaths both the
+  // boundary and each candidate, so this remains safe even when the directory
+  // is itself reached through a platform symlink (macOS `/var` -> `/private/var`).
+  const directory = path.resolve(searchDirectory);
   let names: string[];
   try {
     names = await fs.readdir(directory);
-    // Use the physical directory as the authorization boundary. A caller may
-    // name it through a symlink, but journal paths must never escape its target.
-    directory = await fs.realpath(directory);
   } catch (error) {
     throw new DiagnosticError(
       'E_RECOVERY_SCAN',

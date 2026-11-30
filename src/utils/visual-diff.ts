@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 
@@ -180,31 +179,21 @@ async function loadVisualDiffDependencies() {
 
   try {
     assertRasterizerCompatibility(process.versions.node, '0.35.5');
-    // Inspect package metadata before loading native code, so an older optional
-    // installation is rejected before its renderer is initialized.
-    const sharpPackageJsonPath = require.resolve('sharp/package.json');
-    const sharpMetadata = JSON.parse(
-      readFileSync(sharpPackageJsonPath, 'utf8')
-    ) as { version?: unknown };
-    if (typeof sharpMetadata.version !== 'string') {
-      throw new VisualDiffError(
-        'Visual rasterization could not verify the installed sharp package version; refusing to load an unverified renderer.',
-        'DEPENDENCY_UNAVAILABLE'
-      );
-    }
-    assertRasterizerCompatibility(process.versions.node, sharpMetadata.version);
-
-    // Keep this dynamic so TypeScript does not require the optional package at build time.
+    // Load the optional native module dynamically so TypeScript does not
+    // require it at build time. `sharp` >=0.35 does not export its
+    // `package.json` (ERR_PACKAGE_PATH_NOT_EXPORTED), so the installed version
+    // is verified from the module's own `versions.sharp` metadata instead.
     const sharpEntryPoint = require.resolve('sharp');
     const sharpModule = await import(pathToFileURL(sharpEntryPoint).href);
-    const sharpCandidate = sharpModule.default;
-    const installedSharpVersion = sharpCandidate?.versions?.sharp;
-    if (
-      typeof installedSharpVersion !== 'string' ||
-      installedSharpVersion !== sharpMetadata.version
-    ) {
+    const sharpCandidate =
+      // CJS interop: `import()` may expose the callable via `.default`.
+      (sharpModule as { default?: unknown }).default ?? sharpModule;
+    const installedSharpVersion = (
+      sharpCandidate as { versions?: { sharp?: unknown } }
+    ).versions?.sharp;
+    if (typeof installedSharpVersion !== 'string') {
       throw new VisualDiffError(
-        'Visual rasterization found inconsistent sharp package and runtime versions; refusing to use an unverified renderer.',
+        'Visual rasterization could not verify the installed sharp version; refusing to load an unverified renderer.',
         'DEPENDENCY_UNAVAILABLE'
       );
     }
