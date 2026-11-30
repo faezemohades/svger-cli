@@ -95,11 +95,26 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install TypeScript ${{ matrix.typescript }}
-        run: npm install --no-save --package-lock=false typescript@${{ matrix.typescript }}
+      # Install the matrix TypeScript into an isolated prefix instead of the
+      # project tree. TypeScript 7 is a real major, but ts-jest (used by the
+      # Jest suite, never by this type-check job) declares a
+      # peerDependency "typescript >=4.3 <7". Installing TS 7 into the project
+      # tree therefore fails with ERESOLVE before tsc ever runs. This job only
+      # runs `tsc --noEmit` over src (tests are excluded from tsconfig), so an
+      # isolated TS install is both sufficient and avoids weakening the peer
+      # contract (no --force / --legacy-peer-deps against the project tree).
+      - name: Install TypeScript ${{ matrix.typescript }} (isolated)
+        run: |
+          set -euo pipefail
+          prefix="$RUNNER_TEMP/ts-${{ matrix.typescript }}"
+          npm install --prefix "$prefix" --no-save --package-lock=false "typescript@${{ matrix.typescript }}"
 
       - name: Type-check
-        run: npx tsc --noEmit -p tsconfig.json
+        run: |
+          set -euo pipefail
+          tsc_bin="$RUNNER_TEMP/ts-${{ matrix.typescript }}/node_modules/.bin/tsc"
+          "$tsc_bin" --version
+          "$tsc_bin" --noEmit -p tsconfig.json
 
   build-validation-real-engine:
     name: Build Validation - Real Engine Qualification
