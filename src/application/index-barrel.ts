@@ -1,7 +1,7 @@
 /**
  * Parser-based, non-destructive barrel index maintenance.
  *
- * The previous implementation reconstructed an existing `index` by scanning it
+ * A previous implementation reconstructed an existing `index` by scanning it
  * line-by-line with a regular expression. That silently dropped anything it did
  * not recognise (comments, imports, local declarations, multiline exports), and
  * could corrupt a hand-authored barrel. This module instead parses the existing
@@ -9,20 +9,35 @@
  *
  *   - The whole file is treated as a module; its top-level statements are
  *     classified.
- *   - Only the `export … from '<module>'` statement that already targets the
- *     component being (re)generated is removed. Every other statement —
- *     imports, local declarations, `export *`, `export { … }` without `from`,
- *     and re-exports from other modules — is preserved byte-for-byte, including
- *     the comments that sit in the gaps between statements.
+ *   - Only the statement that already targets the component being (re)generated
+ *     is removed. This covers both `export { … } from '<module>'` (named /
+ *     default re-export) and `export * from '<module>'` (wildcard re-export).
+ *     Every other statement — imports, local declarations, `export { … }`
+ *     without `from`, and re-exports from other modules — is preserved
+ *     byte-for-byte, including the comments and blank lines in the gaps between
+ *     statements and the file's original line endings (LF or CRLF).
  *   - The new component export is appended deterministically, so repeated
  *     generation is idempotent.
  *
+ * Non-destructive guarantee: retained regions are never reflowed. Unlike the
+ * previous implementation, no global whitespace normalization (collapsing blank
+ * runs, trimming trailing spaces) is ever applied to the whole file, because
+ * that would silently rewrite the *contents* of multiline template literals,
+ * string literals, comments, and CRLF files. Only the exact byte range of a
+ * removed statement (plus the single line terminator that trails it) is
+ * touched.
+ *
  * Safety contract:
  *   - If the existing content cannot be parsed as a module, `planBarrelUpdate`
- *     throws (E_INDEX_UNPARSEABLE) instead of guessing. Callers must surface
- *     that error and leave the file untouched (no silent overwrite).
- *   - Re-exports whose module specifier escapes the output root are dropped,
- *     matching the previous security posture.
+ *     throws `E_INDEX_UNPARSEABLE` instead of guessing.
+ *   - If a removable re-export cannot be removed without also removing
+ *     content that must be preserved (e.g. it shares a physical line with other
+ *     code, or a trailing same-line comment), `planBarrelUpdate` throws
+ *     `E_INDEX_UNSAFE_REWRITE` rather than risk corrupting a hand-authored
+ *     barrel. Callers must surface these errors and leave the file untouched.
+ *   - Re-exports (`export { … } from`, `export * from`, `export * as ns from`)
+ *     whose module specifier escapes the output root are removed, applying the
+ *     same policy to named and wildcard forms.
  */
 
 import path from 'path';
@@ -31,21 +46,19 @@ import type { File, Node, Statement } from '@babel/types';
 import { DiagnosticError, ExitCode } from '../contracts/diagnostics.js';
 
 export interface BarrelEntry {
-  /** Component name (ordering only; not required for idempotence). */
-  readonly componentName: string;
-  /** The full `export … from '<specifier>';` statement to emit. */
-  readonly exportStatement: string;
   /**
-   * Absolute path (without extension) that the export's specifier resolves to.
-   * Used to detect and replace an existing entry for the same component.
+   * Absolute path (without extension) that the component being generated
+   * resolves to. Used to detect and replace an existing entry for it.
    */
   readonly resolvedStem: string;
+  /** The full `export … from '<specifier>';` statement to emit. */
+  readonly exportStatement: string;
 }
 
 export interface PlanBarrelUpdateParams {
   /** Existing file content, or '' when the file does not exist yet. */
   readonly previousContent: string;
-  /** Absolute output root; re-exports escaping it are dropped. */
+  /** Absolute output root; re-exports escaping it are removed. */
   readonly outputRoot: string;
   /** Directory of the index file (specifiers resolve relative to it). */
   readonly indexDir: string;
@@ -57,9 +70,21 @@ export interface PlanBarrelUpdateParams {
    * banner stays consistent with the rest of svger-cli.
    */
   readonly freshContent: string;
+  /** Absolute path of the index file, used only for diagnostics. */
+  readonly indexFile?: string;
 }
 
 const PARSER_PLUGINS: ParserPlugin[] = ['typescript', 'jsx'];
+
+function unparseable(file: string, error: unknown): DiagnosticError {
+  return new DiagnosticError(
+    'E_INDEX_UNPARSEABLE',
+    `The existing index could not be parsed and will not be modified: ${
+      error instanceof Error ? error.message : String(error)
+    }`,
+    { exitCode: ExitCode.FilesystemFailure, file, cause: error }
+  );
+}
 
 function parseModule(content: string, file: string): File {
   try {
@@ -70,13 +95,7 @@ function parseModule(content: string, file: string): File {
       errorRecovery: false,
     });
   } catch (error) {
-    throw new DiagnosticError(
-      'E_INDEX_UNPARSEABLE',
-      `The existing index could not be parsed and will not be modified: ${
-        error instanceof Error ? error.message : String(error)
-      }`,
-      { exitCode: ExitCode.FilesystemFailure, file, cause: error }
-    );
+    throw unparseable(file, error);
   }
 }
 
@@ -88,12 +107,16 @@ function nodeEnd(node: Node): number {
   return node.end ?? 0;
 }
 
+/** The module specifier of a re-export statement, if it has one. */
 function sourceValue(statement: Statement): string | undefined {
-  const source = (statement as { source?: unknown }).source as
-    { value?: unknown } | null | undefined;
-  return source && typeof source.value === 'string'
-    ? (source.value as string)
-    : undefined;
+  if (
+    statement.type !== 'ExportNamedDeclaration' &&
+    statement.type !== 'ExportAllDeclaration'
+  ) {
+    return undefined;
+  }
+  const source = statement.source;
+  return source && typeof source.value === 'string' ? source.value : undefined;
 }
 
 function isWithin(root: string, candidate: string): boolean {
@@ -112,11 +135,11 @@ function stemOf(filePath: string): string {
 }
 
 /**
- * Decide whether an `export … from '<specifier>'` statement should be dropped
- * because it is (a) the entry for the component being regenerated or (b) a
- * re-export that escapes the output root.
+ * Decide whether a relative re-export statement should be removed because it is
+ * (a) the entry for the component being regenerated or (b) a re-export that
+ * escapes the output root. Applies uniformly to named and wildcard re-exports.
  */
-function shouldDropExport(
+function shouldRemoveExport(
   specifier: string,
   indexDir: string,
   outputRoot: string,
@@ -124,111 +147,172 @@ function shouldDropExport(
 ): boolean {
   if (!specifier.startsWith('.')) return false;
   const resolved = path.resolve(indexDir, specifier);
-  const targetStem = entry.resolvedStem;
   // The same component may be referenced with or without its extension.
-  if (resolved === targetStem || stemOf(resolved) === targetStem) {
+  if (
+    resolved === entry.resolvedStem ||
+    stemOf(resolved) === entry.resolvedStem
+  ) {
     return true;
   }
   return !isWithin(outputRoot, resolved);
 }
 
-interface ReassembledRange {
-  readonly content: string;
+/** Detect the dominant line separator in `content` (defaults to LF). */
+function detectLineEnding(content: string): '\n' | '\r\n' {
+  const crlf = (content.match(/\r\n/g) ?? []).length;
+  const lf = (content.match(/(?<!\r)\n/g) ?? []).length;
+  return crlf > lf ? '\r\n' : '\n';
+}
+
+interface Range {
+  start: number;
+  end: number;
 }
 
 /**
- * Walk the top-level statements, preserving every gap (comments/whitespace)
- * except the dropped statement's own text, and replacing that statement with
- * nothing (including the trailing whitespace on its line).
+ * Compute the byte range to delete for a removable statement so that exactly
+ * that statement disappears, together with (a) the indentation that precedes it
+ * on its own line and (b) the single line terminator that follows it.
+ *
+ * This is deliberately conservative: if the statement shares its physical line
+ * with other code (before or after), or is trailed by a same-line comment, the
+ * removal would also delete retained content, so we refuse rather than corrupt.
+ *
+ * @throws DiagnosticError `E_INDEX_UNSAFE_REWRITE` when removal is ambiguous.
  */
-function reassemble(
-  previousContent: string,
-  file: string,
-  outputRoot: string,
-  indexDir: string,
-  entry: BarrelEntry
-): ReassembledRange {
-  const ast = parseModule(previousContent, file);
-  const body = ast.program.body;
+function removableRange(
+  content: string,
+  statement: Statement,
+  file: string
+): Range {
+  const start = nodeStart(statement);
+  const end = nodeEnd(statement);
 
-  // Keep a source cursor so gaps between statements are copied verbatim.
-  let cursor = 0;
-  let output = '';
-
-  for (const statement of body) {
-    const start = nodeStart(statement);
-    const end = nodeEnd(statement);
-    // Gap from the previous statement (or file start) to this one: contains
-    // indentation and comments. Copy it verbatim.
-    output += previousContent.slice(cursor, start);
-
-    let drop = false;
-    if (statement.type === 'ExportNamedDeclaration') {
-      const specifier = sourceValue(statement);
-      if (specifier !== undefined) {
-        drop = shouldDropExport(specifier, indexDir, outputRoot, entry);
-      }
+  // Expand backwards across only spaces/tabs to the start of the line.
+  let lineStart = start;
+  while (lineStart > 0) {
+    const char = content[lineStart - 1];
+    if (char === ' ' || char === '\t') {
+      lineStart--;
+      continue;
     }
-
-    if (drop) {
-      // Swallow trailing whitespace that belonged to the dropped statement's
-      // line so we do not leave a blank line behind.
-      let after = end;
-      while (
-        after < previousContent.length &&
-        /[ \t]/.test(previousContent[after])
-      ) {
-        after++;
-      }
-      if (previousContent[after] === '\n') after++;
-      cursor = after;
-    } else {
-      output += previousContent.slice(start, end);
-      cursor = end;
-    }
+    break;
   }
-  // Remaining tail after the last statement.
-  output += previousContent.slice(cursor);
+  const atLineStart = lineStart === 0 || content[lineStart - 1] === '\n';
 
-  return { content: output };
+  // Expand forwards across only spaces/tabs and an optional `;`, then a single
+  // line terminator (\r\n or \n).
+  let after = end;
+  while (after < content.length) {
+    const char = content[after];
+    if (char === ' ' || char === '\t') {
+      after++;
+      continue;
+    }
+    break;
+  }
+  // A statement sharing its line with a trailing comment (or other code after
+  // the line terminator) is unsafe to remove wholesale.
+  let terminatorEnd = after;
+  if (content.startsWith('\r\n', terminatorEnd)) {
+    terminatorEnd += 2;
+  } else if (content[terminatorEnd] === '\n') {
+    terminatorEnd += 1;
+  } else if (terminatorEnd < content.length) {
+    // Non-whitespace follows the statement on the same line (e.g. a trailing
+    // comment or another statement). Removing just the statement would leave
+    // dangling content, so treat this as unsafe.
+    throw new DiagnosticError(
+      'E_INDEX_UNSAFE_REWRITE',
+      'An existing export shares its line with other content and cannot be ' +
+        'removed without modifying user-authored code; the index was left ' +
+        'unchanged.',
+      { exitCode: ExitCode.FilesystemFailure, file }
+    );
+  }
+
+  if (!atLineStart) {
+    // The statement does not begin its own line (other code precedes it on the
+    // same line). Removing the full range would drop that other code too.
+    throw new DiagnosticError(
+      'E_INDEX_UNSAFE_REWRITE',
+      'An existing export does not start its own line and cannot be removed ' +
+        'without modifying user-authored code; the index was left unchanged.',
+      { exitCode: ExitCode.FilesystemFailure, file }
+    );
+  }
+
+  return { start: lineStart, end: terminatorEnd };
 }
 
-function collapseBlankRuns(text: string): string {
-  // Drop trailing spaces and squash runs of 3+ newlines (which appear when a
-  // dropped statement leaves a gap) to a single blank line, then trim the very
-  // end. Internal single blank lines are preserved.
-  return text
-    .replace(/[ \t]+$/gm, '')
-    .replace(/\n{3,}/g, '\n\n')
-    .trimEnd();
+function mergeRanges(ranges: Range[]): Range[] {
+  if (ranges.length === 0) return ranges;
+  const sorted = [...ranges].sort((left, right) => left.start - right.start);
+  const merged: Range[] = [sorted[0]];
+  for (const range of sorted.slice(1)) {
+    const last = merged[merged.length - 1];
+    if (range.start <= last.end) {
+      last.end = Math.max(last.end, range.end);
+    } else {
+      merged.push({ ...range });
+    }
+  }
+  return merged;
+}
+
+/**
+ * Remove the given byte ranges from `content`, preserving every other byte
+ * verbatim (including CRLF, trailing spaces, comments, and template literals).
+ */
+function removeRanges(content: string, ranges: Range[]): string {
+  if (ranges.length === 0) return content;
+  const merged = mergeRanges(ranges);
+  let output = '';
+  let cursor = 0;
+  for (const range of merged) {
+    output += content.slice(cursor, range.start);
+    cursor = range.end;
+  }
+  output += content.slice(cursor);
+  return output;
 }
 
 /**
  * Compute the new barrel content for adding/replacing one component entry.
  *
  * @throws DiagnosticError `E_INDEX_UNPARSEABLE` when `previousContent` is not
- *   parseable; the caller must not write anything in that case.
+ *   parseable, or `E_INDEX_UNSAFE_REWRITE` when a removable export cannot be
+ *   removed without touching retained content. In both cases the caller must
+ *   not write anything.
  */
 export function planBarrelUpdate(params: PlanBarrelUpdateParams): string {
   const { previousContent, outputRoot, indexDir, entry, freshContent } = params;
+  const file = params.indexFile ?? path.join(indexDir, 'index');
 
   if (previousContent.trim().length === 0) {
     return freshContent;
   }
 
-  const exportStatement = entry.exportStatement.trim();
-  const { content } = reassemble(
-    previousContent,
-    path.join(indexDir, 'index'),
-    outputRoot,
-    indexDir,
-    entry
-  );
-  const preservedBody = collapseBlankRuns(content);
-  if (preservedBody.length === 0) {
-    return `${exportStatement}\n`;
+  const ast = parseModule(previousContent, file);
+  const ranges: Range[] = [];
+  for (const statement of ast.program.body) {
+    const specifier = sourceValue(statement);
+    if (specifier === undefined) continue;
+    if (!shouldRemoveExport(specifier, indexDir, outputRoot, entry)) continue;
+    ranges.push(removableRange(previousContent, statement, file));
   }
-  // Append the canonical export after the preserved body, separated by exactly
-  // one newline, so repeated generation is idempotent.
-  return `${preservedBody}\n${exportStatement}\n`;
+
+  const preserved = removeRanges(previousContent, ranges);
+  if (preserved.trim().length === 0) {
+    // Everything that remained was removed; emit just the managed export.
+    return `${entry.exportStatement.trim()}\n`;
+  }
+
+  // Append the canonical export using the file's existing line separator, so
+  // the operation is idempotent and CRLF files stay CRLF. Preserve the exact
+  // retained bytes; only ensure a single trailing newline separates the
+  // appended statement from the preserved body.
+  const eol = detectLineEnding(previousContent);
+  const body = preserved.replace(/(?:\r?\n)+$/, '');
+  return `${body}${eol}${entry.exportStatement.trim()}${eol}`;
 }

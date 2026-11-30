@@ -22,7 +22,11 @@ import type {
  * concern. See docs/SVGO-COMPARISON.md for the behavioural differences.
  */
 export type SvgerOptimizationLevel =
-  'none' | 'basic' | 'balanced' | 'aggressive' | 'maximum';
+  | 'none'
+  | 'basic'
+  | 'balanced'
+  | 'aggressive'
+  | 'maximum';
 
 /**
  * Base options for all integrations

@@ -200,7 +200,9 @@ function viteEntryCandidates(): string[] {
       const exportRoot =
         pkg.exports && typeof pkg.exports === 'object'
           ? (pkg.exports['.'] as
-              string | { import?: string; default?: string } | undefined)
+              | string
+              | { import?: string; default?: string }
+              | undefined)
           : undefined;
       const rel =
         (typeof exportRoot === 'string'

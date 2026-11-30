@@ -397,7 +397,9 @@ export class SVGService {
     }
 
     const namingConvention = (mergedConfig.outputConfig?.naming || 'pascal') as
-      'kebab' | 'pascal' | 'camel';
+      | 'kebab'
+      | 'pascal'
+      | 'camel';
     const processorOptions = {
       framework: mergedConfig.framework,
       typescript: mergedConfig.typescript,
@@ -615,8 +617,9 @@ export class SVGService {
       previousContent,
       outputRoot: resolvedOutDir,
       indexDir,
-      entry: { componentName, exportStatement, resolvedStem },
+      entry: { exportStatement, resolvedStem },
       freshContent,
+      indexFile: absoluteIndexPath,
     });
   }
 
