@@ -22,3 +22,5 @@ baselines/** -text
 *.yaml text eol=lf
 *.css text eol=lf
 *.svg text eol=lf
+*.vue text eol=lf
+*.svelte text eol=lf

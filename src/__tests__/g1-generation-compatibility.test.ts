@@ -110,12 +110,20 @@ describe('G1-REVIEW-04 Evidence 4: no-flag generation stays compatible', () => {
             'utf8'
           );
           const actual = await fs.readFile(path.join(out, name), 'utf8');
+          // Compare modulo line endings. The golden fixture is stored as LF,
+          // but a Windows checkout (core.autocrlf) can materialize checked-in
+          // fixtures as CRLF, and git may not cover every generated extension
+          // (e.g. .vue/.svelte). Normalizing to LF keeps the golden comparison
+          // identical across platforms while still catching any real content
+          // change in the default generation path.
+          const normalizeEol = (text: string): string =>
+            text.replace(/\r\n?/gu, '\n');
           expect({
             file: `${framework}-${typescript}/${name}`,
-            actual,
+            actual: normalizeEol(actual),
           }).toEqual({
             file: `${framework}-${typescript}/${name}`,
-            actual: expected,
+            actual: normalizeEol(expected),
           });
           compared += 1;
         }

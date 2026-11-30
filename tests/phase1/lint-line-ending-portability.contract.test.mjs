@@ -43,7 +43,7 @@ for (const line of gitattributes) {
   rulesByGlob.set(glob, new Set(attrs));
 }
 
-for (const extension of ['ts', 'tsx', 'js', 'cjs', 'mjs']) {
+for (const extension of ['ts', 'tsx', 'js', 'cjs', 'mjs', 'vue', 'svelte']) {
   const attrs = rulesByGlob.get(`*.${extension}`);
   assert.ok(
     attrs,
