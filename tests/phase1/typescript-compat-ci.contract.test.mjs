@@ -19,15 +19,18 @@ const tsJest = JSON.parse(
 );
 
 // Regression guard for the "TypeScript 7.0.2" CI job failure (ERESOLVE).
-// ts-jest declares peerDependency typescript ">=4.3 <7", so installing a TS 7
-// major into the project tree fails before tsc runs. The type-check job only
-// needs `tsc`, so it must install the matrix TypeScript into an isolated
-// prefix rather than mutating the project dependency tree.
+// ts-jest declares a peerDependency range on typescript that excludes TS 7
+// majors (observed as both ">=4.3 <7" and ">=4.3 <6" depending on the resolved
+// ts-jest), so installing a TS 7 major into the project tree fails before tsc
+// runs. The type-check job only needs `tsc`, so it must install the matrix
+// TypeScript into an isolated prefix rather than mutating the project tree.
 const tsMajorFloor = tsJest.peerDependencies?.typescript ?? '';
-assert.match(
-  tsMajorFloor,
-  /<\s*7\b/u,
-  'Expected ts-jest to still exclude TS 7; if a TS7-compatible ts-jest lands, revisit this isolation'
+// The peer upper bound must exclude major 7. Accept any "<N" where N <= 7 so
+// this guard stays valid whether ts-jest resolves to "<7" or "<6".
+const upperBound = /<\s*(\d+)/u.exec(tsMajorFloor)?.[1];
+assert.ok(
+  upperBound !== undefined && Number(upperBound) <= 7,
+  `Expected ts-jest's typescript peer upper bound to exclude TS 7 (got "${tsMajorFloor}"); if a TS7-compatible ts-jest lands, revisit this isolation`
 );
 
 const tsCompatJob = ci.slice(

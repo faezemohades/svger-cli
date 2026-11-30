@@ -148,7 +148,7 @@
     "check:public-contract": "node scripts/check-public-contract.mjs --expected compatibility/public-package-contract.v4.0.9.json --actual package.json",
     "test:phase1:platform": "npm run build && node tests/phase1/planning-contract.test.mjs && node tests/phase1/application-service.contract.test.mjs && node tests/phase1/recovery.contract.test.mjs && node tests/phase1/reproducibility.contract.test.mjs && npm run test:safety-matrix",
     "test:phase1:smoke": "npm run build && node tests/phase1/report-contract.test.mjs && node tests/phase1/application-service.contract.test.mjs && node tests/phase1/recovery.contract.test.mjs",
-    "test:phase1": "npm run build && node tests/phase1/report-contract.test.mjs && node tests/phase1/planning-contract.test.mjs && node tests/phase1/application-service.contract.test.mjs && node tests/phase1/unified-entrypoints.contract.test.mjs && node tests/phase1/cache.contract.test.mjs && node tests/phase1/recovery.contract.test.mjs && node tests/phase1/migration.contract.test.mjs && node tests/phase1/command-hierarchy.contract.test.mjs && node tests/phase1/reproducibility.contract.test.mjs && npm run test:phase1:traceability && npm run check:public-contract && node tests/phase1/governance-policy.contract.test.mjs && node tests/phase1/governance-failure-gates.test.mjs && node tests/phase1/lint-budget-portability.contract.test.mjs && node tests/phase1/recovery-permission-portability.contract.test.mjs && node tests/phase1/typescript-compat-ci.contract.test.mjs && node tests/phase1/angular-compiler-security.contract.test.mjs && node tests/phase1/visual-regression-availability.contract.test.mjs",
+    "test:phase1": "npm run build && node tests/phase1/report-contract.test.mjs && node tests/phase1/planning-contract.test.mjs && node tests/phase1/application-service.contract.test.mjs && node tests/phase1/unified-entrypoints.contract.test.mjs && node tests/phase1/cache.contract.test.mjs && node tests/phase1/recovery.contract.test.mjs && node tests/phase1/migration.contract.test.mjs && node tests/phase1/command-hierarchy.contract.test.mjs && node tests/phase1/reproducibility.contract.test.mjs && npm run test:phase1:traceability && npm run check:public-contract && node tests/phase1/governance-policy.contract.test.mjs && node tests/phase1/governance-failure-gates.test.mjs && node tests/phase1/lint-budget-portability.contract.test.mjs && node tests/phase1/recovery-permission-portability.contract.test.mjs && node tests/phase1/typescript-compat-ci.contract.test.mjs && node tests/phase1/angular-compiler-security.contract.test.mjs && node tests/phase1/visual-regression-availability.contract.test.mjs && node tests/phase1/runtime-dependency-manifest.contract.test.mjs && node tests/phase1/packaging-independence.contract.test.mjs",
     "test:privacy": "node scripts/check-no-telemetry.mjs",
     "test:visual": "node tests/dev/test-visual-diff.js",
     "test:visual:integration": "node tests/dev/test-visual-integration.js",
@@ -286,10 +286,12 @@
     }
   ],
   "license": "MIT",
+  "dependencies": {
+    "@babel/parser": "^7.26.10"
+  },
   "devDependencies": {
     "@angular/compiler": "21.2.26",
     "@angular/core": "21.2.26",
-    "@babel/parser": "^7.26.10",
     "@types/jest": "^29.5.12",
     "@types/node": "^24.10.1",
     "@types/pixelmatch": "^5.2.6",

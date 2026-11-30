@@ -172,19 +172,20 @@ await writeFile(
   path.join(consumerRoot, 'package.json'),
   `${JSON.stringify({ name: 'svger-package-smoke', private: true, type: 'module' }, null, 2)}\n`
 );
-execFileSync(
-  'npm',
-  [
-    'install',
-    '--offline',
-    '--ignore-scripts',
-    '--omit=optional',
-    '--no-audit',
-    '--no-fund',
-    tarballPath,
-  ],
-  { cwd: consumerRoot, stdio: 'pipe' }
-);
+// The tarball now declares a real runtime dependency (@babel/parser, statically
+// imported by dist), so a pure `--offline` install is too strict: that registry
+// entry may not be in the CI runner's cache. Fall back to the network when the
+// offline cache is incomplete while still preferring the cache when possible.
+const installArgs = [
+  'install',
+  '--prefer-offline',
+  '--ignore-scripts',
+  '--omit=optional',
+  '--no-audit',
+  '--no-fund',
+  tarballPath,
+];
+execFileSync('npm', installArgs, { cwd: consumerRoot, stdio: 'pipe' });
 
 const binary = path.join(consumerRoot, 'node_modules', '.bin', 'svger');
 const versionResult = spawnSync(binary, ['--version'], {

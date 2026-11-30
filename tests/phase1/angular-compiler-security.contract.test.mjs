@@ -16,8 +16,14 @@ const repositoryRoot = path.resolve(
 const pkg = JSON.parse(
   await fs.readFile(path.join(repositoryRoot, 'package.json'), 'utf8')
 );
-const compilerSpec = pkg.devDependencies['@angular/compiler'];
-assert.equal(typeof compilerSpec, 'string', '@angular/compiler must be a devDependency');
+const compilerSpec =
+  pkg.optionalDependencies?.['@angular/compiler'] ??
+  pkg.devDependencies?.['@angular/compiler'];
+assert.equal(
+  typeof compilerSpec,
+  'string',
+  '@angular/compiler must be declared (optionalDependencies)'
+);
 
 // Must be an exact pin (the repo pins these deliberately) at a patched major.
 assert.match(compilerSpec, /^\d+\.\d+\.\d+$/u, '@angular/compiler should be exactly pinned');

@@ -4,6 +4,30 @@ Core SVG-to-component generation does not require the visual rasterizer. The `--
 uses `pixelmatch`, `pngjs`, and a compatible `sharp` installation to rasterize and compare SVG
 renderings.
 
+## Runtime dependency set
+
+The package declares its runtime dependency surface explicitly:
+
+- `@babel/parser` is a **runtime dependency** (`dependencies`). The structural extractor used by
+  `--validate` statically imports it in the shipped `dist/` code path, so it must be present for the
+  CLI to load at all (this is why it is not a development-only dependency).
+- `@vue/compiler-sfc`, `svelte`, and `@angular/compiler` are **not** hard runtime dependencies. They
+  are loaded lazily, only when validating a component for that framework, through a guarded dynamic
+  import. In this repository they are devDependencies (needed to type-check the dynamic import); in
+  a consumer project, install the parser you need on demand:
+  `npm install --save-dev @vue/compiler-sfc` / `svelte` / `@angular/compiler`.
+- `pixelmatch` and `pngjs` are **optional dependencies**; `sharp` is installed on demand (see
+  below).
+
+If a framework parser is unavailable and `--validate` is requested for that framework, validation
+fails closed with `E_VALIDATION_UNSUPPORTED` and prints the install command needed. Ordinary
+generation for that framework (without `--validate`) is unaffected — for example a Vue build runs
+fine even when `@vue/compiler-sfc` is absent.
+
+> Note: `@angular/compiler@21` requires Node `^20.19 || ^22.12 || >=24`. On the Node 18 generation
+> floor, ordinary Angular generation still works, but `--validate` for Angular requires a supported
+> Node version plus the installed compiler.
+
 ## Runtime requirements
 
 - Ordinary generation follows the package's declared Node.js floor: `>=18.17.0`.

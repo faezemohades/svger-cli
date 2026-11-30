@@ -162,7 +162,10 @@ jobs:
   build:
     name: Build Package
     runs-on: ubuntu-latest
-    needs: test
+    # Intentionally independent of `test`: packaging must be verifiable even
+    # when an unrelated test/shadow matrix cell fails. Gating build/integration
+    # on `test` (needs: test) made a packaging regression invisible whenever any
+    # other job failed, so the artifact was never built and never exercised.
 
     steps:
       - name: Checkout code
@@ -216,12 +219,32 @@ jobs:
       - name: Run integration tests
         run: npm run test:integration
 
-      - name: Test CLI installation
+      # Verify the REAL packed artifact, not the source tree. `npm pack` runs
+      # prepack (build) and produces the exact tarball published to npm. We
+      # install it into a clean, throwaway project so only declared runtime
+      # dependencies are available (a missing runtime dependency such as
+      # @babel/parser shows up here as ERR_MODULE_NOT_FOUND on --version),
+      # then exercise the CLI end to end with a real generation.
+      - name: Verify packed artifact in a clean install
+        shell: bash
         run: |
-          npm pack
-          npm install -g svger-cli-*.tgz
-          svger-cli --version
-          svger-cli --help
+          set -euo pipefail
+          tarball=$(npm pack | tail -n 1)
+          echo "Packed: $tarball"
+          workdir="$RUNNER_TEMP/pack-check"
+          rm -rf "$workdir"
+          mkdir -p "$workdir/icons"
+          cp "$tarball" "$workdir/"
+          (
+            cd "$workdir"
+            npm init -y >/dev/null 2>&1
+            npm install "./$tarball"
+            ./node_modules/.bin/svger-cli --version
+            ./node_modules/.bin/svger-cli --help
+            printf '%s\n' '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z" fill="#f59e0b"/></svg>' > icons/star.svg
+            ./node_modules/.bin/svger-cli build ./icons ./out --framework react
+            test -f out/Star.tsx
+          )
 
   security:
     name: Security Audit
