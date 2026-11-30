@@ -471,9 +471,8 @@ export class SVGCompilerApplicationService {
               }
               // Load the real engine lazily so ordinary builds never touch the
               // optional rasterizer.
-              const { compareVisually } = await import(
-                '../utils/visual-diff.js'
-              );
+              const { compareVisually } =
+                await import('../utils/visual-diff.js');
               await validateGeneratedArtifacts(validationArtifacts, {
                 maxDiffPercent: request.maxVisualDiffPercent ?? 0.1,
                 compare: (before, after) =>
