@@ -177,6 +177,12 @@ export interface BuildOptions {
 export interface GenerateOptions {
   svgFile: string;
   outDir: string;
+  /**
+   * Optional barrel file to create or update with an export for the generated
+   * component. Only components under the generated output directory are
+   * referenced; absent, no index file is written (backward compatible).
+   */
+  indexPath?: string;
   config?: Partial<SVGConfig>;
   maxInputSizeBytes?: number;
   unsafeInputPolicy?: UnsafeInputPolicy;
@@ -277,10 +283,7 @@ export interface Template {
 export type FileSystemEvent = 'change' | 'rename';
 export type LogLevel = 'debug' | 'info' | 'warn' | 'error';
 export type ProcessingStatus =
-  | 'pending'
-  | 'processing'
-  | 'completed'
-  | 'failed';
+  'pending' | 'processing' | 'completed' | 'failed';
 
 export interface ProcessingJob {
   id: string;

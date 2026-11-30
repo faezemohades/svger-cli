@@ -14,6 +14,17 @@ import type {
 // ============================================================================
 
 /**
+ * Optimization goals understood by SVGer's *internal* SVG optimizer.
+ *
+ * This maps onto the internal `OptLevel` ladder. It is NOT SVGO: selecting a
+ * level here runs SVGer's own optimization pipeline, which intentionally keeps
+ * SVG security validation (`unsafeInputPolicy`) as a separate, always-on
+ * concern. See docs/SVGO-COMPARISON.md for the behavioural differences.
+ */
+export type SvgerOptimizationLevel =
+  'none' | 'basic' | 'balanced' | 'aggressive' | 'maximum';
+
+/**
  * Base options for all integrations
  */
 export interface BaseIntegrationOptions {
@@ -57,6 +68,28 @@ export interface BaseIntegrationOptions {
 
   /** Explicit handling policy for unsafe raw SVG input. @default 'reject' */
   unsafeInputPolicy?: UnsafeInputPolicy;
+
+  /**
+   * Optimization level for SVGer's *internal* SVG optimizer.
+   *
+   * This is deliberately named after SVGer (not "svgo") to avoid implying that
+   * the `svgo` npm package runs. `none` preserves the input bytes (only the
+   * mandatory security validation still runs); higher levels progressively drop
+   * metadata/comments, normalise numbers, and simplify paths.
+   *
+   * @default 'basic'
+   */
+  svgerOptimizationLevel?: SvgerOptimizationLevel;
+
+  /**
+   * @deprecated Misleading, non-functional option inherited from earlier
+   * releases. It was documented as "SVGO optimization options" but no
+   * integration ever executed SVGO. It is retained only for backward
+   * compatibility: providing it now logs a one-time deprecation warning and has
+   * **no effect**. Use `svgerOptimizationLevel` (or `config` for advanced
+   * internal-optimizer settings) instead.
+   */
+  svgo?: boolean | Record<string, unknown>;
 }
 
 // ============================================================================
@@ -108,11 +141,6 @@ export interface WebpackLoaderOptions extends BaseIntegrationOptions {
    * @default 'default'
    */
   exportType?: 'default' | 'named';
-
-  /**
-   * SVGO optimization options
-   */
-  svgo?: boolean | Record<string, any>;
 }
 
 // ============================================================================
@@ -139,11 +167,6 @@ export interface VitePluginOptions extends BaseIntegrationOptions {
   exportType?: 'default' | 'named';
 
   /**
-   * SVGO optimization options
-   */
-  svgo?: boolean | Record<string, any>;
-
-  /**
    * Generate index file with exports
    * @default true
    */
@@ -160,11 +183,6 @@ export interface RollupPluginOptions extends BaseIntegrationOptions {
    * @default 'default'
    */
   exportType?: 'default' | 'named';
-
-  /**
-   * SVGO optimization options
-   */
-  svgo?: boolean | Record<string, any>;
 
   /**
    * Generate index file with exports

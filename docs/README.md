@@ -18,15 +18,16 @@ short overview, command page, compiler-mode notes, and local-evaluation guide.
 
 ## User guides
 
-| Topic | Guide | Covers |
-| --- | --- | --- |
-| Configuration | [Configuration and optimization](QUICK-REFERENCE.md) | `.svgconfig.json`, precedence, configuration CLI, optimization levels, output planning. |
-| Build-tool integration | [Integrations](INTEGRATIONS.md) | Webpack, Vite, Rollup, Babel, Next.js, and Jest setup. |
-| Plugins | [Plugin development](PLUGIN-DEVELOPMENT-GUIDE.md) | Plugin hooks, registration, testing, and current limitations. |
-| Optional rasterization | [Optional dependencies](OPTIONAL-DEPENDENCIES.md) | `--validate`, Node/sharp requirements, installation and failure behavior. |
-| Local evaluation | [Evaluation guide](EVALUATION.md) | Opt-in local benchmarks, reports, methodology, and security limitations. |
-| Pipeline integration | [Pipeline integration](PIPELINE-INTEGRATION.md) | Historical optimizer-pipeline context; verify claims against current optimizer documentation. |
-| Migration | [v4 migration guide](MIGRATION-4.0.0.md) | Existing configuration/import migration guidance. |
+| Topic                  | Guide                                                | Covers                                                                                                |
+| ---------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Configuration          | [Configuration and optimization](QUICK-REFERENCE.md) | `.svgconfig.json`, precedence, configuration CLI, optimization levels, output planning.               |
+| Build-tool integration | [Integrations](INTEGRATIONS.md)                      | Webpack, Vite, Rollup, Babel, Next.js, and Jest setup.                                                |
+| Plugins                | [Plugin development](PLUGIN-DEVELOPMENT-GUIDE.md)    | Plugin hooks, registration, testing, and current limitations.                                         |
+| Optional rasterization | [Optional dependencies](OPTIONAL-DEPENDENCIES.md)    | `--validate`, Node/sharp requirements, installation and failure behavior.                             |
+| Local evaluation       | [Evaluation guide](EVALUATION.md)                    | Opt-in local benchmarks, reports, methodology, and security limitations.                              |
+| SVGO comparison        | [SVGO comparison](SVGO-COMPARISON.md)                | How the built-in optimizer relates to SVGO, level settings, and a reproducible measurement procedure. |
+| Pipeline integration   | [Pipeline integration](PIPELINE-INTEGRATION.md)      | Historical optimizer-pipeline context; verify claims against current optimizer documentation.         |
+| Migration              | [v4 migration guide](MIGRATION-4.0.0.md)             | Existing configuration/import migration guidance.                                                     |
 
 ## Security and compatibility
 
@@ -44,8 +45,8 @@ short overview, command page, compiler-mode notes, and local-evaluation guide.
 
 Phase reports, architecture decisions, qualification records, and retired historical material are
 maintained as engineering evidence. They are not all end-user instructions or promises of current
-support. See [architecture decisions](ADR-P2-201-XML-PARSER-SELECTION.md),
-[the phase records](.) and [the historical archive](archive/).
+support. See [architecture decisions](ADR-P2-201-XML-PARSER-SELECTION.md), [the phase records](.)
+and [the historical archive](archive/).
 
 ## Documentation maintenance
 

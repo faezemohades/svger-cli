@@ -93,6 +93,45 @@ describe('CLI', () => {
     });
   });
 
+  describe('generate command index flags', () => {
+    it('should place index.ts in <out> with --generate-index', async () => {
+      const genDir = path.join(testDir, 'generated');
+      const cmd = `node bin/svg-tool.js generate ${path.join(inputDir, 'test-icon.svg')} ${genDir} --framework react --typescript --generate-index`;
+      execSync(cmd, { encoding: 'utf-8', timeout: 15000 });
+
+      const files = await FileSystem.readDir(genDir);
+      expect(files).toContain('TestIcon.tsx');
+      expect(files).toContain('index.ts');
+
+      const index = await FileSystem.readFile(path.join(genDir, 'index.ts'));
+      expect(index).toMatch(
+        /export \{ default as TestIcon \} from '\.\/TestIcon';/
+      );
+    });
+
+    it('should emit index.js for --generate-index --no-typescript', async () => {
+      const genDir = path.join(testDir, 'generated-js');
+      const cmd = `node bin/svg-tool.js generate ${path.join(inputDir, 'test-icon.svg')} ${genDir} --framework react --no-typescript --generate-index`;
+      execSync(cmd, { encoding: 'utf-8', timeout: 15000 });
+
+      const files = await FileSystem.readDir(genDir);
+      expect(files).toContain('TestIcon.jsx');
+      expect(files).toContain('index.js');
+      expect(files).not.toContain('index.ts');
+    });
+
+    it('should prefer explicit --index-path over --generate-index', async () => {
+      const genDir = path.join(testDir, 'generated-custom');
+      const custom = path.join(genDir, 'barrel.ts');
+      const cmd = `node bin/svg-tool.js generate ${path.join(inputDir, 'test-icon.svg')} ${genDir} --framework react --typescript --generate-index --index-path ${custom}`;
+      execSync(cmd, { encoding: 'utf-8', timeout: 15000 });
+
+      const files = await FileSystem.readDir(genDir);
+      expect(files).toContain('barrel.ts');
+      expect(files).not.toContain('index.ts');
+    });
+  });
+
   describe('clean command', () => {
     it('should clean output directory', async () => {
       // Create some files first

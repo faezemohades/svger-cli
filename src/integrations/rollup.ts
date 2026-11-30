@@ -37,8 +37,17 @@ import {
   DEFAULT_MAX_SVG_INPUT_SIZE_BYTES,
   resolveOutputArtifactPath,
 } from '../security/input-safety.js';
+import { resolveSvgerOptimizationLevel } from './fs-utils.js';
+import type { SvgerOptimizationLevel } from '../types/integrations.js';
 
 const PLUGIN_NAME = 'svger-rollup-plugin';
+
+type ResolvedRollupOptions = Omit<
+  Required<RollupPluginOptions>,
+  'svgo' | 'svgerOptimizationLevel'
+> & {
+  optimizationLevel: SvgerOptimizationLevel;
+};
 
 /**
  * Rollup Plugin for SVGER-CLI
@@ -60,7 +69,15 @@ export function svgerRollupPlugin(options: RollupPluginOptions = {}): any {
       : { unsafeInputPolicy: options.unsafeInputPolicy }),
   });
 
-  const pluginOptions: Required<RollupPluginOptions> = {
+  const optimizationLevel = resolveSvgerOptimizationLevel(
+    {
+      svgerOptimizationLevel: options.svgerOptimizationLevel,
+      svgo: options.svgo,
+    },
+    message => logger.warn(message)
+  );
+
+  const pluginOptions: ResolvedRollupOptions = {
     source: options.source ?? effectiveConfig.source ?? './src/icons',
     output:
       options.output ?? effectiveConfig.output ?? './src/components/icons',
@@ -70,7 +87,7 @@ export function svgerRollupPlugin(options: RollupPluginOptions = {}): any {
     include: options.include ?? ['**/*.svg'],
     exclude: options.exclude ?? ['node_modules/**'],
     exportType: options.exportType ?? 'default',
-    svgo: options.svgo !== undefined ? options.svgo : false,
+    optimizationLevel,
     generateIndex:
       options.generateIndex !== undefined ? options.generateIndex : true,
     sourcemap: options.sourcemap !== undefined ? options.sourcemap : false,
@@ -125,6 +142,7 @@ export function svgerRollupPlugin(options: RollupPluginOptions = {}): any {
               styleRules: pluginOptions.config.styleRules,
               maxInputSizeBytes: pluginOptions.maxInputSizeBytes,
               unsafeInputPolicy: pluginOptions.unsafeInputPolicy,
+              optimizationLevel: pluginOptions.optimizationLevel,
             }
           );
 
@@ -161,6 +179,7 @@ export function svgerRollupPlugin(options: RollupPluginOptions = {}): any {
             styleRules: pluginOptions.config.styleRules,
             maxInputSizeBytes: pluginOptions.maxInputSizeBytes,
             unsafeInputPolicy: pluginOptions.unsafeInputPolicy,
+              optimizationLevel: pluginOptions.optimizationLevel,
           }
         );
 
@@ -184,7 +203,7 @@ export function svgerRollupPlugin(options: RollupPluginOptions = {}): any {
  * Process all SVG files in the source directory
  */
 async function processAllSVGs(
-  options: Required<RollupPluginOptions>,
+  options: ResolvedRollupOptions,
   processedFiles: Set<string>
 ): Promise<void> {
   const sourceDir = path.resolve(options.source);
@@ -235,7 +254,7 @@ async function processAllSVGs(
 async function processSVGFile(
   svgPath: string,
   outputDir: string,
-  options: Required<RollupPluginOptions>
+  options: ResolvedRollupOptions
 ): Promise<ProcessingResult> {
   try {
     const config = configService.readConfig();
@@ -256,6 +275,7 @@ async function processSVGFile(
       styleRules: mergedConfig.styleRules,
       maxInputSizeBytes: options.maxInputSizeBytes,
       unsafeInputPolicy: options.unsafeInputPolicy,
+      optimizationLevel: options.optimizationLevel,
     });
 
     return {
@@ -279,7 +299,7 @@ async function processSVGFile(
  */
 async function generateIndexFile(
   outputDir: string,
-  options: Required<RollupPluginOptions>
+  options: ResolvedRollupOptions
 ): Promise<void> {
   try {
     if (

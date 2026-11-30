@@ -46,14 +46,23 @@ import {
   DEFAULT_MAX_SVG_INPUT_SIZE_BYTES,
   resolveOutputArtifactPath,
 } from '../security/input-safety.js';
+import { resolveSvgerOptimizationLevel } from './fs-utils.js';
+import type { SvgerOptimizationLevel } from '../types/integrations.js';
 
 const PLUGIN_NAME = 'svger-babel-plugin';
+
+type ResolvedBabelOptions = Omit<
+  Required<BabelPluginOptions>,
+  'svgo' | 'svgerOptimizationLevel'
+> & {
+  optimizationLevel: SvgerOptimizationLevel;
+};
 
 /**
  * Process all SVG files in the source directory
  */
 async function processAllSVGs(
-  options: Required<BabelPluginOptions>,
+  options: ResolvedBabelOptions,
   processedFiles: Set<string>
 ): Promise<ProcessingResult[]> {
   const sourcePath = path.resolve(options.source);
@@ -102,6 +111,7 @@ async function processAllSVGs(
             styleRules: config.styleRules,
             maxInputSizeBytes: options.maxInputSizeBytes,
             unsafeInputPolicy: options.unsafeInputPolicy,
+            optimizationLevel: options.optimizationLevel,
           }
         );
 
@@ -145,7 +155,7 @@ async function processAllSVGs(
  */
 async function generateIndexFile(
   outputDir: string,
-  options: Required<BabelPluginOptions>
+  options: ResolvedBabelOptions
 ): Promise<void> {
   try {
     if (
@@ -204,7 +214,7 @@ async function generateIndexFile(
  */
 function transformSVGImport(
   sourcePath: string,
-  options: Required<BabelPluginOptions>
+  options: ResolvedBabelOptions
 ): string | null {
   if (!sourcePath.endsWith('.svg')) return null;
 
@@ -250,7 +260,15 @@ export function svgerBabelPlugin(
       : { unsafeInputPolicy: options.unsafeInputPolicy }),
   });
 
-  const pluginOptions: Required<BabelPluginOptions> = {
+  const optimizationLevel = resolveSvgerOptimizationLevel(
+    {
+      svgerOptimizationLevel: options.svgerOptimizationLevel,
+      svgo: options.svgo,
+    },
+    message => logger.warn(message)
+  );
+
+  const pluginOptions: ResolvedBabelOptions = {
     source: options.source ?? effectiveConfig.source ?? './src/icons',
     output:
       options.output ?? effectiveConfig.output ?? './src/components/icons',
@@ -268,6 +286,7 @@ export function svgerBabelPlugin(
     maxInputSizeBytes:
       effectiveConfig.maxInputSizeBytes ?? DEFAULT_MAX_SVG_INPUT_SIZE_BYTES,
     unsafeInputPolicy: effectiveConfig.unsafeInputPolicy ?? 'reject',
+    optimizationLevel,
   };
 
   const processedFiles = new Set<string>();
