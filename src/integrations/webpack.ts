@@ -37,14 +37,23 @@ import {
   DEFAULT_MAX_SVG_INPUT_SIZE_BYTES,
   resolveOutputArtifactPath,
 } from '../security/input-safety.js';
+import { resolveSvgerOptimizationLevel } from './fs-utils.js';
+import type { SvgerOptimizationLevel } from '../types/integrations.js';
 
 const PLUGIN_NAME = 'SvgerWebpackPlugin';
+
+type ResolvedWebpackOptions = Omit<
+  Required<WebpackPluginOptions>,
+  'svgo' | 'svgerOptimizationLevel'
+> & {
+  optimizationLevel: SvgerOptimizationLevel;
+};
 
 /**
  * Webpack Plugin for SVGER-CLI
  */
 export class SvgerWebpackPlugin {
-  private options: Required<WebpackPluginOptions>;
+  private options: ResolvedWebpackOptions;
   private processedFiles: Set<string> = new Set();
   private watchDebounceTimer?: ReturnType<typeof setTimeout>;
   private pendingChangedFiles = new Set<string>();
@@ -71,6 +80,14 @@ export class SvgerWebpackPlugin {
         : { unsafeInputPolicy: options.unsafeInputPolicy }),
     });
 
+    const optimizationLevel = resolveSvgerOptimizationLevel(
+      {
+        svgerOptimizationLevel: options.svgerOptimizationLevel,
+        svgo: options.svgo,
+      },
+      message => logger.warn(message)
+    );
+
     this.options = {
       source: options.source ?? effectiveConfig.source ?? './src/icons',
       output:
@@ -84,6 +101,7 @@ export class SvgerWebpackPlugin {
       emitFile: options.emitFile !== undefined ? options.emitFile : true,
       generateIndex:
         options.generateIndex !== undefined ? options.generateIndex : true,
+      optimizationLevel,
       maxInputSizeBytes:
         effectiveConfig.maxInputSizeBytes ?? DEFAULT_MAX_SVG_INPUT_SIZE_BYTES,
       unsafeInputPolicy: effectiveConfig.unsafeInputPolicy ?? 'reject',
@@ -249,6 +267,7 @@ export class SvgerWebpackPlugin {
         defaultHeight: mergedConfig.defaultHeight,
         defaultFill: mergedConfig.defaultFill,
         styleRules: mergedConfig.styleRules || {},
+        optimizationLevel: this.options.optimizationLevel,
         maxInputSizeBytes: this.options.maxInputSizeBytes,
         unsafeInputPolicy: this.options.unsafeInputPolicy,
       });
@@ -395,6 +414,13 @@ export async function svgerLoader(this: any, content: string): Promise<string> {
   });
   const framework = effectiveConfig.framework;
   const typescript = effectiveConfig.typescript;
+  const optimizationLevel = resolveSvgerOptimizationLevel(
+    {
+      svgerOptimizationLevel: options.svgerOptimizationLevel,
+      svgo: options.svgo,
+    },
+    message => logger.warn(message)
+  );
 
   const componentName = svgProcessor.generateComponentName(
     this.resourcePath,
@@ -413,6 +439,7 @@ export async function svgerLoader(this: any, content: string): Promise<string> {
         defaultHeight: effectiveConfig.defaultHeight,
         defaultFill: effectiveConfig.defaultFill,
         styleRules: effectiveConfig.styleRules,
+        optimizationLevel,
         maxInputSizeBytes: effectiveConfig.maxInputSizeBytes,
         unsafeInputPolicy: effectiveConfig.unsafeInputPolicy,
       }
