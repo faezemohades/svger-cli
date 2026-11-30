@@ -532,15 +532,36 @@ async function removeValidatedStageDirectory(
   await fs.rm(journal.stageDir, { recursive: true, force: true });
 }
 
+/**
+ * Keep only the last content for each output name so the same output is never
+ * staged/renamed twice (which would corrupt the backup/rollback bookkeeping).
+ */
+function dedupeOutputContents(
+  contents: readonly OutputContent[]
+): readonly OutputContent[] {
+  const byName = new Map<string, OutputContent>();
+  for (const item of contents) byName.set(item.outputFileName, item);
+  return [...byName.values()];
+}
+
 /** Commit a complete set of files through same-filesystem atomic renames. */
 export async function commitOutputTransaction(
   outputDir: string,
   contents: readonly OutputContent[],
   options: CommitOutputTransactionOptions = {}
 ): Promise<void> {
-  if (contents.length === 0) return;
+  const unique = dedupeOutputContents(contents);
+  if (unique.length === 0) {
+    // An unchanged build publishes nothing, but a requested pre-commit
+    // validation must STILL run. Silently returning here would let an
+    // unchanged build report success without validating any output.
+    if (options.preCommitValidate) {
+      await options.preCommitValidate([]);
+    }
+    return;
+  }
   return withOutputDirectoryLock(outputDir, () =>
-    commitOutputTransactionLocked(outputDir, contents, options)
+    commitOutputTransactionLocked(outputDir, unique, options)
   );
 }
 

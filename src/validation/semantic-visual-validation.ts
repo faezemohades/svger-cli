@@ -1,28 +1,36 @@
 /**
- * Semantic visual validation for generated build output (G1 corrective, A).
+ * Semantic visual validation for generated build output (G1 corrective).
  *
  * The v1 `build --validate` implementation (PR #22) compared the *raw* source
  * SVG with the *raw* generated component file. Generated components are
- * framework source (TSX/SFC/JSX/...) not SVG, so feeding them to an SVG
+ * framework source (TSX/SFC/JSX/...), not SVG, so feeding them to an SVG
  * rasterizer is semantically invalid and cannot detect real regressions.
  *
- * This module performs an accurate comparison:
- *   1. Every generated artifact is reduced to the renderable `<svg>` root and
- *      stripped of framework bindings (`extractRenderableSvg`).
- *   2. Artifacts with no renderable SVG (barrels, vanilla DOM builders, `.ts`
- *      re-export modules) are excluded from the comparison set.
- *   3. If nothing remains to compare while SVG inputs existed, validation
- *      FAILS CLOSED instead of silently passing.
- *   4. Each remaining artifact is rasterized and compared against its source
+ * This module performs an accurate, structurally sound comparison:
+ *   1. Every generated artifact is reduced to the SVG markup it actually
+ *      renders via `extractComponentSvg` (framework parsers + source offsets,
+ *      NOT a textual hunt). See svg-component-extraction.ts.
+ *   2. Artifacts with no visual contract (barrels, `.ts` re-export modules,
+ *      vanilla builders without an SVG root) are excluded from comparison.
+ *   3. A file that structurally renders an SVG but whose markup cannot be
+ *      statically verified is a HARD ERROR (`E_VALIDATION_UNSUPPORTED`): it is
+ *      never silently excluded and never reported as a success.
+ *   4. If nothing remains to compare while SVG inputs existed, validation
+ *      FAILS CLOSED (`E_VALIDATION_NO_COMPARISONS`).
+ *   5. Each remaining artifact is rasterized and compared against its source
  *      SVG using the real visual-diff engine.
  *
  * All failures are surfaced as `DiagnosticError` with stable codes so callers
- * abort the transaction before anything is published.
+ * abort the transaction (or the validation preflight) before anything is
+ * published.
  */
 import { readFile } from 'fs/promises';
 import { DiagnosticError, ExitCode } from '../contracts/diagnostics.js';
 import type { Diagnostic } from '../contracts/diagnostics.js';
-import { extractRenderableSvg } from './svg-component-extraction.js';
+import {
+  extractComponentSvg,
+  isBarrelModule,
+} from './svg-component-extraction.js';
 
 /** A single generated artifact to validate. */
 export interface ValidationArtifact {
@@ -32,6 +40,12 @@ export interface ValidationArtifact {
   source: string;
   /** Generated component source text. */
   content: string;
+  /** Framework whose generator produced the component (e.g. `react`, `vue`). */
+  framework: string;
+  /** Whether the generated source is TypeScript. */
+  typescript: boolean;
+  /** Output file extension (without dot), e.g. `tsx`, `vue`, `ts`. */
+  extension?: string;
 }
 
 export interface SemanticValidationOptions {
@@ -50,25 +64,71 @@ export interface SemanticValidationOptions {
 export interface SemanticValidationReport {
   /** Number of artifacts that had a renderable SVG and were compared. */
   compared: number;
-  /** Artifacts excluded because they carry no renderable SVG markup. */
+  /** Artifacts excluded because they carry no visual contract. */
   excluded: readonly string[];
   /** Per-artifact regression diagnostics (empty when all passed). */
   diagnostics: readonly Diagnostic[];
 }
 
+function hasXmlns(source: string): boolean {
+  return /\sxmlns\s*=/iu.test(source);
+}
+
+/** Root width/height the generator uses (source value, or `24`). */
+function rootDimensions(sourceSvg: string): { width: string; height: string } {
+  const open = /<svg\b([^>]*)>/iu.exec(sourceSvg);
+  const attrs = open?.[1] ?? '';
+  const read = (name: string): string | undefined => {
+    const match = new RegExp(`\\s${name}\\s*=\\s*["']([^"']*)["']`, 'iu').exec(
+      attrs
+    );
+    const value = match?.[1]?.trim();
+    if (value === undefined || value.length === 0) return undefined;
+    return value.replace(/px$/iu, '');
+  };
+  return { width: read('width') ?? '24', height: read('height') ?? '24' };
+}
+
 /**
- * Decide whether a generated file is a barrel/re-export module rather than a
- * single component. Barrels are already excluded by `extractRenderableSvg`
- * because they contain no `<svg`, but this explicit check keeps the intent
- * local and makes the zero-comparison guard precise.
+ * Return a static renderable document from the source SVG (namespace injected
+ * when missing) so the rasterizer always receives well-formed SVG.
  */
-function isBarrelArtifact(name: string, content: string): boolean {
-  return name === 'index' && !content.includes('<svg');
+function sourceRenderDocument(sourceSvg: string): string {
+  if (hasXmlns(sourceSvg)) return sourceSvg;
+  const openEnd = sourceSvg.indexOf('>');
+  if (openEnd < 0) return sourceSvg;
+  return `${sourceSvg.slice(0, openEnd)} xmlns="http://www.w3.org/2000/svg"${sourceSvg.slice(
+    openEnd
+  )}`;
+}
+
+/**
+ * A `.ts`/`.js` file that is a pure module (imports/exports only) has no
+ * visually renderable output — it is a barrel/re-export. This check is kept
+ * synchronous so callers can prefilter without parsing. A JSX/vanilla file with
+ * a real component is not considered a module.
+ */
+export function isNonRenderableModule(
+  content: string,
+  extension: string | undefined
+): boolean {
+  if (extension !== 'ts' && extension !== 'js') return false;
+  return isBarrelModule(content);
+}
+
+interface Resolved {
+  artifact: ValidationArtifact;
+  /** Static source SVG (before image). */
+  source: string;
+  /** Static renderable SVG reconstructed from the component (after image). */
+  rendered: string;
 }
 
 /**
  * Validate generated artifacts semantically.
  *
+ * @throws DiagnosticError `E_VALIDATION_UNSUPPORTED` when an artifact renders an
+ *   SVG but its markup cannot be statically verified (fail closed).
  * @throws DiagnosticError `E_VALIDATION_UNAVAILABLE` when the engine throws.
  * @throws DiagnosticError `E_VISUAL_REGRESSION` when any artifact regresses.
  * @throws DiagnosticError `E_VALIDATION_NO_COMPARISONS` when nothing renderable
@@ -80,18 +140,10 @@ export async function validateGeneratedArtifacts(
 ): Promise<SemanticValidationReport> {
   const maxDiffPercent = options.maxDiffPercent ?? 0.1;
   const excluded: string[] = [];
-  const diagnostics: Diagnostic[] = [];
-  let compared = 0;
+  const resolved: Resolved[] = [];
 
   for (const artifact of artifacts) {
-    if (isBarrelArtifact(artifact.name, artifact.content)) {
-      excluded.push(artifact.name);
-      continue;
-    }
-    const extracted = extractRenderableSvg(artifact.content);
-    if (extracted === null) {
-      // Non-renderable generated artifact (vanilla DOM builder, `.ts` barrel,
-      // etc.). It has no visual contract, so it is excluded from comparison.
+    if (isNonRenderableModule(artifact.content, artifact.extension)) {
       excluded.push(artifact.name);
       continue;
     }
@@ -113,13 +165,45 @@ export async function validateGeneratedArtifacts(
       );
     }
 
+    const dimensions = rootDimensions(sourceSvg);
+    const extracted = await extractComponentSvg(
+      artifact.content,
+      artifact.framework,
+      artifact.typescript,
+      dimensions
+    );
+    if (extracted.kind === 'excluded') {
+      excluded.push(artifact.name);
+      continue;
+    }
+    if (extracted.kind === 'unsupported') {
+      throw new DiagnosticError(
+        'E_VALIDATION_UNSUPPORTED',
+        `--validate could not verify the rendered markup of ${artifact.name}: ${extracted.reason}. Refusing to report a successful validation for output that cannot be statically confirmed.`,
+        {
+          exitCode: ExitCode.VisualRegression,
+          file: artifact.source,
+          metadata: { reason: extracted.reason },
+        }
+      );
+    }
+    resolved.push({
+      artifact,
+      source: sourceRenderDocument(sourceSvg),
+      rendered: extracted.svg,
+    });
+  }
+
+  const diagnostics: Diagnostic[] = [];
+  let compared = 0;
+  for (const { artifact, source, rendered } of resolved) {
     let comparison: {
       passed: boolean;
       message: string;
       mismatchPercent: number;
     };
     try {
-      comparison = await options.compare(sourceSvg, extracted.svg);
+      comparison = await options.compare(source, rendered);
     } catch (error) {
       // Rasterizer unavailable / render error: fail closed, never skip.
       throw new DiagnosticError(

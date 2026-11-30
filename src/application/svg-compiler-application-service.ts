@@ -264,6 +264,25 @@ export class SVGCompilerApplicationService {
     );
 
     if (plan.items.length === 0) {
+      if (request.validate === true) {
+        // `--validate` promises that output was validated. With nothing to
+        // build there is nothing to validate, so a silent success would be a
+        // false pass. Fail closed instead.
+        return createBuildReport({
+          mode,
+          discovered: sources.length,
+          exitCode: ExitCode.VisualRegression,
+          diagnostics: [
+            ...plan.diagnostics,
+            {
+              code: 'E_VALIDATION_NO_INPUTS',
+              severity: 'error',
+              message:
+                '--validate was requested but no SVG inputs matched the build request; refusing to report success without validating any output.',
+            },
+          ],
+        });
+      }
       return createBuildReport({
         mode,
         discovered: sources.length,
@@ -424,6 +443,12 @@ export class SVGCompilerApplicationService {
                       name: result.item.componentName,
                       source: result.item.absolutePath,
                       content: result.content,
+                      framework: config.framework,
+                      typescript: config.typescript,
+                      extension: this.context.processor.getFileExtension(
+                        config.framework,
+                        config.typescript
+                      ),
                     },
                   ]
             )
@@ -431,6 +456,19 @@ export class SVGCompilerApplicationService {
       const preCommitValidate =
         request.validate === true
           ? async (): Promise<void> => {
+              // `--validate` promises that generated output was validated. The
+              // artifacts above are derived from every generated component
+              // (including unchanged ones), so this runs even when the
+              // transaction publishes nothing. If planning produced work but no
+              // renderable artifacts could be collected, fail closed rather
+              // than report a vacuous success.
+              if (validationArtifacts.length === 0) {
+                throw new DiagnosticError(
+                  'E_VALIDATION_NO_COMPARISONS',
+                  '--validate was requested but no generated artifacts could be validated; refusing to report success without validating any output.',
+                  { exitCode: ExitCode.VisualRegression }
+                );
+              }
               // Load the real engine lazily so ordinary builds never touch the
               // optional rasterizer.
               const { compareVisually } = await import(

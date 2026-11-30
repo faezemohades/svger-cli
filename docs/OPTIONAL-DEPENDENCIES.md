@@ -31,6 +31,29 @@ If a required package is absent or incompatible, validation reports that it is u
 provides installation guidance. This documentation does not claim a particular installation speed,
 zero installation failures, or pixel identity across rendering environments.
 
+## Visual-validation coverage
+
+Validation reconstructs the rendered SVG structurally from the generated component source (rather
+than scraping the first `<svg>` tag it finds). Each framework has a dedicated extractor; geometry,
+colour, dimension, and visibility bindings are preserved where they can be resolved from the
+component's render context.
+
+- A component that does not render an SVG root (barrel/index re-exports, HOCs, non-renderable
+  modules) is excluded from comparison. An empty source selection under `--validate` fails closed.
+- When a framework expression cannot be resolved structurally (for example a geometry or colour
+  binding derived from an unknown variable), validation reports `E_VALIDATION_UNSUPPORTED` and fails
+  non-zero rather than silently discarding the binding.
+- When the rasterizer is unavailable on an otherwise unchanged build, validation still runs and
+  fails closed with `E_VALIDATION_UNAVAILABLE` instead of skipping comparison.
+
+Known unsupported combinations:
+
+- **Angular without TypeScript** — the Angular generator requires TypeScript output, so
+  `framework: angular` + `typescript: false` fails generation before validation.
+- Framework-specific dynamic expressions that are not part of the documented render context (for
+  example `svg` template-literal placeholders outside `this.width`/`this.height` in Lit) are
+  reported as `E_VALIDATION_UNSUPPORTED`.
+
 ## Package behavior
 
 The rasterizer is loaded only when the visual validation path is requested. It is not a supported
