@@ -75,14 +75,16 @@ function fail(code: string, message: string): never {
 function xmlCharacters(value: string, label: string): void {
   for (const char of value) {
     const cp = char.codePointAt(0)!;
-    if (!(
-      cp === 9 ||
-      cp === 10 ||
-      cp === 13 ||
-      (cp >= 0x20 && cp <= 0xd7ff) ||
-      (cp >= 0xe000 && cp <= 0xfffd) ||
-      (cp >= 0x10000 && cp <= 0x10ffff)
-    ))
+    if (
+      !(
+        cp === 9 ||
+        cp === 10 ||
+        cp === 13 ||
+        (cp >= 0x20 && cp <= 0xd7ff) ||
+        (cp >= 0xe000 && cp <= 0xfffd) ||
+        (cp >= 0x10000 && cp <= 0x10ffff)
+      )
+    )
       fail(
         'E_SVELTE_IR_UNSUPPORTED',
         `${label} contains an invalid XML character`

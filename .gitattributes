@@ -1,0 +1,5 @@
+# Preserve sealed baseline bytes exactly across all platforms.
+# The immutable baseline verifier hashes the raw on-disk bytes with SHA-256.
+# Without this, Git's `core.autocrlf=true` default on Windows rewrites LF to
+# CRLF on checkout and produces a false integrity mismatch (G1-REVIEW-02).
+baselines/** -text
