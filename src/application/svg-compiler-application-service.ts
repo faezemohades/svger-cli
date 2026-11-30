@@ -47,6 +47,10 @@ import {
   commitOutputTransaction,
   type OutputContent,
 } from './output-transaction.js';
+import {
+  validateGeneratedArtifacts,
+  type ValidationArtifact,
+} from '../validation/semantic-visual-validation.js';
 import { discoverSVGInputs } from './source-discovery.js';
 import {
   createCacheKey,
@@ -78,6 +82,13 @@ export interface BuildRequest {
   batchSize?: number;
   preserveCommitOrder?: boolean;
   signal?: AbortSignal;
+  /**
+   * When true, run a semantic visual-regression validation of every generated
+   * component BEFORE any output is published. Fails closed (nothing written).
+   */
+  validate?: boolean;
+  /** Maximum acceptable per-artifact visual difference percentage. */
+  maxVisualDiffPercent?: number;
 }
 
 export interface ApplicationServiceContext {
@@ -401,7 +412,43 @@ export class SVGCompilerApplicationService {
     }
 
     if (mode === 'write') {
-      await commitOutputTransaction(outputDir, outputContents);
+      // Collect the renderable components (with their original SVG source) so
+      // --validate can compare them semantically before publishing anything.
+      const validationArtifacts: ValidationArtifact[] =
+        request.validate === true
+          ? work.flatMap(result =>
+              result.content === undefined
+                ? []
+                : [
+                    {
+                      name: result.item.componentName,
+                      source: result.item.absolutePath,
+                      content: result.content,
+                    },
+                  ]
+            )
+          : [];
+      const preCommitValidate =
+        request.validate === true
+          ? async (): Promise<void> => {
+              // Load the real engine lazily so ordinary builds never touch the
+              // optional rasterizer.
+              const { compareVisually } =
+                await import('../utils/visual-diff.js');
+              await validateGeneratedArtifacts(validationArtifacts, {
+                maxDiffPercent: request.maxVisualDiffPercent ?? 0.1,
+                compare: (before, after) =>
+                  compareVisually(before, after, {
+                    diff: {
+                      maxDiffPercent: request.maxVisualDiffPercent ?? 0.1,
+                    },
+                  }),
+              });
+            }
+          : undefined;
+      await commitOutputTransaction(outputDir, outputContents, {
+        ...(preCommitValidate === undefined ? {} : { preCommitValidate }),
+      });
       if (config.cache) {
         for (const result of work) {
           if (

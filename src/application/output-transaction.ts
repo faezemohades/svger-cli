@@ -317,6 +317,24 @@ export interface OutputContent {
   content: string;
 }
 
+/**
+ * Optional pre-commit validation hook.
+ *
+ * Invoked after all outputs are staged privately but BEFORE any file is
+ * published to the output directory. Throwing aborts the transaction with no
+ * user-visible changes, and staging is cleaned up. This lets callers validate
+ * generated content (e.g. visual-regression checks) without ever publishing
+ * invalid artifacts.
+ */
+export type PreCommitValidation = (
+  staged: readonly OutputContent[]
+) => Promise<void>;
+
+export interface CommitOutputTransactionOptions {
+  /** Validate staged outputs before they are published to the output dir. */
+  preCommitValidate?: PreCommitValidation;
+}
+
 // Serialize in-process transactions targeting the same output directory. Each
 // transaction still stages privately; the lock only protects the shared final
 // names and the hadOriginal snapshots from interleaving with another commit.
@@ -512,17 +530,19 @@ async function removeValidatedStageDirectory(
 /** Commit a complete set of files through same-filesystem atomic renames. */
 export async function commitOutputTransaction(
   outputDir: string,
-  contents: readonly OutputContent[]
+  contents: readonly OutputContent[],
+  options: CommitOutputTransactionOptions = {}
 ): Promise<void> {
   if (contents.length === 0) return;
   return withOutputDirectoryLock(outputDir, () =>
-    commitOutputTransactionLocked(outputDir, contents)
+    commitOutputTransactionLocked(outputDir, contents, options)
   );
 }
 
 async function commitOutputTransactionLocked(
   outputDir: string,
-  contents: readonly OutputContent[]
+  contents: readonly OutputContent[],
+  options: CommitOutputTransactionOptions = {}
 ): Promise<void> {
   const resolvedOutputDir = path.resolve(outputDir);
   const parentDir = path.dirname(resolvedOutputDir);
@@ -579,6 +599,25 @@ async function commitOutputTransactionLocked(
       entries,
     };
     await writeJournalAtomic(journalPath, journal);
+
+    // Run optional validation on staged content BEFORE publishing. A thrown
+    // error aborts here; the catch block rolls back (nothing was published, so
+    // rollback only cleans staging) and the caller receives the validation
+    // error with its own stable code.
+    if (options.preCommitValidate) {
+      // `entries` is built in the same order as `contents`, so staged output
+      // and content line up by index.
+      await options.preCommitValidate(
+        contents.map((item, index) => ({
+          outputFileName: path.relative(
+            resolvedOutputDir,
+            entries[index].outputPath
+          ),
+          content: item.content,
+        }))
+      );
+    }
+
     await fs.mkdir(resolvedOutputDir, { recursive: true });
     journal.state = 'committing';
     await writeJournalAtomic(journalPath, journal);

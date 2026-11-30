@@ -1,5 +1,7 @@
 import path from 'path';
+import { constants } from 'fs';
 import { promises as fs } from 'fs';
+import { randomUUID } from 'crypto';
 import type { Command } from '../application/command.js';
 import {
   DiagnosticError,
@@ -169,9 +171,7 @@ export class UnlockCommand implements Command<FileLockCommandOptions, void> {
 }
 
 export type ConfigCommandOptions =
-  | { action: 'init' }
-  | { action: 'show' }
-  | { action: 'set'; keyValue: string };
+  { action: 'init' } | { action: 'show' } | { action: 'set'; keyValue: string };
 
 export class ConfigCommand implements Command<ConfigCommandOptions, unknown> {
   public constructor(private readonly service: ConfigService) {}
@@ -208,13 +208,10 @@ export interface ConfigExplainCommandOptions {
   path?: string;
 }
 
-export class ConfigExplainCommand
-  implements
-    Command<
-      ConfigExplainCommandOptions,
-      readonly { path: string; origin: string; value: unknown }[]
-    >
-{
+export class ConfigExplainCommand implements Command<
+  ConfigExplainCommandOptions,
+  readonly { path: string; origin: string; value: unknown }[]
+> {
   public constructor(private readonly compiler: SVGCompiler) {}
 
   public validate(_options: ConfigExplainCommandOptions): void {}
@@ -272,9 +269,10 @@ export interface OptimizeCommandResult {
   exitCode: ExitCode;
 }
 
-export class OptimizeCommand
-  implements Command<OptimizeCommandOptions, OptimizeCommandResult>
-{
+export class OptimizeCommand implements Command<
+  OptimizeCommandOptions,
+  OptimizeCommandResult
+> {
   public constructor(
     private readonly service: SVGService,
     private readonly processor: SVGProcessor,
@@ -373,11 +371,17 @@ export class OptimizeCommand
    * visual validation has passed.
    *
    * - The result is first staged next to the destination (same filesystem, so
-   *   the final rename is atomic).
+   *   the final rename is atomic). Staging/backup names are unique per
+   *   invocation (pid + random suffix) and created exclusively, so two
+   *   concurrent optimizations of the same file can never silently clobber each
+   *   other's staging or back up the wrong content.
    * - A backup of the original destination is kept when overwriting in place.
    * - If validation fails, the staged file is removed, an in-place backup is
    *   restored, and a `DiagnosticError` is raised so the file counts as failed
    *   and the command exits non-zero.
+   * - If rollback itself fails, the error is NOT swallowed: a recoverable backup
+   *   is preserved and a non-zero, classified failure is reported so an operator
+   *   can restore it explicitly.
    */
   private async commitValidatedOutput(params: {
     source: string;
@@ -397,31 +401,102 @@ export class OptimizeCommand
     }
 
     const directory = path.dirname(outputPath);
+    const baseName = path.basename(outputPath);
+    const uniqueSuffix = `${process.pid}.${randomUUID()}`;
     const stagingPath = path.join(
       directory,
-      `.${path.basename(outputPath)}.${process.pid}.staged`
+      `.${baseName}.${uniqueSuffix}.staged`
     );
-    const backupPath = path.join(
-      directory,
-      `.${path.basename(outputPath)}.${process.pid}.bak`
-    );
+    const backupPath = path.join(directory, `.${baseName}.${uniqueSuffix}.bak`);
 
     let createdBackup = false;
+    let published = false;
     try {
-      await fs.writeFile(stagingPath, optimized, 'utf8');
+      // `wx` fails if the staging path already exists instead of silently
+      // overwriting another concurrent writer's staged content.
+      await fs.writeFile(stagingPath, optimized, {
+        encoding: 'utf8',
+        flag: 'wx',
+      });
       if (inPlace && (await FileSystem.exists(outputPath))) {
-        await fs.copyFile(outputPath, backupPath);
+        // `copyFile` writes a fresh backup at a unique path; `COPYFILE_EXCL`
+        // guarantees we never overwrite an unrelated file that happens to share
+        // the name.
+        await fs.copyFile(outputPath, backupPath, constants.COPYFILE_EXCL);
         createdBackup = true;
       }
       await fs.rename(stagingPath, outputPath);
+      published = true;
       if (createdBackup) {
-        await fs.unlink(backupPath).catch(() => undefined);
+        // Best-effort backup cleanup; the artifact is already published, so a
+        // residual backup is harmless. Report (do not silently drop) a failure.
+        try {
+          await fs.unlink(backupPath);
+        } catch (cleanupError) {
+          this.logger.error(
+            `Optimized ${artifactName} but could not remove backup ${backupPath}: ${
+              cleanupError instanceof Error
+                ? cleanupError.message
+                : String(cleanupError)
+            }`
+          );
+        }
       }
+      return;
     } catch (error) {
-      // Roll back: remove staging, and restore the original if it was moved.
-      await fs.unlink(stagingPath).catch(() => undefined);
-      if (createdBackup) {
-        await fs.rename(backupPath, outputPath).catch(() => undefined);
+      // The artifact was not (fully) published. Roll back deterministically and
+      // NEVER swallow a restoration failure.
+      const rollbackProblems: string[] = [];
+
+      // Remove any staged file we created (best effort; harmless if absent).
+      try {
+        await fs.unlink(stagingPath);
+      } catch (unlinkError) {
+        if ((unlinkError as { code?: string }).code !== 'ENOENT') {
+          rollbackProblems.push(
+            `could not remove staging file ${stagingPath}: ${
+              unlinkError instanceof Error
+                ? unlinkError.message
+                : String(unlinkError)
+            }`
+          );
+        }
+      }
+
+      if (createdBackup && !published) {
+        try {
+          // Restore the original content from the preserved backup.
+          await fs.rename(backupPath, outputPath);
+          createdBackup = false;
+        } catch (restoreError) {
+          rollbackProblems.push(
+            `could not restore original from ${backupPath}: ${
+              restoreError instanceof Error
+                ? restoreError.message
+                : String(restoreError)
+            }`
+          );
+        }
+      }
+
+      if (rollbackProblems.length > 0) {
+        // Preserve the backup for manual recovery and surface a non-zero,
+        // classified failure instead of a silent or generic error.
+        throw new DiagnosticError(
+          'E_OPTIMIZE_ROLLBACK_INCOMPLETE',
+          `Optimization of ${artifactName} failed and rollback is incomplete (${rollbackProblems.join('; ')}).` +
+            (createdBackup ? ` Backup preserved at ${backupPath}.` : ''),
+          {
+            exitCode: ExitCode.FilesystemFailure,
+            file: outputPath,
+            cause: error,
+            metadata: {
+              rollback: 'incomplete',
+              backupPreserved: createdBackup,
+              ...(createdBackup ? { backupPath } : {}),
+            },
+          }
+        );
       }
       throw error;
     }

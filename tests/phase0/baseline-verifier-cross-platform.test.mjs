@@ -205,9 +205,29 @@ test('rejects modified files by digest', async () => {
   );
 });
 
-test('rejects file and directory symlinks', async () => {
+test('rejects file and directory symlinks', async t => {
   const outsidePath = path.join(temporaryRoot, 'symlink-target');
   await writeFile(outsidePath, 'outside');
+
+  // Creating symlinks requires elevated/Developer-Mode privileges on Windows.
+  // The unprivileged windows-latest runner cannot create them (EPERM/EACCES),
+  // which is an environment limitation, not a verifier defect. Probe once and,
+  // only when the platform cannot create symlinks at all, skip the assertion.
+  // Wherever symlinks are creatable the full rejection assertion still runs.
+  const probeLink = path.join(temporaryRoot, 'symlink-probe');
+  try {
+    await symlink(outsidePath, probeLink);
+    await rm(probeLink, { force: true });
+  } catch (error) {
+    const code = error?.code;
+    if (code === 'EPERM' || code === 'EACCES' || code === 'ENOSYS') {
+      t.skip(
+        `platform cannot create symlinks (${code}); symlink rejection cannot be exercised here`
+      );
+      return;
+    }
+    throw error;
+  }
 
   const fileRoot = await createBaseline('file-symlink', {
     'fixtures/expected.svg': '<svg/>',
