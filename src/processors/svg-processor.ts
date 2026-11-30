@@ -211,7 +211,8 @@ export class SVGProcessor {
 
   private async applyActivePlugins(
     svgContent: string,
-    optimizationLevel: OptLevel
+    optimizationLevel: OptLevel,
+    safetyOptions: SVGInputSafetyOptions
   ): Promise<string> {
     const pluginManager = this.pluginManager;
     if (pluginManager.activePluginCount === 0) {
@@ -225,7 +226,18 @@ export class SVGProcessor {
       metadata: new Map<string, unknown>(),
     });
 
-    return context.content;
+    // Plugins run AFTER the source has been admitted through the security
+    // boundary, so their `after-parse` output is untrusted and must be
+    // re-screened before it reaches the templating engine. Without this a
+    // plugin could inject unsafe constructs (event handlers, active elements,
+    // external references, unsafe CSS) that would otherwise be templated
+    // verbatim into the generated component. The re-scan is always 'reject'
+    // and applies the same size/unsafe policy the source was admitted under.
+    return applySVGInputSafety(context.content, {
+      ...safetyOptions,
+      unsafeInputPolicy: 'reject',
+      warn: message => this.logger.warn(message),
+    });
   }
 
   /**
@@ -344,7 +356,11 @@ export class SVGProcessor {
       );
       const pluginProcessedContent = await this.applyActivePlugins(
         cleanedContent,
-        optimizationLevel
+        optimizationLevel,
+        {
+          maxInputSizeBytes: options.maxInputSizeBytes,
+          source: componentName,
+        }
       );
       throwIfAborted(options.signal);
 
