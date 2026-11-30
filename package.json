@@ -287,8 +287,8 @@
   ],
   "license": "MIT",
   "devDependencies": {
-    "@angular/compiler": "17.3.12",
-    "@angular/core": "17.3.12",
+    "@angular/compiler": "21.2.26",
+    "@angular/core": "21.2.26",
     "@babel/parser": "^7.26.10",
     "@types/jest": "^29.5.12",
     "@types/node": "^24.10.1",
