@@ -563,6 +563,9 @@ async function commitOutputTransactionLocked(
   );
   let committedJournalPersisted = false;
   let journal: TransactionJournal | undefined;
+  // Preserve the pre-commit validation error (e.g. E_VISUAL_REGRESSION) so it
+  // can be re-thrown with its own stable code once rollback completes.
+  let preCommitError: unknown;
 
   try {
     for (const item of contents) {
@@ -607,15 +610,20 @@ async function commitOutputTransactionLocked(
     if (options.preCommitValidate) {
       // `entries` is built in the same order as `contents`, so staged output
       // and content line up by index.
-      await options.preCommitValidate(
-        contents.map((item, index) => ({
-          outputFileName: path.relative(
-            resolvedOutputDir,
-            entries[index].outputPath
-          ),
-          content: item.content,
-        }))
-      );
+      try {
+        await options.preCommitValidate(
+          contents.map((item, index) => ({
+            outputFileName: path.relative(
+              resolvedOutputDir,
+              entries[index].outputPath
+            ),
+            content: item.content,
+          }))
+        );
+      } catch (validationError) {
+        preCommitError = validationError;
+        throw validationError;
+      }
     }
 
     await fs.mkdir(resolvedOutputDir, { recursive: true });
@@ -679,6 +687,13 @@ async function commitOutputTransactionLocked(
           },
         }
       );
+    }
+    // Rollback succeeded and nothing was published. Surface the original
+    // pre-commit validation error with its own stable code (e.g.
+    // E_VISUAL_REGRESSION) rather than a generic transaction failure, so
+    // callers can classify the cause deterministically across platforms.
+    if (preCommitError !== undefined) {
+      throw preCommitError;
     }
     if (
       typeof error === 'object' &&
