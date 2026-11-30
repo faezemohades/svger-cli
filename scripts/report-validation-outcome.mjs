@@ -1,16 +1,22 @@
 #!/usr/bin/env node
 /**
- * G1-REVIEW-04 evidence #5: make a real-engine validation run's outcome
+ * G1-REVIEW-04 evidence #5: make a rasterizer-dependent run's outcome
  * EXPLICIT.
  *
- * The phase0 real-engine suite self-skips (exit 0) when the optional
- * rasterizer is absent. A zero exit code must NOT be mistaken for success, so
- * this reporter scans the captured output and requires exactly one explicit
- * `PASS` marker. It:
- *   - writes a `PASS` or `SKIP` line into the job summary, and
+ * Suites that need the optional rasterizer (sharp/pixelmatch/pngjs) self-skip
+ * (exit 0) when it is absent. A zero exit code must NOT be mistaken for
+ * success, so this reporter scans the captured output and requires:
+ *   - no `SKIP` line,
+ *   - at least one explicit `PASS` marker, and
+ *   - a `<suite> suite passed.` completion marker.
+ * It:
+ *   - writes a `PASS` or `SKIP`/`FAIL` line into the job summary, and
  *   - exits 0 only for an explicit PASS, 1 for SKIP or for no recognizable
- *     outcome. On the required qualification job (where the rasterizer is
- *     installed on purpose) an unexpected SKIP therefore fails the job.
+ *     outcome. On a required job (where the rasterizer is installed on
+ *     purpose) an unexpected SKIP therefore fails the job.
+ *
+ * Works for any suite that prints an explicit `PASS ... suite passed.` line
+ * (real-engine, visual diff, visual integration).
  *
  * Usage: node scripts/report-validation-outcome.mjs <output-file> <suite-label>
  */
@@ -41,9 +47,9 @@ try {
 
 const lines = output.split(/\r?\n/);
 const passCount = lines.filter(line => /^PASS\b/u.test(line)).length;
-const suitePassed = lines.some(line =>
-  /real-engine suite passed\.$/u.test(line)
-);
+// Accept any "<suite> suite passed." completion marker so this reporter can
+// gate the real-engine, visual diff, and visual integration suites alike.
+const suitePassed = lines.some(line => /\bsuite passed\.$/u.test(line));
 const skipLines = lines.filter(line => /^SKIP\b/u.test(line));
 
 if (skipLines.length > 0) {

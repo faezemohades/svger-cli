@@ -17,6 +17,7 @@ import {
   compareVisually,
   formatDiffResult,
   batchCompare,
+  VisualDiffError,
 } from '../../dist/utils/visual-diff.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -62,6 +63,32 @@ const SVG_SAMPLES = {
 };
 
 // ============================================================================
+// Optional rasterizer availability
+// ============================================================================
+
+// The visual-diff engine (sharp/pixelmatch/pngjs) is OPTIONAL. When it is not
+// installed, compareVisually() throws VisualDiffError(DEPENDENCY_UNAVAILABLE).
+// That is "unavailable", NOT a visual regression. Detect it up front and emit
+// an explicit SKIP, mirroring tests/phase0/build-validation-real-engine.test.mjs.
+// CI jobs that require the engine install it on purpose and treat an
+// unexpected SKIP as a failure (see scripts/report-validation-outcome.mjs).
+async function probeRasterizer() {
+  try {
+    await compareVisually(SVG_SAMPLES.rect, SVG_SAMPLES.rect);
+    return { available: true };
+  } catch (error) {
+    if (error instanceof VisualDiffError && error.code === 'DEPENDENCY_UNAVAILABLE') {
+      return { available: false, reason: error.message };
+    }
+    throw error;
+  }
+}
+
+function isDependencyUnavailable(error) {
+  return error instanceof VisualDiffError && error.code === 'DEPENDENCY_UNAVAILABLE';
+}
+
+// ============================================================================
 // Test Runner
 // ============================================================================
 
@@ -72,6 +99,20 @@ async function runTests() {
   let passed = 0;
   let failed = 0;
   const diffDir = path.join(__dirname, 'test-output', 'visual-diffs');
+  
+  // Fail closed on genuine unavailability: report an explicit SKIP and exit 0
+  // so an absent optional engine is never confused with a passing OR failing
+  // visual regression. Required CI jobs install the engine and use
+  // report-validation-outcome.mjs to treat this SKIP as a failure.
+  const rasterizer = await probeRasterizer();
+  if (!rasterizer.available) {
+    console.log('SKIP  optional rasterizer unavailable; visual diff engine not installed.');
+    console.log(`      ${rasterizer.reason.split('\n')[0]}`);
+    console.log('\nInstall the optional engine to run visual diff tests:');
+    console.log('  npm install --save-dev sharp@^0.35.5 pixelmatch pngjs');
+    console.log('\nVisual regression checks are skipped (not passed, not failed).');
+    return;
+  }
   
   // Ensure output directory exists
   await fs.mkdir(diffDir, { recursive: true });
@@ -88,7 +129,11 @@ async function runTests() {
       failed++;
     }
   } catch (error) {
-    console.log('❌ FAILED:', error instanceof Error ? error.message : String(error));
+    if (isDependencyUnavailable(error)) {
+      console.log('❌ UNAVAILABLE (engine vanished mid-run):', error.message);
+    } else {
+      console.log('❌ FAILED:', error instanceof Error ? error.message : String(error));
+    }
     failed++;
   }
   
@@ -110,7 +155,11 @@ async function runTests() {
       failed++;
     }
   } catch (error) {
-    console.log('❌ FAILED:', error instanceof Error ? error.message : String(error));
+    if (isDependencyUnavailable(error)) {
+      console.log('❌ UNAVAILABLE (engine vanished mid-run):', error.message);
+    } else {
+      console.log('❌ FAILED:', error instanceof Error ? error.message : String(error));
+    }
     failed++;
   }
   
@@ -132,7 +181,11 @@ async function runTests() {
       failed++;
     }
   } catch (error) {
-    console.log('❌ FAILED:', error instanceof Error ? error.message : String(error));
+    if (isDependencyUnavailable(error)) {
+      console.log('❌ UNAVAILABLE (engine vanished mid-run):', error.message);
+    } else {
+      console.log('❌ FAILED:', error instanceof Error ? error.message : String(error));
+    }
     failed++;
   }
   
@@ -151,7 +204,11 @@ async function runTests() {
       failed++;
     }
   } catch (error) {
-    console.log('❌ FAILED:', error instanceof Error ? error.message : String(error));
+    if (isDependencyUnavailable(error)) {
+      console.log('❌ UNAVAILABLE (engine vanished mid-run):', error.message);
+    } else {
+      console.log('❌ FAILED:', error instanceof Error ? error.message : String(error));
+    }
     failed++;
   }
   
@@ -174,7 +231,11 @@ async function runTests() {
       failed++;
     }
   } catch (error) {
-    console.log('❌ FAILED:', error instanceof Error ? error.message : String(error));
+    if (isDependencyUnavailable(error)) {
+      console.log('❌ UNAVAILABLE (engine vanished mid-run):', error.message);
+    } else {
+      console.log('❌ FAILED:', error instanceof Error ? error.message : String(error));
+    }
     failed++;
   }
   
@@ -196,7 +257,11 @@ async function runTests() {
       failed++;
     }
   } catch (error) {
-    console.log('❌ FAILED:', error instanceof Error ? error.message : String(error));
+    if (isDependencyUnavailable(error)) {
+      console.log('❌ UNAVAILABLE (engine vanished mid-run):', error.message);
+    } else {
+      console.log('❌ FAILED:', error instanceof Error ? error.message : String(error));
+    }
     failed++;
   }
   
@@ -227,7 +292,11 @@ async function runTests() {
       failed++;
     }
   } catch (error) {
-    console.log('❌ FAILED:', error instanceof Error ? error.message : String(error));
+    if (isDependencyUnavailable(error)) {
+      console.log('❌ UNAVAILABLE (engine vanished mid-run):', error.message);
+    } else {
+      console.log('❌ FAILED:', error instanceof Error ? error.message : String(error));
+    }
     failed++;
   }
   
@@ -254,7 +323,11 @@ async function runTests() {
       failed++;
     }
   } catch (error) {
-    console.log('❌ FAILED:', error instanceof Error ? error.message : String(error));
+    if (isDependencyUnavailable(error)) {
+      console.log('❌ UNAVAILABLE (engine vanished mid-run):', error.message);
+    } else {
+      console.log('❌ FAILED:', error instanceof Error ? error.message : String(error));
+    }
     failed++;
   }
   
@@ -267,6 +340,9 @@ async function runTests() {
   
   if (failed === 0) {
     console.log('\n🎉 All tests passed! Visual diff testing is working correctly.\n');
+    // Explicit machine-readable marker so a required CI job can assert a real
+    // PASS rather than a silent zero-exit (see report-validation-outcome.mjs).
+    console.log('PASS  visual-diff suite passed.');
   } else {
     console.log(`\n⚠️  ${failed} test(s) failed. Please review.\n`);
     process.exit(1);

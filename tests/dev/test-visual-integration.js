@@ -11,7 +11,7 @@ import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 import { SVGProcessor } from '../../dist/processors/svg-processor.js';
 import { OptLevel } from '../../dist/optimizers/types.js';
-import { compareVisually } from '../../dist/utils/visual-diff.js';
+import { compareVisually, VisualDiffError } from '../../dist/utils/visual-diff.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -127,7 +127,26 @@ async function runIntegrationTests() {
   let passed = 0;
   let failed = 0;
   
+  // The visual-diff engine (sharp/pixelmatch/pngjs) is OPTIONAL. When it is
+  // absent, compareVisually() throws VisualDiffError(DEPENDENCY_UNAVAILABLE):
+  // that is "unavailable", NOT a visual regression. Emit an explicit SKIP and
+  // exit 0 so an absent engine is never counted as a pass or a failure.
+  // Required CI jobs install the engine and treat this SKIP as a failure via
+  // scripts/report-validation-outcome.mjs.
   const diffDir = path.join(__dirname, 'test-output', 'visual-integration');
+  try {
+    await compareVisually(TEST_SVGS[0].svg, TEST_SVGS[0].svg);
+  } catch (error) {
+    if (error instanceof VisualDiffError && error.code === 'DEPENDENCY_UNAVAILABLE') {
+      console.log('SKIP  optional rasterizer unavailable; visual integration engine not installed.');
+      console.log(`      ${error.message.split('\n')[0]}`);
+      console.log('\nInstall the optional engine to run visual integration tests:');
+      console.log('  npm install --save-dev sharp@^0.35.5 pixelmatch pngjs');
+      console.log('\nVisual regression checks are skipped (not passed, not failed).');
+      return;
+    }
+    throw error;
+  }
   await fs.mkdir(diffDir, { recursive: true });
   
   for (const testCase of TEST_SVGS) {
@@ -168,7 +187,11 @@ async function runIntegrationTests() {
           failed++;
         }
       } catch (error) {
-        console.log(`  ❌ ${level.padEnd(15)} - ERROR: ${error instanceof Error ? error.message : String(error)}`);
+        if (error instanceof VisualDiffError && error.code === 'DEPENDENCY_UNAVAILABLE') {
+          console.log(`  ❌ ${level.padEnd(15)} - UNAVAILABLE (engine vanished mid-run): ${error.message}`);
+        } else {
+          console.log(`  ❌ ${level.padEnd(15)} - ERROR: ${error instanceof Error ? error.message : String(error)}`);
+        }
         failed++;
       }
     }
@@ -184,6 +207,9 @@ async function runIntegrationTests() {
   
   if (failed === 0) {
     console.log('\n🎉 All optimization levels produce visually identical output!\n');
+    // Explicit machine-readable marker so a required CI job can assert a real
+    // PASS rather than a silent zero-exit (see report-validation-outcome.mjs).
+    console.log('PASS  visual-integration suite passed.');
   } else {
     console.log(`\n⚠️  ${failed} test(s) failed visual diff validation.\n`);
     console.log(`📁 Diff images saved to: ${diffDir}\n`);
