@@ -32,6 +32,8 @@ import {
   getFrameworkArtifactContract,
   moduleSpecifierForFileName,
 } from '../application/artifact-contract.js';
+import { planBarrelUpdate } from '../application/index-barrel.js';
+import { readSVGInputFile } from '../security/input-safety.js';
 
 type RuntimeProcessingOverrides = {
   framework?: SVGConfig['framework'];
@@ -116,56 +118,6 @@ function relativeBarrelSpecifier(
   return prefix.startsWith('.')
     ? `${prefix}/${leaf.slice(2)}`
     : `./${prefix}/${leaf.slice(2)}`;
-}
-
-const EXPORT_ENTRY_PATTERN =
-  /^(?:export\s+(?:\{[^}]*\}|\*(?:\s+as\s+[\w$]+)?)\s+from\s+['"]([^'"]+)['"]\s*;?|export\s+default\s+(?:[\w$]+|function\s+[\w$]+|class\s+[\w$]+)\s*;?|export\s+(?:const|let|var|function|class)\s+[\w$]+\b[^\n]*?;?)/;
-
-/**
- * Parse an existing barrel and retain every export entry whose module
- * specifier is a relative `./`/`../` import. Entries that escape the output
- * root are dropped, and the entry for the component being (re)generated is
- * excluded so `createBarrelContent` owns it.
- *
- * Specifiers are commonly extensionless (e.g. `./Chevron` for TypeScript), so
- * they are validated by containment rather than by file extension. This keeps
- * manually authored re-exports intact rather than clobbering the user's file,
- * while never resurrecting exports that would escape the output boundary.
- */
-function extractPreservedBarrelExports(
-  previousContent: string,
-  indexDir: string,
-  outputRoot: string,
-  replacedComponentFileName: string
-): string[] {
-  if (previousContent.trim().length === 0) return [];
-  const replacedAbsolute = path.resolve(outputRoot, replacedComponentFileName);
-  const replacedStem = replacedAbsolute.slice(
-    0,
-    -path.extname(replacedAbsolute).length
-  );
-  const preserved: string[] = [];
-  for (const rawLine of previousContent.split(/\r?\n/)) {
-    const line = rawLine.trim();
-    if (!line.startsWith('export')) continue;
-    const match = EXPORT_ENTRY_PATTERN.exec(line);
-    if (!match) continue;
-    const specifier = match[1];
-    if (specifier === undefined) {
-      // Local declarations (no `from`) are not module re-exports. Preserve them
-      // verbatim so the barrel is not damaged.
-      preserved.push(line);
-      continue;
-    }
-    if (!specifier.startsWith('./') && !specifier.startsWith('../')) continue;
-    const resolved = path.resolve(indexDir, specifier);
-    if (!isPathWithin(outputRoot, resolved)) continue;
-    // Skip the entry for the component being regenerated (either with or
-    // without its extension) so the new export replaces it cleanly.
-    if (resolved === replacedAbsolute || resolved === replacedStem) continue;
-    preserved.push(line);
-  }
-  return preserved;
 }
 
 /**
@@ -444,15 +396,16 @@ export class SVGService {
       logger.info(`Using optimization level: ${mergedConfig.optimize}`);
     }
 
-    // Process the file
-    const result = await svgProcessor.processSVGFile(filePath, outDir, {
+    const namingConvention = (mergedConfig.outputConfig?.naming || 'pascal') as
+      'kebab' | 'pascal' | 'camel';
+    const processorOptions = {
       framework: mergedConfig.framework,
       typescript: mergedConfig.typescript,
       frameworkOptions: mergedConfig.frameworkOptions,
       defaultWidth: mergedConfig.defaultWidth,
       defaultHeight: mergedConfig.defaultHeight,
       defaultFill: mergedConfig.defaultFill,
-      namingConvention: mergedConfig.outputConfig?.naming || 'pascal',
+      namingConvention,
       styleRules: Object.fromEntries(
         Object.entries(mergedConfig.styleRules || {}).filter(
           ([, v]) => v !== undefined
@@ -461,91 +414,164 @@ export class SVGService {
       maxInputSizeBytes: mergedConfig.maxInputSizeBytes,
       unsafeInputPolicy: mergedConfig.unsafeInputPolicy,
       optimizationLevel: optimizeLevel,
-    });
+    };
 
-    if (!result.success) {
-      throw result.error || new Error('Failed to generate component');
-    }
+    const writesIndex =
+      options.indexPath !== undefined && options.indexPath !== '';
 
-    if (options.indexPath !== undefined && options.indexPath !== '') {
-      await this.updateComponentIndex(
-        path.resolve(options.indexPath),
+    if (!writesIndex) {
+      // No barrel requested: keep the single-file atomic write path.
+      const result = await svgProcessor.processSVGFile(
+        filePath,
         outDir,
-        result.filePath,
-        result.componentName,
-        mergedConfig
+        processorOptions
       );
+      if (!result.success) {
+        throw result.error || new Error('Failed to generate component');
+      }
+      logger.success(`Component generated: ${result.componentName}`);
+      return;
     }
 
-    logger.success(`Component generated: ${result.componentName}`);
+    // A barrel index was requested. Render the component in memory, compute
+    // the updated barrel from its on-disk contents, then publish BOTH files in
+    // a single output transaction. If anything fails (invalid index path,
+    // unparseable existing barrel, or the commit itself), nothing is written
+    // and any previously published component/index is left untouched.
+    const {
+      outputFileName: componentFileName,
+      componentCode,
+      componentName,
+    } = await this.renderComponentInMemory(filePath, processorOptions);
+
+    const indexPath = options.indexPath as string;
+    const indexContent = await this.compileComponentIndex({
+      componentFileName,
+      componentName,
+      outDir,
+      indexPath,
+      config: mergedConfig,
+    });
+    const indexRelative = path.relative(outDir, path.resolve(indexPath));
+
+    await commitOutputTransaction(outDir, [
+      { outputFileName: componentFileName, content: componentCode },
+      { outputFileName: indexRelative, content: indexContent },
+    ]);
+
+    logger.success(`Component generated: ${componentName}`);
   }
 
   /**
-   * Safely create or update a user-facing barrel index for a single generated
-   * component.
-   *
-   * - The barrel must reside inside the generated output directory. Paths that
-   *   escape the output root (lexically or through symlinks) are rejected via
-   *   `resolveOutputArtifactPath`, matching every other artifact writer.
-   * - Only exports whose module specifier resolves to a file inside the output
-   *   directory are preserved; the new component entry is inserted (or
-   *   replaced) and the result is written atomically so a failure never leaves
-   *   a partially written index behind.
-   * - Pre-existing export entries (manual re-exports, etc.) are retained so the
-   *   file is never silently clobbered.
+   * Render a component's code in memory without touching the filesystem output,
+   * mirroring the naming/extension logic of `svgProcessor.processSVGFile`.
    */
-  private async updateComponentIndex(
-    indexPath: string,
-    outDir: string,
-    componentFilePath: string,
-    componentName: string,
-    config: ResolvedRuntimeConfig
-  ): Promise<void> {
+  private async renderComponentInMemory(
+    filePath: string,
+    processorOptions: {
+      framework?: SVGConfig['framework'];
+      typescript?: boolean;
+      frameworkOptions?: FrameworkOptions;
+      defaultWidth?: number;
+      defaultHeight?: number;
+      defaultFill?: string;
+      namingConvention: 'kebab' | 'pascal' | 'camel';
+      styleRules?: Record<string, string>;
+      maxInputSizeBytes?: number;
+      unsafeInputPolicy?: UnsafeInputPolicy;
+      optimizationLevel?: OptLevel;
+    }
+  ): Promise<{
+    outputFileName: string;
+    componentCode: string;
+    componentName: string;
+  }> {
+    const svgContent = await readSVGInputFile(
+      filePath,
+      processorOptions.maxInputSizeBytes,
+      filePath
+    );
+    const namingConvention = processorOptions.namingConvention || 'pascal';
+    const componentNamingConvention =
+      namingConvention === 'kebab' ? 'pascal' : namingConvention;
+    const componentName = svgProcessor.generateComponentName(
+      path.basename(filePath),
+      componentNamingConvention as 'kebab' | 'pascal' | 'camel'
+    );
+    const componentCode = await svgProcessor.generateComponent(
+      componentName,
+      svgContent,
+      processorOptions
+    );
+    const framework = processorOptions.framework || 'react';
+    const typescript =
+      processorOptions.typescript !== undefined
+        ? processorOptions.typescript
+        : true;
+    const fileExtension = frameworkTemplateEngine.getFileExtension(
+      framework,
+      typescript
+    );
+    const outputFileName = svgProcessor.generateFileName(
+      componentName,
+      fileExtension,
+      namingConvention as 'kebab' | 'pascal' | 'camel'
+    );
+    return { outputFileName, componentCode, componentName };
+  }
+
+  /**
+   * Compute the fully-merged barrel index content for one component without
+   * writing anything.
+   *
+   * - The barrel must reside inside the output directory and name a real file
+   *   (rejected otherwise via `E_OUTPUT_PATH_ESCAPE` / `E_INDEX_PATH_INVALID`).
+   * - The existing barrel is parsed and merged non-destructively; comments,
+   *   imports, local declarations, and multiline exports survive. If the file
+   *   cannot be parsed, `E_INDEX_UNPARSEABLE` is thrown and the caller must not
+   *   publish anything.
+   */
+  private async compileComponentIndex(params: {
+    componentFileName: string;
+    componentName: string;
+    outDir: string;
+    indexPath: string;
+    config: ResolvedRuntimeConfig;
+  }): Promise<string> {
+    const { componentFileName, componentName, outDir, indexPath, config } =
+      params;
     const resolvedOutDir = path.resolve(outDir);
-    const indexDir = path.dirname(indexPath);
-    // Refuse to write an index outside (or onto) the output directory. Express
-    // the relative location as a single segment so `resolveOutputArtifactPath`
-    // validates containment within the output root (an absolute path would
-    // otherwise replace the root).
-    const indexRelative = path.relative(resolvedOutDir, indexPath);
+    const absoluteIndexPath = path.resolve(indexPath);
+    const indexDir = path.dirname(absoluteIndexPath);
+
+    const indexRelative = path.relative(resolvedOutDir, absoluteIndexPath);
     if (
       indexRelative === '' ||
       indexRelative === '..' ||
       indexRelative.startsWith(`..${path.sep}`) ||
       path.isAbsolute(indexRelative) ||
-      !isPathWithin(resolvedOutDir, indexPath)
+      !isPathWithin(resolvedOutDir, absoluteIndexPath)
     ) {
       throw new DiagnosticError(
         'E_OUTPUT_PATH_ESCAPE',
         'The index path must reside inside the generated output directory.',
-        { exitCode: ExitCode.FilesystemFailure, file: indexPath }
+        { exitCode: ExitCode.FilesystemFailure, file: absoluteIndexPath }
       );
     }
+    // Validate containment (including symlink escape) before doing any work.
     resolveOutputArtifactPath(resolvedOutDir, indexRelative);
-    const indexFileName = path.basename(indexPath);
+    const indexFileName = path.basename(absoluteIndexPath);
     if (indexFileName === '.' || indexFileName === '..') {
       throw new DiagnosticError(
         'E_INDEX_PATH_INVALID',
         'The index path must name a file inside the output directory.',
-        { exitCode: ExitCode.UsageError, file: indexPath }
+        { exitCode: ExitCode.UsageError, file: absoluteIndexPath }
       );
     }
 
     const contract = getFrameworkArtifactContract(config.framework);
     const framework = config.framework;
     const typescript = config.typescript !== false;
-    const componentFileName = path.basename(componentFilePath);
-
-    const previousContent = (await FileSystem.exists(indexPath))
-      ? await fs.readFile(indexPath, 'utf8')
-      : '';
-    const preservedExports = extractPreservedBarrelExports(
-      previousContent,
-      indexDir,
-      resolvedOutDir,
-      componentFileName
-    );
-
     const relativeSpecifier = relativeBarrelSpecifier(
       indexDir,
       componentFileName,
@@ -553,8 +579,26 @@ export class SVGService {
       framework,
       typescript
     );
+    const exportStatement =
+      contract.componentExportStyle === 'default'
+        ? `export { default as ${componentName} } from '${relativeSpecifier}';`
+        : `export { ${contract.exportedName(componentName)}${
+            contract.exportedName(componentName) === componentName
+              ? ''
+              : ` as ${componentName}`
+          } } from '${relativeSpecifier}';`;
 
-    const indexContent = createBarrelContent(
+    const componentAbsolute = path.resolve(resolvedOutDir, componentFileName);
+    const resolvedStem = componentAbsolute.slice(
+      0,
+      -path.extname(componentAbsolute).length
+    );
+
+    const existing = await FileSystem.exists(absoluteIndexPath);
+    const previousContent = existing
+      ? await fs.readFile(absoluteIndexPath, 'utf8')
+      : '';
+    const freshContent = createBarrelContent(
       framework,
       [
         {
@@ -564,15 +608,16 @@ export class SVGService {
           moduleSpecifier: relativeSpecifier,
         },
       ],
-      { generatedHeader: false, preservedExports }
+      { generatedHeader: false }
     );
 
-    await commitOutputTransaction(resolvedOutDir, [
-      { outputFileName: indexRelative, content: indexContent },
-    ]);
-    logger.success(
-      `Updated ${path.relative(resolvedOutDir, indexPath)} with ${componentName} export`
-    );
+    return planBarrelUpdate({
+      previousContent,
+      outputRoot: resolvedOutDir,
+      indexDir,
+      entry: { componentName, exportStatement, resolvedStem },
+      freshContent,
+    });
   }
 
   /**
