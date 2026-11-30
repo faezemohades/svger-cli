@@ -14,7 +14,7 @@ import type {
   SVGConfig,
   UnsafeInputPolicy,
 } from './types/index.js';
-import { resolve } from 'path';
+import { join, resolve } from 'path';
 import { pathToFileURL } from 'url';
 import { getPackageInfo } from './utils/package-info.js';
 import { createSVGCompiler } from './compiler/create-svg-compiler.js';
@@ -103,6 +103,8 @@ interface GenerateCommandOptions extends SafetyCommandOptions {
   framework?: FrameworkType;
   'index-path'?: string;
   indexPath?: string;
+  'generate-index'?: boolean;
+  generateIndex?: boolean;
   optimize?: string;
   standalone?: boolean;
   'no-typescript'?: boolean;
@@ -571,6 +573,10 @@ program
     'Create or update a barrel index file inside <out> with this component export'
   )
   .option(
+    '--generate-index',
+    'Create or update index.ts (or index.js) in <out>; shorthand for --index-path <out>/index.<ext>'
+  )
+  .option(
     '--optimize <level>',
     'Optimization level: none, basic, balanced, aggressive, maximum (default: basic)'
   )
@@ -587,10 +593,25 @@ program
       const generateConfig: GenerateRuntimeOptions = { svgFile, outDir: out };
       applySafetyCommandOptions(generateOptions, generateConfig);
 
-      const indexPath =
+      // Resolve the barrel index target. An explicit `--index-path` always
+      // wins; `--generate-index` is a shorthand that places the barrel at
+      // `<out>/index.<ts|js>` using the same framework/TS extension contract
+      // as the component outputs.
+      const explicitIndexPath =
         generateOptions.indexPath ?? generateOptions['index-path'];
-      if (indexPath !== undefined) {
-        generateConfig.indexPath = indexPath;
+      if (explicitIndexPath !== undefined) {
+        generateConfig.indexPath = explicitIndexPath;
+      } else if (
+        generateOptions.generateIndex ||
+        generateOptions['generate-index']
+      ) {
+        const wantsJavaScript =
+          generateOptions['no-typescript'] === true ||
+          generateOptions.typescript === false;
+        generateConfig.indexPath = join(
+          out,
+          wantsJavaScript ? 'index.js' : 'index.ts'
+        );
       }
 
       if (generateOptions.framework) {
