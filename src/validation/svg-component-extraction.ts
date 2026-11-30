@@ -64,6 +64,48 @@ function excluded(reason: 'barrel' | 'non-renderable'): ExtractResult {
   return { kind: 'excluded', reason };
 }
 
+/**
+ * The framework parsers used for Vue / Svelte / Angular extraction are
+ * dynamic, per-framework imports: they are only needed when validating a
+ * component of that framework, so they are not loaded on the ordinary
+ * generation path or for the other frameworks. They are declared as optional
+ * dependencies. When one is not installed, `import()` rejects with
+ * `MODULE_NOT_FOUND`; we translate that into an explicit `unsupported` result
+ * (which the caller fails closed on) instead of letting a raw module-resolution
+ * error escape. Ordinary SVG generation and `--version`/`--help` never touch
+ * these imports, so an install without them is fully usable for every framework
+ * as long as `--validate` is not requested for the missing one.
+ */
+async function loadOptionalParser<T>(
+  load: () => Promise<T>
+): Promise<T | null> {
+  try {
+    return await load();
+  } catch (error) {
+    const code =
+      error && typeof error === 'object' && 'code' in error
+        ? String((error as { code?: unknown }).code)
+        : '';
+    if (
+      code === 'MODULE_NOT_FOUND' ||
+      code === 'ERR_MODULE_NOT_FOUND' ||
+      (error instanceof Error &&
+        /Cannot find (package|module)/u.test(error.message))
+    ) {
+      return null;
+    }
+    throw error;
+  }
+}
+
+/**
+ * Per-framework install hint appended to the `unsupported` reason when the
+ * parser package is not installed, so `--validate` explains how to enable it.
+ */
+function missingParserReason(packageName: string): string {
+  return `the optional parser "${packageName}" is not installed; install it (npm install --save-dev ${packageName}) to run --validate for this framework`;
+}
+
 function hasXmlns(openingTag: string): boolean {
   return /\sxmlns\s*=/iu.test(openingTag);
 }
@@ -688,7 +730,9 @@ async function extractVue(
   source: string,
   ctx: RenderContext
 ): Promise<ExtractResult> {
-  const { parse } = await import('@vue/compiler-sfc');
+  const compiler = await loadOptionalParser(() => import('@vue/compiler-sfc'));
+  if (!compiler) return unsupported(missingParserReason('@vue/compiler-sfc'));
+  const { parse } = compiler;
   let template: VueNode | null | undefined;
   try {
     const parsed = parse(source, { filename: 'component.vue' });
@@ -806,7 +850,9 @@ function blankScriptContent(source: string): string {
 }
 
 async function extractSvelte(source: string): Promise<ExtractResult> {
-  const { parse } = await import('svelte/compiler');
+  const compiler = await loadOptionalParser(() => import('svelte/compiler'));
+  if (!compiler) return unsupported(missingParserReason('svelte'));
+  const { parse } = compiler;
   let html: SvelteNode;
   try {
     const ast = parse(blankScriptContent(source)) as unknown as {
@@ -947,7 +993,9 @@ const ANGULAR_DEFAULT_INPUTS = new Set([
 ]);
 
 async function extractAngularTemplate(html: string): Promise<ExtractResult> {
-  const { parseTemplate } = await import('@angular/compiler');
+  const compiler = await loadOptionalParser(() => import('@angular/compiler'));
+  if (!compiler) return unsupported(missingParserReason('@angular/compiler'));
+  const { parseTemplate } = compiler;
   const parsed = parseTemplate(html, 'template.html', {
     preserveWhitespaces: true,
   });

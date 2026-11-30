@@ -95,11 +95,26 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install TypeScript ${{ matrix.typescript }}
-        run: npm install --no-save --package-lock=false typescript@${{ matrix.typescript }}
+      # Install the matrix TypeScript into an isolated prefix instead of the
+      # project tree. TypeScript 7 is a real major, but ts-jest (used by the
+      # Jest suite, never by this type-check job) declares a
+      # peerDependency "typescript >=4.3 <7". Installing TS 7 into the project
+      # tree therefore fails with ERESOLVE before tsc ever runs. This job only
+      # runs `tsc --noEmit` over src (tests are excluded from tsconfig), so an
+      # isolated TS install is both sufficient and avoids weakening the peer
+      # contract (no --force / --legacy-peer-deps against the project tree).
+      - name: Install TypeScript ${{ matrix.typescript }} (isolated)
+        run: |
+          set -euo pipefail
+          prefix="$RUNNER_TEMP/ts-${{ matrix.typescript }}"
+          npm install --prefix "$prefix" --no-save --package-lock=false "typescript@${{ matrix.typescript }}"
 
       - name: Type-check
-        run: npx tsc --noEmit -p tsconfig.json
+        run: |
+          set -euo pipefail
+          tsc_bin="$RUNNER_TEMP/ts-${{ matrix.typescript }}/node_modules/.bin/tsc"
+          "$tsc_bin" --version
+          "$tsc_bin" --noEmit -p tsconfig.json
 
   build-validation-real-engine:
     name: Build Validation - Real Engine Qualification
@@ -147,7 +162,10 @@ jobs:
   build:
     name: Build Package
     runs-on: ubuntu-latest
-    needs: test
+    # Intentionally independent of `test`: packaging must be verifiable even
+    # when an unrelated test/shadow matrix cell fails. Gating build/integration
+    # on `test` (needs: test) made a packaging regression invisible whenever any
+    # other job failed, so the artifact was never built and never exercised.
 
     steps:
       - name: Checkout code
@@ -201,12 +219,32 @@ jobs:
       - name: Run integration tests
         run: npm run test:integration
 
-      - name: Test CLI installation
+      # Verify the REAL packed artifact, not the source tree. `npm pack` runs
+      # prepack (build) and produces the exact tarball published to npm. We
+      # install it into a clean, throwaway project so only declared runtime
+      # dependencies are available (a missing runtime dependency such as
+      # @babel/parser shows up here as ERR_MODULE_NOT_FOUND on --version),
+      # then exercise the CLI end to end with a real generation.
+      - name: Verify packed artifact in a clean install
+        shell: bash
         run: |
-          npm pack
-          npm install -g svger-cli-*.tgz
-          svger-cli --version
-          svger-cli --help
+          set -euo pipefail
+          tarball=$(npm pack | tail -n 1)
+          echo "Packed: $tarball"
+          workdir="$RUNNER_TEMP/pack-check"
+          rm -rf "$workdir"
+          mkdir -p "$workdir/icons"
+          cp "$tarball" "$workdir/"
+          (
+            cd "$workdir"
+            npm init -y >/dev/null 2>&1
+            npm install "./$tarball"
+            ./node_modules/.bin/svger-cli --version
+            ./node_modules/.bin/svger-cli --help
+            printf '%s\n' '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z" fill="#f59e0b"/></svg>' > icons/star.svg
+            ./node_modules/.bin/svger-cli build ./icons ./out --framework react
+            test -f out/Star.tsx
+          )
 
   security:
     name: Security Audit

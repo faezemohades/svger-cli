@@ -160,11 +160,22 @@ async function assertRegularFileOrAbsent(
 }
 
 function assertPrivateOwned(stat: import('fs').Stats, label: string): void {
+  // Ownership is checked wherever the platform exposes a real uid.
   const uid = process.getuid?.();
   if (uid !== undefined && stat.uid !== uid) {
     throw new Error(`${label} is not owned by the recovery user.`);
   }
-  if ((stat.mode & 0o022) !== 0) {
+  // POSIX permission bits are only meaningful on non-Windows platforms. On
+  // Windows, `fs.chmod` only toggles the read-only attribute and Node
+  // synthesizes `stat.mode` (0o666 for files, 0o40777 for directories)
+  // regardless of the requested creation mode. The group/other-write bits are
+  // therefore always set there, which made this check falsely report "writable
+  // by another user" and broke recovery on Windows. Windows enforces access
+  // through ACLs (not mode bits), and the privacy guarantees continue to rest
+  // on the structural checks: regular-file validation, symlink-escape
+  // rejection, and containment within the recovery boundary. This keeps the
+  // strict mode check fully active on every POSIX host.
+  if (process.platform !== 'win32' && (stat.mode & 0o022) !== 0) {
     throw new Error(`${label} is writable by another user.`);
   }
 }

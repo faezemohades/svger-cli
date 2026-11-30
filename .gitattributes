@@ -1,5 +1,32 @@
+# Normalize source text to LF on checkout on every platform.
+# The Windows CI runner checks out with `core.autocrlf=true` (CRLF), but
+# Prettier is configured with endOfLine: "lf" and eslint-plugin-prettier is an
+# error, so a CRLF checkout makes `prettier/prettier` fire on nearly every line
+# and the lint budget reports tens of thousands of false errors (Windows
+# "Current-smoke" failure). Force LF so lint is identical on all platforms.
+*.ts text eol=lf
+*.tsx text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.mjs text eol=lf
+*.jsx text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.css text eol=lf
+*.svg text eol=lf
+*.vue text eol=lf
+*.svelte text eol=lf
+
 # Preserve sealed baseline bytes exactly across all platforms.
-# The immutable baseline verifier hashes the raw on-disk bytes with SHA-256.
-# Without this, Git's `core.autocrlf=true` default on Windows rewrites LF to
-# CRLF on checkout and produces a false integrity mismatch (G1-REVIEW-02).
-baselines/** -text
+# The immutable baseline verifier hashes the raw on-disk bytes with SHA-256
+# (baselines/<archive>/baseline.lock.json), so any checkout-time normalization
+# would produce a false integrity mismatch (G1-REVIEW-02).
+#
+# This MUST stay LAST. Git applies attributes with last-match-wins semantics, so
+# placing `baselines/**` after the extension rules above overrides the
+# `text eol=lf` rules for sealed files (e.g. baselines/**/*.svg, *.json, *.tsx),
+# keeping them byte-for-byte identical regardless of core.autocrlf. `-text`
+# disables all EOL conversion; `-eol` clears any inherited/derived eol.
+baselines/** -text -eol

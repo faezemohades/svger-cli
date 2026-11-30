@@ -30,20 +30,49 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # The visual-diff engine (sharp/pixelmatch/pngjs) is an OPTIONAL,
+      # separately installed set. This job REQUIRES it, so install it on
+      # purpose WITHOUT touching the lockfile or the public dependency
+      # contract. Without it both suites self-skip (exit 0), which this job
+      # treats as a failure via report-validation-outcome.mjs below.
+      - name: Install optional rasterizer set (sharp + pixelmatch + pngjs)
+        run: npm install --no-save --package-lock=false sharp@^0.35.5 pixelmatch pngjs
+
       - name: Build project
         run: npm run build
 
       - name: Run visual diff unit tests
-        run: npm run test:visual
-        continue-on-error: false
+        id: visual-unit
+        shell: bash
+        run: |
+          set +e
+          npm run test:visual 2>&1 | tee "$RUNNER_TEMP/visual-unit.log"
+          echo "suite_status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Require explicit PASS from the visual diff unit suite
+        run: node scripts/report-validation-outcome.mjs "$RUNNER_TEMP/visual-unit.log" "visual diff unit"
+
+      - name: Fail if the visual diff unit suite exited non-zero
+        if: steps.visual-unit.outputs.suite_status != '0'
+        run: |
+          echo "visual diff unit suite exited with status ${{ steps.visual-unit.outputs.suite_status }}"
+          exit 1
 
       - name: Run visual integration tests
         id: visual-integration
-        run: npm run test:visual:integration
-        continue-on-error: true
+        shell: bash
+        run: |
+          set +e
+          npm run test:visual:integration 2>&1 | tee "$RUNNER_TEMP/visual-integration.log"
+          echo "suite_status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Require explicit PASS from the visual integration suite
+        run: node scripts/report-validation-outcome.mjs "$RUNNER_TEMP/visual-integration.log" "visual integration"
 
       - name: Check test results
-        if: steps.visual-integration.outcome == 'failure'
+        if: steps.visual-integration.outputs.suite_status != '0'
         run: |
           echo "❌ Visual regression tests failed!"
           echo "Visual differences detected that exceed acceptable thresholds."
@@ -67,11 +96,14 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            const outcome = '${{ steps.visual-integration.outcome }}';
+            // The suite step exits 0 and reports its real status via
+            // suite_status; a non-zero status means the suite failed.
+            const suiteStatus = '${{ steps.visual-integration.outputs.suite_status }}';
+            const succeeded = suiteStatus === '0';
             
             let comment = '## 🎨 Visual Regression Test Results\n\n';
             
-            if (outcome === 'success') {
+            if (succeeded) {
               comment += '✅ **All visual regression tests passed!**\n\n';
               comment += 'All optimization levels produce visually identical output within acceptable thresholds.\n\n';
               comment += '| Metric | Value |\n';
@@ -103,7 +135,7 @@ jobs:
           echo "## Visual Regression Test Summary" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           
-          if [ "${{ steps.visual-integration.outcome }}" == "success" ]; then
+          if [ "${{ steps.visual-integration.outputs.suite_status }}" == "0" ]; then
             echo "✅ All visual regression tests passed!" >> $GITHUB_STEP_SUMMARY
             echo "" >> $GITHUB_STEP_SUMMARY
             echo "- Unit Tests: 8/8 passing" >> $GITHUB_STEP_SUMMARY
