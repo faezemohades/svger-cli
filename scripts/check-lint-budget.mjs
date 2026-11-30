@@ -6,15 +6,20 @@ const repositoryRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   '..'
 );
-const eslintBinary = path.join(
+// Invoke ESLint through its Node entrypoint rather than the node_modules/.bin
+// shim. The shim is a POSIX shell script on Unix and a .cmd/.ps1 wrapper on
+// Windows, so spawnSync on the bare `.bin/eslint` path fails with ENOENT there.
+// The package bin target (bin/eslint.js) is portable across platforms.
+const eslintCli = path.join(
   repositoryRoot,
   'node_modules',
-  '.bin',
-  'eslint'
+  'eslint',
+  'bin',
+  'eslint.js'
 );
 const result = spawnSync(
-  eslintBinary,
-  ['src', '--ext', '.ts,.tsx', '--format', 'json'],
+  process.execPath,
+  [eslintCli, 'src', '--ext', '.ts,.tsx', '--format', 'json'],
   {
     cwd: repositoryRoot,
     encoding: 'utf8',
