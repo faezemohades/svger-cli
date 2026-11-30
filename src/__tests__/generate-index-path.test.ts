@@ -13,6 +13,7 @@ import os from 'os';
 import path from 'path';
 
 import { svgService } from '../services/svg-service.js';
+import { planBarrelUpdate } from '../application/index-barrel.js';
 
 const HOME_SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 2h20v20z"/></svg>';
@@ -322,8 +323,9 @@ describe('generate --index-path', () => {
     // Exercise the SAME atomic transaction the service uses (component + index
     // together) with a failing pre-commit validator, proving that a failure
     // publishes neither file and preserves prior content.
-    const { commitOutputTransaction } =
-      await import('../application/output-transaction.js');
+    const { commitOutputTransaction } = await import(
+      '../application/output-transaction.js'
+    );
     await expect(
       commitOutputTransaction(
         out,
@@ -368,5 +370,164 @@ describe('generate --index-path', () => {
         .then(() => true)
         .catch(() => false)
     ).toBe(true);
+  });
+
+  it('removes a wildcard `export *` that escapes the output root', async () => {
+    const { src, out } = await setup();
+    await fs.mkdir(out, { recursive: true });
+    const indexPath = path.join(out, 'index.ts');
+    await fs.writeFile(
+      indexPath,
+      "export * from '../../etc/evil';\nexport { Logo } from './brand/Logo';\n"
+    );
+    await svgService.generateSingle({
+      svgFile: path.join(src, 'home.svg'),
+      outDir: out,
+      indexPath,
+      framework: 'react',
+      typescript: true,
+    });
+    const index = await fs.readFile(indexPath, 'utf8');
+    expect(index).not.toMatch(/etc\/evil/);
+    expect(index).toContain("export { Logo } from './brand/Logo';");
+    expect(index).toMatch(/export \{ default as Home \} from '\.\/Home';/);
+  });
+
+  it('retains an in-root wildcard `export *` re-export', async () => {
+    const { src, out } = await setup();
+    await fs.mkdir(out, { recursive: true });
+    const indexPath = path.join(out, 'index.ts');
+    await fs.writeFile(
+      indexPath,
+      "export * from './icons';\nexport { Logo } from './brand/Logo';\n"
+    );
+    await svgService.generateSingle({
+      svgFile: path.join(src, 'home.svg'),
+      outDir: out,
+      indexPath,
+      framework: 'react',
+      typescript: true,
+    });
+    const index = await fs.readFile(indexPath, 'utf8');
+    expect(index).toContain("export * from './icons';");
+    expect(index).toMatch(/export \{ default as Home \} from '\.\/Home';/);
+  });
+
+  it('refuses to rewrite an export that shares its line with a comment', async () => {
+    const { src, out } = await setup();
+    await fs.mkdir(out, { recursive: true });
+    const indexPath = path.join(out, 'index.ts');
+    const original =
+      "export { default as Home } from './Home'; // do not touch\n" +
+      "export { Logo } from './brand/Logo';\n";
+    await fs.writeFile(indexPath, original);
+
+    await expect(
+      svgService.generateSingle({
+        svgFile: path.join(src, 'home.svg'),
+        outDir: out,
+        indexPath,
+        framework: 'react',
+        typescript: true,
+      })
+    ).rejects.toMatchObject({ code: 'E_INDEX_UNSAFE_REWRITE' });
+
+    // Non-destructive: nothing changed and no component was published.
+    expect(await fs.readFile(indexPath, 'utf8')).toBe(original);
+    const exists = await fs
+      .stat(path.join(out, 'Home.tsx'))
+      .then(() => true)
+      .catch(() => false);
+    expect(exists).toBe(false);
+  });
+
+  describe('planBarrelUpdate exact-content preservation', () => {
+    const out = path.resolve('/tmp/barrel-out');
+    const indexDir = out;
+    const entry = {
+      exportStatement: "export { default as Home } from './Home';",
+      resolvedStem: path.join(out, 'Home'),
+    };
+    const plan = (previousContent: string) =>
+      planBarrelUpdate({
+        previousContent,
+        outputRoot: out,
+        indexDir,
+        entry,
+        freshContent: 'FRESH\n',
+        indexFile: path.join(out, 'index.ts'),
+      });
+    const runTwice = (previousContent: string) => {
+      const once = plan(previousContent);
+      const twice = plan(once);
+      return { once, twice };
+    };
+
+    it('preserves multiline template literals with trailing spaces and blank lines', () => {
+      const literal = 'const doc = `line one  \n\n\nline two`;\n';
+      const prev = `${literal}export { Logo } from './brand/Logo';\n`;
+      const { once, twice } = runTwice(prev);
+      // Template-literal body is byte-for-byte identical (trailing spaces and
+      // collapsed blank runs must NOT be normalized).
+      expect(once).toContain('`line one  \n\n\nline two`');
+      expect(twice).toBe(once);
+    });
+
+    it('preserves trailing spaces inside single/double quoted strings', () => {
+      const prev =
+        "const a = 'x   ';\nconst b = \"y\t\";\nexport { Logo } from './brand/Logo';\n";
+      const { once } = runTwice(prev);
+      expect(once).toContain("'x   '");
+      expect(once).toContain('"y\t"');
+    });
+
+    it('preserves comments (including within gaps and trailing blank lines)', () => {
+      const prev =
+        '// top comment\n\n/* block\n   spanning */\nexport { Logo } from "./brand/Logo";\n\n// tail\n';
+      const { once } = runTwice(prev);
+      expect(once).toContain('// top comment');
+      expect(once).toContain('/* block\n   spanning */');
+      expect(once).toContain('// tail');
+    });
+
+    it('preserves CRLF line endings and appends using CRLF', () => {
+      const prev = "// keep\r\nexport { Logo } from './brand/Logo';\r\n";
+      const { once } = runTwice(prev);
+      // No lone LF introduced; the appended statement uses CRLF.
+      expect(once.includes('\r\n')).toBe(true);
+      expect(/(?<!\r)\n/.test(once)).toBe(false);
+      expect(once).toContain("export { default as Home } from './Home';\r\n");
+    });
+
+    it('replaces only the target entry and keeps everything else verbatim', () => {
+      const prev =
+        "import Foo from './Foo';\nexport { default as Home } from './Home';\nexport { Logo } from './brand/Logo';\n";
+      const { once } = runTwice(prev);
+      expect(once).toBe(
+        "import Foo from './Foo';\nexport { Logo } from './brand/Logo';\nexport { default as Home } from './Home';\n"
+      );
+    });
+
+    it('removes `export *` and `export * as ns` forms that escape the root', () => {
+      const prev =
+        "export * from '../../etc/a';\nexport * as ns from '../../etc/b';\nexport { Logo } from './brand/Logo';\n";
+      const { once } = runTwice(prev);
+      expect(once).not.toContain('../../etc/a');
+      expect(once).not.toContain('../../etc/b');
+      expect(once).toContain("export { Logo } from './brand/Logo';");
+    });
+
+    it('throws E_INDEX_UNSAFE_REWRITE for a target export sharing its line', () => {
+      const prev = "export { default as Home } from './Home'; /* inline */\n";
+      expect(() => plan(prev)).toThrow(
+        expect.objectContaining({ code: 'E_INDEX_UNSAFE_REWRITE' })
+      );
+    });
+
+    it('throws E_INDEX_UNPARSEABLE for malformed content', () => {
+      expect(() => plan('export { nope !!!\n')).toThrow(
+        expect.objectContaining({ code: 'E_INDEX_UNPARSEABLE' })
+      );
+    });
   });
 });
