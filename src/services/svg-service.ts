@@ -70,6 +70,105 @@ function optimizationLevel(level: string | undefined): OptLevel | undefined {
 }
 
 /**
+ * Whether `candidate` is equal to or nested inside `root` after lexical
+ * resolution (no filesystem access). Symlink escapes are handled separately by
+ * `resolveOutputArtifactPath` when writing.
+ */
+function isPathWithin(root: string, candidate: string): boolean {
+  const relative = path.relative(root, candidate);
+  return (
+    relative === '' ||
+    (!relative.startsWith(`..${path.sep}`) &&
+      relative !== '..' &&
+      !path.isAbsolute(relative))
+  );
+}
+
+/**
+ * Compute the module specifier from the index file's own directory to the
+ * generated component file, using the framework's extension contract
+ * (e.g. Vue/Svelte keep their extension, Angular drops the type suffix).
+ */
+function relativeBarrelSpecifier(
+  indexDir: string,
+  componentFileName: string,
+  outputRoot: string,
+  framework: SVGConfig['framework'],
+  typescript: boolean
+): string {
+  // Leaf specifier per the framework contract (extension kept/stripped as the
+  // artifact contract dictates), e.g. `./Home`, `./Home.vue`, `./Home.component`.
+  const leaf = moduleSpecifierForFileName(
+    componentFileName,
+    framework,
+    typescript
+  );
+  // Directory of the component relative to the index file's directory, using
+  // POSIX separators. When the component sits in the same directory as the
+  // index, the contract leaf already resolves correctly.
+  const componentPath = path.resolve(outputRoot, componentFileName);
+  const relativeDir = path.relative(
+    path.resolve(indexDir),
+    path.dirname(componentPath)
+  );
+  if (relativeDir === '') return leaf;
+  const prefix = relativeDir.split(path.sep).join('/');
+  return prefix.startsWith('.')
+    ? `${prefix}/${leaf.slice(2)}`
+    : `./${prefix}/${leaf.slice(2)}`;
+}
+
+const EXPORT_ENTRY_PATTERN =
+  /^(?:export\s+(?:\{[^}]*\}|\*(?:\s+as\s+[\w$]+)?)\s+from\s+['"]([^'"]+)['"]\s*;?|export\s+default\s+(?:[\w$]+|function\s+[\w$]+|class\s+[\w$]+)\s*;?|export\s+(?:const|let|var|function|class)\s+[\w$]+\b[^\n]*?;?)/;
+
+/**
+ * Parse an existing barrel and retain every export entry whose module
+ * specifier is a relative `./`/`../` import. Entries that escape the output
+ * root are dropped, and the entry for the component being (re)generated is
+ * excluded so `createBarrelContent` owns it.
+ *
+ * Specifiers are commonly extensionless (e.g. `./Chevron` for TypeScript), so
+ * they are validated by containment rather than by file extension. This keeps
+ * manually authored re-exports intact rather than clobbering the user's file,
+ * while never resurrecting exports that would escape the output boundary.
+ */
+function extractPreservedBarrelExports(
+  previousContent: string,
+  indexDir: string,
+  outputRoot: string,
+  replacedComponentFileName: string
+): string[] {
+  if (previousContent.trim().length === 0) return [];
+  const replacedAbsolute = path.resolve(outputRoot, replacedComponentFileName);
+  const replacedStem = replacedAbsolute.slice(
+    0,
+    -path.extname(replacedAbsolute).length
+  );
+  const preserved: string[] = [];
+  for (const rawLine of previousContent.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line.startsWith('export')) continue;
+    const match = EXPORT_ENTRY_PATTERN.exec(line);
+    if (!match) continue;
+    const specifier = match[1];
+    if (specifier === undefined) {
+      // Local declarations (no `from`) are not module re-exports. Preserve them
+      // verbatim so the barrel is not damaged.
+      preserved.push(line);
+      continue;
+    }
+    if (!specifier.startsWith('./') && !specifier.startsWith('../')) continue;
+    const resolved = path.resolve(indexDir, specifier);
+    if (!isPathWithin(outputRoot, resolved)) continue;
+    // Skip the entry for the component being regenerated (either with or
+    // without its extension) so the new export replaces it cleanly.
+    if (resolved === replacedAbsolute || resolved === replacedStem) continue;
+    preserved.push(line);
+  }
+  return preserved;
+}
+
+/**
  * Main SVG service that orchestrates all SVG processing operations
  */
 export class SVGService {
@@ -368,7 +467,112 @@ export class SVGService {
       throw result.error || new Error('Failed to generate component');
     }
 
+    if (options.indexPath !== undefined && options.indexPath !== '') {
+      await this.updateComponentIndex(
+        path.resolve(options.indexPath),
+        outDir,
+        result.filePath,
+        result.componentName,
+        mergedConfig
+      );
+    }
+
     logger.success(`Component generated: ${result.componentName}`);
+  }
+
+  /**
+   * Safely create or update a user-facing barrel index for a single generated
+   * component.
+   *
+   * - The barrel must reside inside the generated output directory. Paths that
+   *   escape the output root (lexically or through symlinks) are rejected via
+   *   `resolveOutputArtifactPath`, matching every other artifact writer.
+   * - Only exports whose module specifier resolves to a file inside the output
+   *   directory are preserved; the new component entry is inserted (or
+   *   replaced) and the result is written atomically so a failure never leaves
+   *   a partially written index behind.
+   * - Pre-existing export entries (manual re-exports, etc.) are retained so the
+   *   file is never silently clobbered.
+   */
+  private async updateComponentIndex(
+    indexPath: string,
+    outDir: string,
+    componentFilePath: string,
+    componentName: string,
+    config: ResolvedRuntimeConfig
+  ): Promise<void> {
+    const resolvedOutDir = path.resolve(outDir);
+    const indexDir = path.dirname(indexPath);
+    // Refuse to write an index outside (or onto) the output directory. Express
+    // the relative location as a single segment so `resolveOutputArtifactPath`
+    // validates containment within the output root (an absolute path would
+    // otherwise replace the root).
+    const indexRelative = path.relative(resolvedOutDir, indexPath);
+    if (
+      indexRelative === '' ||
+      indexRelative === '..' ||
+      indexRelative.startsWith(`..${path.sep}`) ||
+      path.isAbsolute(indexRelative) ||
+      !isPathWithin(resolvedOutDir, indexPath)
+    ) {
+      throw new DiagnosticError(
+        'E_OUTPUT_PATH_ESCAPE',
+        'The index path must reside inside the generated output directory.',
+        { exitCode: ExitCode.FilesystemFailure, file: indexPath }
+      );
+    }
+    resolveOutputArtifactPath(resolvedOutDir, indexRelative);
+    const indexFileName = path.basename(indexPath);
+    if (indexFileName === '.' || indexFileName === '..') {
+      throw new DiagnosticError(
+        'E_INDEX_PATH_INVALID',
+        'The index path must name a file inside the output directory.',
+        { exitCode: ExitCode.UsageError, file: indexPath }
+      );
+    }
+
+    const contract = getFrameworkArtifactContract(config.framework);
+    const framework = config.framework;
+    const typescript = config.typescript !== false;
+    const componentFileName = path.basename(componentFilePath);
+
+    const previousContent = (await FileSystem.exists(indexPath))
+      ? await fs.readFile(indexPath, 'utf8')
+      : '';
+    const preservedExports = extractPreservedBarrelExports(
+      previousContent,
+      indexDir,
+      resolvedOutDir,
+      componentFileName
+    );
+
+    const relativeSpecifier = relativeBarrelSpecifier(
+      indexDir,
+      componentFileName,
+      resolvedOutDir,
+      framework,
+      typescript
+    );
+
+    const indexContent = createBarrelContent(
+      framework,
+      [
+        {
+          componentName,
+          exportStyle: contract.componentExportStyle,
+          exportedName: contract.exportedName(componentName),
+          moduleSpecifier: relativeSpecifier,
+        },
+      ],
+      { generatedHeader: false, preservedExports }
+    );
+
+    await commitOutputTransaction(resolvedOutDir, [
+      { outputFileName: indexRelative, content: indexContent },
+    ]);
+    logger.success(
+      `Updated ${path.relative(resolvedOutDir, indexPath)} with ${componentName} export`
+    );
   }
 
   /**

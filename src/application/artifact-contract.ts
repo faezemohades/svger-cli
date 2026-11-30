@@ -18,6 +18,21 @@ export interface BarrelExportPlan {
   readonly moduleSpecifier?: string;
 }
 
+export interface BarrelContentOptions {
+  /**
+   * Whether to emit the standard "SVG Components Index" banner. When false a
+   * short, generic banner is used instead (e.g. when merging into a file that
+   * is not exclusively owned by svger-cli).
+   */
+  readonly generatedHeader?: boolean;
+  /**
+   * Pre-existing export entries to preserve verbatim. They are re-emitted
+   * before generated exports and are never deduplicated against generated
+   * ones, so unrelated content in a user-owned barrel is left untouched.
+   */
+  readonly preservedExports?: readonly string[];
+}
+
 const CONTRACTS: Readonly<Record<FrameworkType, FrameworkArtifactContract>> =
   Object.freeze({
     react: {
@@ -111,7 +126,8 @@ export function moduleSpecifierForFileName(
 
 export function createBarrelContent(
   framework: FrameworkType,
-  componentPlans: readonly (string | BarrelExportPlan)[]
+  componentPlans: readonly (string | BarrelExportPlan)[],
+  options: BarrelContentOptions = {}
 ): string {
   const contract = getFrameworkArtifactContract(framework);
   const plans = componentPlans
@@ -122,7 +138,7 @@ export function createBarrelContent(
       left.componentName.localeCompare(right.componentName, 'en')
     );
   const sortedNames = plans.map(plan => plan.componentName);
-  const exports = plans
+  const generatedExports = plans
     .map(plan => {
       const componentName = plan.componentName;
       const exportStyle = plan.exportStyle ?? contract.componentExportStyle;
@@ -135,6 +151,22 @@ export function createBarrelContent(
         : `export { ${exportedName}${exportedName === componentName ? '' : ` as ${componentName}`} } from '${modulePath}';`;
     })
     .join('\n');
+
+  const preservedExports = (options.preservedExports ?? [])
+    .map(entry => entry.trim())
+    .filter(entry => entry.length > 0);
+  const exports = [...preservedExports, generatedExports]
+    .filter(entry => entry.length > 0)
+    .join('\n');
+
+  if (options.generatedHeader === false) {
+    return `/**
+ * Component index
+ */
+
+${exports}
+`;
+  }
 
   return `/**
  * SVG Components Index

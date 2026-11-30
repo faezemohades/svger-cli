@@ -101,6 +101,8 @@ interface BuildCommandOptions extends SafetyCommandOptions {
 interface GenerateCommandOptions extends SafetyCommandOptions {
   composition?: boolean;
   framework?: FrameworkType;
+  'index-path'?: string;
+  indexPath?: string;
   optimize?: string;
   standalone?: boolean;
   'no-typescript'?: boolean;
@@ -565,6 +567,10 @@ program
   .option('--composition', 'Use Vue Composition API with <script setup>')
   .option('--standalone', 'Generate Angular standalone component')
   .option(
+    '--index-path <path>',
+    'Create or update a barrel index file inside <out> with this component export'
+  )
+  .option(
     '--optimize <level>',
     'Optimization level: none, basic, balanced, aggressive, maximum (default: basic)'
   )
@@ -580,6 +586,12 @@ program
 
       const generateConfig: GenerateRuntimeOptions = { svgFile, outDir: out };
       applySafetyCommandOptions(generateOptions, generateConfig);
+
+      const indexPath =
+        generateOptions.indexPath ?? generateOptions['index-path'];
+      if (indexPath !== undefined) {
+        generateConfig.indexPath = indexPath;
+      }
 
       if (generateOptions.framework) {
         generateConfig.framework = generateOptions.framework;
