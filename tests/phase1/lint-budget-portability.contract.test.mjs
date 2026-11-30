@@ -35,6 +35,20 @@ assert.match(
   /spawnSync\(\s*process\.execPath/u,
   'check-lint-budget.mjs must spawn the Node executable, not a shell shim'
 );
+// Regression guard for the Windows "Current-smoke" ENOBUFS failure on Node 26:
+// the full-src JSON report can exceed spawnSync's 1 MiB default maxBuffer, which
+// Node 26 surfaces as ENOBUFS rather than auto-resizing. The spawn must set an
+// explicit maxBuffer with real headroom.
+const maxBufferMatch = /maxBuffer\s*:\s*([^,\n}]+)/u.exec(scriptCode);
+assert.ok(
+  maxBufferMatch,
+  'check-lint-budget.mjs must set an explicit spawnSync maxBuffer'
+);
+assert.doesNotMatch(
+  maxBufferMatch[1],
+  /^\s*0\s*$/u,
+  'check-lint-budget.mjs maxBuffer must not be 0 (unbounded is disallowed)'
+);
 
 // Behavioral proof: simulate the Windows failure by hiding the POSIX shim.
 // With the shim moved out of the way, the script must still launch ESLint and

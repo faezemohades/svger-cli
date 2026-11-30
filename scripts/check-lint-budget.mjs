@@ -23,6 +23,10 @@ const result = spawnSync(
   {
     cwd: repositoryRoot,
     encoding: 'utf8',
+    // The JSON report for the whole `src` tree is well over spawnSync's 1 MiB
+    // default maxBuffer once warnings/messages accumulate; Node 26 on Windows
+    // surfaces this as ENOBUFS instead of resizing. Give it explicit headroom.
+    maxBuffer: 64 * 1024 * 1024,
   }
 );
 
