@@ -179,7 +179,7 @@ export function svgerRollupPlugin(options: RollupPluginOptions = {}): any {
             styleRules: pluginOptions.config.styleRules,
             maxInputSizeBytes: pluginOptions.maxInputSizeBytes,
             unsafeInputPolicy: pluginOptions.unsafeInputPolicy,
-              optimizationLevel: pluginOptions.optimizationLevel,
+            optimizationLevel: pluginOptions.optimizationLevel,
           }
         );
 
