@@ -117,10 +117,10 @@ async function assertNoSymlinkEscape(
   candidate: string,
   label: string
 ): Promise<void> {
-  if (!isDescendant(recoveryDirectory, candidate)) {
-    throw new Error(`${label} escapes the authorized recovery directory.`);
-  }
-
+  // The physical (realpath) candidate must live inside the physical
+  // authorization boundary. Resolving BOTH sides keeps the check exact even
+  // when leading directories are platform symlinks (e.g. macOS `/var` ->
+  // `/private/var`, which backs os.tmpdir()).
   let ancestor = candidate;
   let stat = await lstatOrUndefined(ancestor);
   if (stat?.isSymbolicLink()) {
@@ -139,9 +139,10 @@ async function assertNoSymlinkEscape(
   }
 
   const physicalAncestor = await fs.realpath(ancestor);
+  const physicalRoot = await fs.realpath(recoveryDirectory);
   if (
-    !isDescendant(recoveryDirectory, physicalAncestor) &&
-    physicalAncestor !== recoveryDirectory
+    !isDescendant(physicalRoot, physicalAncestor) &&
+    physicalAncestor !== physicalRoot
   ) {
     throw new Error(`${label} escapes through a symbolic link.`);
   }
@@ -419,8 +420,12 @@ async function writeJournalAtomic(
 }
 
 async function rollbackJournal(journal: TransactionJournal): Promise<void> {
-  // Use the same marker-backed rollback path as recovery. If this process is
-  // interrupted, the journal and per-entry markers remain resumable.
+  // Use the same marker-backed, symlink-guarded rollback path as recovery. If
+  // this process is interrupted, the journal and per-entry markers remain
+  // resumable. The boundary is the lexical parent of the staging directory;
+  // `assertNoSymlinkEscape` compares realpaths on both sides, so this stays
+  // correct even when the temporary root is a platform symlink
+  // (macOS `/var` -> `/private/var`, which backs os.tmpdir()).
   await rollbackValidatedJournal({
     ...journal,
     recoveryDirectory: path.dirname(journal.stageDir),
@@ -760,13 +765,14 @@ export interface RecoveryReport {
 export async function recoverOutputTransactions(
   searchDirectory: string
 ): Promise<RecoveryReport> {
-  let directory = path.resolve(searchDirectory);
+  // Keep the caller-supplied lexical directory as the authorization boundary
+  // and join journal paths from it. `assertNoSymlinkEscape` realpaths both the
+  // boundary and each candidate, so this remains safe even when the directory
+  // is itself reached through a platform symlink (macOS `/var` -> `/private/var`).
+  const directory = path.resolve(searchDirectory);
   let names: string[];
   try {
     names = await fs.readdir(directory);
-    // Use the physical directory as the authorization boundary. A caller may
-    // name it through a symlink, but journal paths must never escape its target.
-    directory = await fs.realpath(directory);
   } catch (error) {
     throw new DiagnosticError(
       'E_RECOVERY_SCAN',

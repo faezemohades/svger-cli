@@ -81,6 +81,44 @@ describe('commitOutputTransaction rollback (Action C)', () => {
     expect(journals).toEqual([]);
   });
 
+  it('surfaces the validation error and preserves originals when the parent is a symlink (macOS tmpdir)', async () => {
+    // macOS os.tmpdir() returns /var/folders/... where /var -> /private/var, so
+    // the transaction parent is reached through a symlink. Rollback must still
+    // succeed (not report "escapes through a symbolic link") and the caller
+    // must receive the stable validation code.
+    const realParent = path.join(dir, 'real');
+    await fs.mkdir(realParent, { recursive: true });
+    const linkParent = path.join(dir, 'link');
+    await fs.symlink(realParent, linkParent, 'dir');
+    const out = path.join(linkParent, 'out');
+    await fs.mkdir(out, { recursive: true });
+    await fs.writeFile(path.join(out, 'A.tsx'), 'ORIGINAL-A', 'utf8');
+
+    await expect(
+      commitOutputTransaction(
+        out,
+        [{ outputFileName: 'A.tsx', content: 'NEW-A' }],
+        {
+          preCommitValidate: async () => {
+            throw Object.assign(new Error('regression'), {
+              code: 'E_VISUAL_REGRESSION',
+            });
+          },
+        }
+      )
+    ).rejects.toMatchObject({ code: 'E_VISUAL_REGRESSION' });
+
+    expect(await fs.readFile(path.join(out, 'A.tsx'), 'utf8')).toBe(
+      'ORIGINAL-A'
+    );
+    const debris = (await fs.readdir(realParent)).filter(
+      name =>
+        name.startsWith('.svger-stage-') ||
+        name.startsWith('.svger-transaction-')
+    );
+    expect(debris).toEqual([]);
+  });
+
   it('publishes every file when pre-commit validation passes', async () => {
     const out = path.join(dir, 'out');
     let sawStaged: readonly { outputFileName: string; content: string }[] = [];
