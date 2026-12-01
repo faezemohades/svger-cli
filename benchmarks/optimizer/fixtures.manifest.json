@@ -1,0 +1,5661 @@
+{
+  "corpus": "assets/svges",
+  "fixtureCount": 606,
+  "totalBytes": 1060415,
+  "tagCounts": {
+    "path": 606,
+    "bezier": 585,
+    "fill-rule": 214,
+    "group": 1
+  },
+  "entries": [
+    {
+      "file": "500px.svg",
+      "bytes": 4560,
+      "sha256": "65849e2f5a584e9bc059dd4c8c75d636ef7f378251c8a81670b11631a9d08187",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "adobe.svg",
+      "bytes": 288,
+      "sha256": "0479b65f1d1730fc9a3c90c9c99776b1d84c7c52e1ef1384f3b1828dd2a79e6a",
+      "tags": [
+        "path"
+      ]
+    },
+    {
+      "file": "adonis.svg",
+      "bytes": 918,
+      "sha256": "027bc557b5cc18c09461d04b7250f887955628d186a778dad9e9ae1241c78ebc",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "aeroplane-1.svg",
+      "bytes": 1610,
+      "sha256": "afcb113fca6b06e9fe7af24b8bc07216d8ad449bdf9b0da0c10c9970e4675c63",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "agenda.svg",
+      "bytes": 859,
+      "sha256": "e293f7958ba1f7dbeedc2cb7238aad371dbe478b52e3bf2a46cae5a74b98bac6",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "airbnb.svg",
+      "bytes": 3182,
+      "sha256": "5f826ee60cb8ecd487c67c7ab68c6e60224623308dfec3aeabf9415c86d324cf",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "airtable.svg",
+      "bytes": 1338,
+      "sha256": "f5b790502b049f4d90de858725ba9eb8f90b08d17d291e96eed04cd430c36d00",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "alarm-1.svg",
+      "bytes": 1629,
+      "sha256": "fb4ed511ea888b34c054083249ccd0f8aeecedadc56a7ee08715f997cc5eb7b6",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "align-text-center.svg",
+      "bytes": 998,
+      "sha256": "be9a37a77cbd15218943efff05c4e1f4d3a89bfc35249580edf3c96f43d97661",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "align-text-left.svg",
+      "bytes": 998,
+      "sha256": "4167d4fd0474e1b693ecd41a78004dd1b060a8e3a55b2f7cb15985525c0a55c1",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "align-text-right.svg",
+      "bytes": 998,
+      "sha256": "6548e0f8935bf2396a0b5e64ad746674dddc92574ac42c60c4ff63b731a6dce5",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "alpinejs.svg",
+      "bytes": 381,
+      "sha256": "46f6bc0667febe767a9cd802e16cd0b5a8ac98f1e98b5dfab02d41a75418173b",
+      "tags": [
+        "path",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "amazon-original.svg",
+      "bytes": 2130,
+      "sha256": "848747cbced734c0479f10c1f5d14ee714ac3e8ff658c1d946176eb326d9e19e",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "amazon-pay.svg",
+      "bytes": 3402,
+      "sha256": "ad4155dbcf13aa950ab3dac9dc3b02707551b0baedc3f020b8fedf8e83ff8fde",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "amazon.svg",
+      "bytes": 5760,
+      "sha256": "ab78851eec40385e745ecfe213d41ff7eb1274dfa61acee1370b10addea90996",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "ambulance-1.svg",
+      "bytes": 2033,
+      "sha256": "b3010d7256f696dac54b29df3faf1189b211e45eb07df4201f1e0ca663f2c43d",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "amd.svg",
+      "bytes": 871,
+      "sha256": "2868bc0cc117fdd21989b3af0227a8ec2cfef954d4da0bedfd1dcbcdb7b7bbe5",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "amex.svg",
+      "bytes": 1150,
+      "sha256": "6bca80c3bcd7e0c763c0e0411b4b53eee91c8a4ba38defcb1a7bb6eba85ccd18",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "anchor.svg",
+      "bytes": 1497,
+      "sha256": "01b71c434c69ce38abf04ca58aa2aa1c822a9c7b1b265d9affe096da23aca9a0",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "android-old.svg",
+      "bytes": 2932,
+      "sha256": "1dec31f1f2bc0dd4eab5e19560c0a922df50b40c3f2f6d3e86ef75916969b59f",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "android.svg",
+      "bytes": 2145,
+      "sha256": "9e7557856e031cdff09ec1912daf8f742882fabc8ec3473ef8fc89f8e0dc575b",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "angellist.svg",
+      "bytes": 2423,
+      "sha256": "16f534bab698d48c4091c7a176dbb116639b6b593faf3b52a616eae44a2e1e18",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "angle-double-down.svg",
+      "bytes": 797,
+      "sha256": "d48d0e82e3cb866d4e2f091d977f9ed066322db0d97d6b00ee7f256897b2658e",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "angle-double-left.svg",
+      "bytes": 793,
+      "sha256": "010664fe44f4a277119fb2252b300f2942c793e9c61488368cd5342f9527080d",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "angle-double-right.svg",
+      "bytes": 788,
+      "sha256": "a6dc6a6aebc99eb893b4670d032680c1a63f108bb60203f2b8d54ddb653efd9b",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "angle-double-up.svg",
+      "bytes": 793,
+      "sha256": "3a64f4a5a5795a5e40db693a5485c2467af9fe884a47b38faf9440bc8323846c",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "angular.svg",
+      "bytes": 386,
+      "sha256": "a0627ca92879d2afa8eac948a7c3ceebe2edc1c69a0887ed7b9060c7d6b84870",
+      "tags": [
+        "path"
+      ]
+    },
+    {
+      "file": "app-store.svg",
+      "bytes": 1438,
+      "sha256": "b05f4c33184820fd7ea67d464c8ed71d7a68d8918045d130a65e051da6cbf080",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "apple-brand.svg",
+      "bytes": 1047,
+      "sha256": "aa97187086f76dec72cd5e10bac8b27d03a3e2c8ec49e6c1cf0cd0db9ef7f0aa",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "apple-music-alt.svg",
+      "bytes": 2741,
+      "sha256": "45eafd65b16d9f848934c751a40d028f1c030f95cb8d6d9b42706c58b3b53881",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "apple-music.svg",
+      "bytes": 3770,
+      "sha256": "b0baf9f5605cbe0d69377ecf7ecacb5f4c6bcd83b79527b4acf12da048f38ef1",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "apple-pay.svg",
+      "bytes": 4638,
+      "sha256": "b79a39db11704276d195cf07d99a40a74d0a058b6f4516e0647287300b773874",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "arc-browser.svg",
+      "bytes": 2037,
+      "sha256": "ed1cf68793ab2e0a013b7b3cf5550c2182e45788deb853270088a61a0394d798",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "arrow-all-direction.svg",
+      "bytes": 2107,
+      "sha256": "ebcd149ddedfd85aaa335ee0e0c24e470e6c8aa44c63dad3082872c25b1d8225",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "arrow-angular-top-left.svg",
+      "bytes": 612,
+      "sha256": "df5da6d48027382bb86a217b207dcd4ad534c3c35b99b8ef54355b47d01b036d",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "arrow-angular-top-right.svg",
+      "bytes": 617,
+      "sha256": "04082ecb390e1a1739d59bbc61c555cc314629b07a22982f63c1ac5d583d2a6b",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "arrow-both-direction-horizontal-1.svg",
+      "bytes": 817,
+      "sha256": "e1e17e032f8fcd4db201f017d3be45613bf1ecb42feb435800e2ae9f80a451c7",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "arrow-both-direction-vertical-1.svg",
+      "bytes": 826,
+      "sha256": "9c92b4daf27c697ea7aa0ba755a53da8fe698cfe0d3cbb70bb38afc9351d5192",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "arrow-downward.svg",
+      "bytes": 624,
+      "sha256": "97040899d9f7088fddcedba62f6c2c565945d36aafdea8fb29c9176c33966ccf",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "arrow-left-circle.svg",
+      "bytes": 1073,
+      "sha256": "a76f89b1250d5fcdff3b2006e48a9c57aa70af3d8fdd0da2b081611d2a760d48",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "arrow-left.svg",
+      "bytes": 639,
+      "sha256": "8bd5192147e03cd9b988140190cbe7e415d86eb4ed23695bc519782bc074f85f",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "arrow-right-circle.svg",
+      "bytes": 1053,
+      "sha256": "88ef29f53147a8bf42b7e0a902260896080ae23bce6818767e3ee830b74e560f",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "arrow-right.svg",
+      "bytes": 669,
+      "sha256": "eaaa24a47307080e0b7afedb51859a0754b265e648b49ddd4811a8daf1e5fcd9",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "arrow-upward.svg",
+      "bytes": 632,
+      "sha256": "b272d303afedc67f3146c5b537e41840eece50a2a6e3764ea479259b275f7502",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "asana.svg",
+      "bytes": 715,
+      "sha256": "5bfabbb681442ba4ac217b5ebe689cba9d7fdf2ba9b02a198dabf05a8bd741f0",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "astro.svg",
+      "bytes": 1311,
+      "sha256": "b85256de0bd0714ef285d69aba096a0e3d83d8d386de77c25c0a957a994088af",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "atlassian.svg",
+      "bytes": 621,
+      "sha256": "0904b69bf5265026d03032328b88ffb185431ef6d0f5b38d428bee4bd8ed7db7",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "audi-alt.svg",
+      "bytes": 3173,
+      "sha256": "c7be46def20922b0e4686277b2651fe5b4f7e59a48b63f22c829317b8cd3c31b",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "audi.svg",
+      "bytes": 5109,
+      "sha256": "e3fea23e9c08e667e2ce6a8c3a43c21ba4f38e626a8eb505746f635a69b4c1a5",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "aws.svg",
+      "bytes": 3425,
+      "sha256": "b4f76a25a3bb298cf29757f2618dd9c4c37a12f7ac80f17d18a510d7541b0592",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "azure.svg",
+      "bytes": 269,
+      "sha256": "fe1957f31e315f79a0a7344f2030956cad80143b913ca7a1097bd7efd63cda6c",
+      "tags": [
+        "path"
+      ]
+    },
+    {
+      "file": "badge-decagram-percent.svg",
+      "bytes": 3442,
+      "sha256": "3befeb01cfb6871b9e53c7ddf39e182fa33a6dcf9f6180d11fdc8a268e5b097c",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "balloons.svg",
+      "bytes": 1541,
+      "sha256": "f515e2b06f6e4e5e7e7c27cf6da961c7f4a1dedbc50d3f2d59299d2fc3ec8215",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "ban-2.svg",
+      "bytes": 600,
+      "sha256": "fb4e81b1e213dfb2b8d54539e7e1f5447c5b9a166c65b0aec6782aea6ed53f38",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "bar-chart-4.svg",
+      "bytes": 1415,
+      "sha256": "028c0048bcfeba2ffc73d13d4da6d61585baabcca54678edcb9b9a7b4174c56b",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "bar-chart-dollar.svg",
+      "bytes": 2733,
+      "sha256": "9f28cb22110a75a6ed6b3bbc79e144a61e3ca3071c3d5d772c62d0ea405f3de0",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "basket-shopping-3.svg",
+      "bytes": 1660,
+      "sha256": "27ddcdd29d474df11188ef3d1a44a6e0101c69d168b1d216c4127d966240b0a8",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "beat.svg",
+      "bytes": 1005,
+      "sha256": "125439faf449fe9e5b800b6772e0d6620a40239598a7f506910e1442540b7564",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "behance.svg",
+      "bytes": 2699,
+      "sha256": "be44680b0229c289fb0f73508c8548b74477ebe8581e4fc545f1976fbb1150ab",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "bell-1.svg",
+      "bytes": 1063,
+      "sha256": "6bcaaec6a0ebe469156b100730103b7e6df5c789ea80683648bdc77a9bd70395",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "bike.svg",
+      "bytes": 1926,
+      "sha256": "5a9929c5e827c7957fda02ee9654ee550ff764580ef5e86c30fe1098ad55ce8f",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "bing.svg",
+      "bytes": 4080,
+      "sha256": "5953107d60bd3f0b2f21bef9050d609cdd4dd721da47c70cb76d4ec107fcfaf1",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "bitbucket.svg",
+      "bytes": 1572,
+      "sha256": "dab6ed0c4fb95ddd08b5419a0b57b7977f45e6ef69f8cbe50ed4054a6ae52497",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "bitcoin.svg",
+      "bytes": 1740,
+      "sha256": "a19bdaecf00df891399959718e552f948ae92a5218dd7e0e9fee8451bd91d99f",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "bittorrent.svg",
+      "bytes": 5420,
+      "sha256": "8f38e7c4c849aac07cd40afc7d8f439483b20ee9fd2fa1591249cc621f0f34ac",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "blogger-alt.svg",
+      "bytes": 1546,
+      "sha256": "3017250962989fa6f693ec70545f5a5f4dbdf0b11df0540bf86020e5488d6fe9",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "blogger.svg",
+      "bytes": 1971,
+      "sha256": "2ee5b6c51c71eaffc60b92032afdbe87d00fb187ca6d40ba0574fe218ca5de2c",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "bluetooth-logo.svg",
+      "bytes": 623,
+      "sha256": "ed7b2471fa8ca850b897f584d0f9acb1951a9bec297286a19610aa04a54d9714",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "bluetooth.svg",
+      "bytes": 1082,
+      "sha256": "a88cf47fec72ec9c99284fcdec803d6c36df9ab0bbf559f317c967c9adccfe81",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "bmw.svg",
+      "bytes": 2527,
+      "sha256": "1229fcdbc7ee4efd760ca159ca7a2c7f8c14617af55c47e1602f7471b93dbe30",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "board-writing-3.svg",
+      "bytes": 888,
+      "sha256": "ed256bcf595836bcf6ae67786e8b51443c6dfa343cdcaa129eb9ac377bc559f9",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "bold.svg",
+      "bytes": 681,
+      "sha256": "9fabde0bb2ac168fc08e1476d4ca22688be580f070a2b79d235ea25c39406d05",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "bolt-2.svg",
+      "bytes": 983,
+      "sha256": "559b7be94b68e4a327c58fcb362a5095f13ec875c64dfbfea2f3eab7db7cf37b",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "bolt-3.svg",
+      "bytes": 946,
+      "sha256": "87fb1d42d0e30f54270d8c98e65e03f0473fbd41d999a7fc9733b1c2176c96f9",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "book-1.svg",
+      "bytes": 788,
+      "sha256": "dc9b7a788853f398ecfc6ef37eb611ab6dd92ad8fd2d19f4bd72c8b8b71f9e5f",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "bookmark-1.svg",
+      "bytes": 722,
+      "sha256": "336c806beb208d75020671c053b31036927fc065f6798ed109a98e02bbfe8178",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "bookmark-circle.svg",
+      "bytes": 1196,
+      "sha256": "f78a6c80ab72a1d26be581e531423a2d8c92a2f6fa4a8064c42fb0870096c412",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "books-2.svg",
+      "bytes": 1497,
+      "sha256": "6c2d630c9a1f82e1cd3b40fdd4020eb0ceaca5fc5157ddbce236aa27171194d2",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "bootstrap-5-square.svg",
+      "bytes": 886,
+      "sha256": "f48accb4612279d0daacb8f51df33857d7a8fc8036322f23db028bb2990cda94",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "bootstrap-5.svg",
+      "bytes": 1486,
+      "sha256": "94883d914950992190bdfb011110b9a3942aabd58674cf7cfb71d11cee97b605",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "box-archive-1.svg",
+      "bytes": 966,
+      "sha256": "a3cb26d4fd0d4b5a572ed714f5d50b8f5caa53733f078170f5ff03d2ee4fe24e",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "box-closed.svg",
+      "bytes": 804,
+      "sha256": "e3414008f73fd859a56fe330764d504a44302beefca2cdf086d2639a2586e2f3",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "box-gift-1.svg",
+      "bytes": 1417,
+      "sha256": "8ad0ff33a8049e1e5d8887dcb82cf13b75c1e49ec762816b9a22ab804edbf146",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "brave.svg",
+      "bytes": 5378,
+      "sha256": "4377042c3f5c5b33660b89f9ac5e3599aeaece85b68fb1f2a3468dc69703018d",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "bricks.svg",
+      "bytes": 1008,
+      "sha256": "5c7e5863c3a36f5803530c11535aebdde1ec7bcdbfe7e64484c5d8e9fbab73a5",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "bridge-3.svg",
+      "bytes": 1310,
+      "sha256": "b91290f5b6889c1f3e58f066780087e899e17fc306b3bb7ef13a8634442232a5",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "briefcase-1.svg",
+      "bytes": 739,
+      "sha256": "12e0cabfd89a0d8260e14b864426cb3c0105a2c70cf1925a81a858b5c1e7cd35",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "briefcase-2.svg",
+      "bytes": 968,
+      "sha256": "0a12b0a68f38bb15e3978074493d4c4046cdf71346c5f4ba8eeadbbe6cb67036",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "briefcase-plus-1.svg",
+      "bytes": 1236,
+      "sha256": "9a9437be0aa28eb278651315aa246c20be659cbf59662855eac4e9fbf11caefa",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "brush-1-rotated.svg",
+      "bytes": 1376,
+      "sha256": "35f3a439260bdb0a4505afe6c0db4aaa0e67cae5834b87f4560c9cb6fbc2adb8",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "brush-2.svg",
+      "bytes": 1778,
+      "sha256": "1291bc2597a719008ff83073218000aae5182c52186024a41858d5295d1d7d37",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "btc.svg",
+      "bytes": 952,
+      "sha256": "4d986bc52e4928ed736d30876c6ec6b4c76e97fa4f2443462001ffbcb89faf4b",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "bug-1.svg",
+      "bytes": 2096,
+      "sha256": "d8ad5636c042384fdf989d040c8ba4253878f0732cb8db1ffe70bc2d05ebea69",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "buildings-1.svg",
+      "bytes": 1371,
+      "sha256": "cdddd69d402b7f27388c95fd9b6fdea5c19a7e1a6f04a873c9f54738c3582795",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "bulb-2.svg",
+      "bytes": 1426,
+      "sha256": "a94324b562e5627b35f467bd8ab0c9ee50ff215940f732b715c1a477a7e8791e",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "bulb-4.svg",
+      "bytes": 2458,
+      "sha256": "6e7938ab0181ea37a2a9ea79e188a3abe109aa41c7bbbe969e57a554afbb70d3",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "burger-1.svg",
+      "bytes": 841,
+      "sha256": "f52befe585423a760dc81c1c8e385e6af04f044f100435ad4d6446e6ff8f9f46",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "burger-drink.svg",
+      "bytes": 1517,
+      "sha256": "6b07d72d61d28f02f6cadfc0d974ae3988eab80f3e1100e3124422a388a09dc2",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "bus-1.svg",
+      "bytes": 1424,
+      "sha256": "c3efdce02f8f429d8755e2d17b812bd31cbabb9786dcb912626e10707dfdab36",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "busket-ball.svg",
+      "bytes": 1225,
+      "sha256": "8e40bdb5542daf4a4b55b61b2fb99c57952a5da98788b70694856911d772a079",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "cake-1.svg",
+      "bytes": 1541,
+      "sha256": "39d4ec07a1e23fd12383d9dfbbf82e61a81d48b7e46843fe4135e913e4f15b0b",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "calculator-1.svg",
+      "bytes": 2265,
+      "sha256": "69dcd3c41b804531ab45f97540f3d89403754f04e6be456001fcc6d4bb70cb5a",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "calculator-2.svg",
+      "bytes": 2444,
+      "sha256": "bffa8c551de84e449b7582c8a2ceef98144bf80d216f8e2e6ad59dfbbe477900",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "calendar-days.svg",
+      "bytes": 2067,
+      "sha256": "ae4bd8490c7882b788120550f3510259249d2d3cc45b9a5902acc0fbc8423537",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "camera-1.svg",
+      "bytes": 1413,
+      "sha256": "5e47828fadecfc5dcd607e4cfaea3c6671af1d6f71c1dcf9ed5cb2e053c732fe",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "camera-movie-1.svg",
+      "bytes": 1143,
+      "sha256": "aaab33aff4944bdbfbb33c6937c987bca32878d41101c552d1228e0d4a151635",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "candy-cane-2.svg",
+      "bytes": 1091,
+      "sha256": "b3024f95286513e044c10da0d1bacd68bec23a64e2c7668c13d236f143d77164",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "candy-round-1.svg",
+      "bytes": 1024,
+      "sha256": "fabe6a8acd02e618cb2344853a06400cc95e8bd3b5c854a97bdd7a85856c7d97",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "canva.svg",
+      "bytes": 3941,
+      "sha256": "460d00270b1e131014b3ce032e497c4162263bf13398c24579b549932b65b58d",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "capsule-1.svg",
+      "bytes": 586,
+      "sha256": "686ebc6257f3fd878485d1558d1815701ee1b0e949986f2d4646aa36c7c88092",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "car-2.svg",
+      "bytes": 1445,
+      "sha256": "65f83d8941e232b423c48ae2487f5ab19b01bcf76df47f07edef458f00bb4134",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "car-4.svg",
+      "bytes": 1112,
+      "sha256": "5c359200ac8a0733d16f027e11b1e9cb5a4e53fa55f73f7220e13cee209faefc",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "car-6.svg",
+      "bytes": 1424,
+      "sha256": "a8493ddade65d83d42e3b5e0c420e8a94bbcd090a28ca0cd06e5fa050a2a75a0",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "caravan-1.svg",
+      "bytes": 795,
+      "sha256": "fc24cb7741baacabceb524d8c2e3fcfcbd92eb75bf62ef07ef7165bfeefe6b26",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "cart-1.svg",
+      "bytes": 1283,
+      "sha256": "561d589ba0e2275b0293283bf310f4db0530343c68b21ec669b225bbc03d76de",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "cart-2.svg",
+      "bytes": 1208,
+      "sha256": "a29dff94fbc5c26422a879511791bbb92c3017891f6a3c2aec4ded7a03bf5e51",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "cash-app.svg",
+      "bytes": 2350,
+      "sha256": "fe5403032b20e6bab230349a5263fe523792360b163dfafeaae5e15e7b4b6039",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "certificate-badge-1.svg",
+      "bytes": 1543,
+      "sha256": "86a2883f1001199470fd7883b71737e3507e7bc65b6a6e9a2dbc63c7bb794909",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "chat-bubble-2.svg",
+      "bytes": 2227,
+      "sha256": "b97b482bee9cbc443471c721f67ee4fe44c84901a0faa08036f0d75cec5627b5",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "check-circle-1.svg",
+      "bytes": 762,
+      "sha256": "34d66120f9c2f289a4c01dd2ac660472ec0232bb0028de1877dea6debf86b082",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "check-square-2.svg",
+      "bytes": 868,
+      "sha256": "19d876207192dff1fec2e3e9f86df860ab8101179efa0bd139d86da3ca397a16",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "check.svg",
+      "bytes": 448,
+      "sha256": "34cedd045d882ae977b47f688ec192a96bfefabb6019d10b0b023077022844ab",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "chevron-down-circle.svg",
+      "bytes": 847,
+      "sha256": "4376f926ebfd28b5ffaf54cc850e8e4b400dc58eda377b355161336dda10dcc9",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "chevron-down.svg",
+      "bytes": 450,
+      "sha256": "e1a46b36977552c6bbda97083aa7b5334a25bbb80292a99741b9ba12df1d605d",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "chevron-left-circle.svg",
+      "bytes": 842,
+      "sha256": "34061230b749c92d8e19c2b21ccd2f191320229fab11cc3f29b53b58cc07198b",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "chevron-left.svg",
+      "bytes": 445,
+      "sha256": "16cd06e3a681c00b15db75102b29b5255baf73981d6c31f965972184028f4c7f",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "chevron-right-circle.svg",
+      "bytes": 844,
+      "sha256": "9a7456685c06a6aa137ec80e1c87c4f2d2f3e6fabf5a53e4d250611fb0c33516",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "chevron-up-circle.svg",
+      "bytes": 845,
+      "sha256": "6b2c5c1a4ab2a0c76dccc73e6d2bb2bc4976b1c232805fea658fdea1513f9815",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "chevron-up.svg",
+      "bytes": 448,
+      "sha256": "ae4d0e07a3e7c0a840d11aa20462dd8a28cfd4b07c4c62257aace36d65920f38",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "chrome.svg",
+      "bytes": 1411,
+      "sha256": "42eb09c454cabf65cfb09dd45a4613f6fe5de2d41fb804bc3a236cadb23948d3",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "chromecast.svg",
+      "bytes": 794,
+      "sha256": "df443d017ff9892d4f74c2c1829e6d10a7a6764571a745846e7561d8e782b67e",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "cisco.svg",
+      "bytes": 8218,
+      "sha256": "cf063eeb253c2b2cb9aa1d12a8bd5601005371cef7d8974ba8fabb4ccda19ab2",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "claude.svg",
+      "bytes": 2581,
+      "sha256": "0865f7d840eb12c921ad75bc5b0b329e33e7cf1cf63ed0ea73facf8b17986c9f",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "clickup.svg",
+      "bytes": 569,
+      "sha256": "73d58477e1c11625c1edab27572592b0f20f42c55d97c265cd3bbfac9131c949",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "clipboard.svg",
+      "bytes": 974,
+      "sha256": "79182c0c35d67acd8c75c047c6303c322a54a2f07c032983f57274667c42e2a3",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "cloud-2.svg",
+      "bytes": 840,
+      "sha256": "831e96437542cf8bd1c62ddd409ff0145ae5ef9ad823d15d2b6691786a235258",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "cloud-bolt-1.svg",
+      "bytes": 1746,
+      "sha256": "924fe87a5d0d1c58904da1a1ace1649c09bf534fa7d5fc616f529398f44c48f2",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "cloud-bolt-2.svg",
+      "bytes": 1764,
+      "sha256": "bf544c7f542879072eca31436a92894e92cbcedde59baf07ad8ec1dc08184c17",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "cloud-check-circle.svg",
+      "bytes": 1661,
+      "sha256": "eb3afbb01a323747cb337bd78da6f47950b71efe08c210ee86807169101ddc58",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "cloud-download.svg",
+      "bytes": 1364,
+      "sha256": "c2fd3703802a833725da890d2e07d96f5a58443e2b4220c8905349829515197d",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "cloud-iot-2.svg",
+      "bytes": 2339,
+      "sha256": "d7445c08ae503722efa06aac084e302020d6bd1a28f96b3ed1983882eb769103",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "cloud-rain.svg",
+      "bytes": 1724,
+      "sha256": "6690586aa3198d144b2cddf4f837ebb6d60b52aa7126fc8a3239f7ac3d0cb9c6",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "cloud-refresh-clockwise.svg",
+      "bytes": 2362,
+      "sha256": "50c708cbd40dd22fae2f0a36ba30a843b7b8206e5cdcdbb1d05a4921c67f9a93",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "cloud-sun.svg",
+      "bytes": 2692,
+      "sha256": "7be34e86bb68861cdc9b025bfa2e16dcf33e16dfbcc261adff487f61c2e93d6a",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "cloud-upload.svg",
+      "bytes": 1404,
+      "sha256": "afa4ae5efc857e3e163577b8c3ddb7b2a8fc2ed02641a5b01f6b4b471b2ec9e2",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "cloudflare.svg",
+      "bytes": 4726,
+      "sha256": "6959a4395b81e9601a32f68d50d890d486797ce326844e39cd0f95a0cd6f8933",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "code-1.svg",
+      "bytes": 1056,
+      "sha256": "858ee4bc963511578c5864844b0813b9c67da9201b635d48f576859a0e1781d8",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "code-s.svg",
+      "bytes": 1589,
+      "sha256": "9bb591e7c330ba569a2c6446554cec8c496a18532f55e85f28586177b40b6573",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "codepen.svg",
+      "bytes": 1015,
+      "sha256": "80c28cb0aa98e7d180041eba509a770eb7a9767579a3e023e9eb369fc5b48f19",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "coffee-cup-2.svg",
+      "bytes": 1447,
+      "sha256": "a37ba0a96a6305f8780523fb707be290d29a48f94f00f9838111d9a50d27a039",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "coinbase.svg",
+      "bytes": 3762,
+      "sha256": "3a14d52478d8c449ecf03edac08f4f300a5f370930a6684410066850e02e6d2b",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "colour-palette-3.svg",
+      "bytes": 1884,
+      "sha256": "f4f9de43ff981e61e5375e58a9721fafc43dbb49fac4d621c392a7c2c3a023d7",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "comment-1-share.svg",
+      "bytes": 1370,
+      "sha256": "a25bc9c2188b0beaddce3c280608af5fbc122e7b8ba7876f8c47aa8b2b526c29",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "comment-1-text.svg",
+      "bytes": 1235,
+      "sha256": "f72d3c670d2e75e6093c67e42bd5d641259bf0e6199b193c3d3f6fe14a92184f",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "comment-1.svg",
+      "bytes": 761,
+      "sha256": "a0d4647ad9b3879d0a895958e4a4c51721971657f330e1ef67d181185931daee",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "compass-drafting-2.svg",
+      "bytes": 1625,
+      "sha256": "1fa31313efdbffa3edb6a7e783f8ad867718e7af3edf304d47621d9cc65504d7",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "connectdevelop.svg",
+      "bytes": 4076,
+      "sha256": "f94c6f0b86e286d0888cec2d0bd2c0b688a0124590193ad332fa2d4d8ebf0b7d",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "copilot.svg",
+      "bytes": 2156,
+      "sha256": "653bd6e13da4665a8a5ea5254facc0ba8be82fbff68f51116e1a8ccd01c25fef",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "coral.svg",
+      "bytes": 5033,
+      "sha256": "3c63142e71b8fe0029cc67bc846acc392b11a8208af900071fb92232516c607a",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "cpanel.svg",
+      "bytes": 2647,
+      "sha256": "d055d0ef50d576a3d1d485b53e0278ad350266ddd913605ee0ec57db03826603",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "crane-4.svg",
+      "bytes": 1408,
+      "sha256": "c9c5957237c716506939870e2380d8792f2115edf1c9a577637d670d7f97d2ab",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "creative-commons.svg",
+      "bytes": 1295,
+      "sha256": "a0709000537ea2adf1a6f1a079704dbd344bb5a5feda945c7089eb391cf313ce",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "credit-card-multiple.svg",
+      "bytes": 967,
+      "sha256": "a2c28303bee106eeb88a76b09e616bc3a9f62ae82dad9760824671ebcbf7b268",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "crop-2.svg",
+      "bytes": 804,
+      "sha256": "5bdca39890a12709946b9dcc2c1d05baaf376c39869e180045247904c84714cb",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "crown-3.svg",
+      "bytes": 985,
+      "sha256": "89e1042561288dcf6a67fdb82ac89f301132313407ec1f96cb8cbef0a38c60f9",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "css3.svg",
+      "bytes": 1454,
+      "sha256": "10816e1bc53194ac02ad53f5175e7527458c143ad96d975d521bb24625818fae",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "dashboard-square-1.svg",
+      "bytes": 2079,
+      "sha256": "cfd53c406b3f00c08a311483cb342b7b610485246bdaa09f54a8cb307f6aa4c6",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "database-2.svg",
+      "bytes": 2500,
+      "sha256": "2667b54bc717575987c5aff0fcdc4cba4ff47c9abac7115c2ac09d2cafa852de",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "deno.svg",
+      "bytes": 4481,
+      "sha256": "b4f584958ad6aa784f153cf9af5e37ba30428837214d7d265cfec875176a669f",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "dev.svg",
+      "bytes": 1050,
+      "sha256": "36986dc6ecefae99f47299683135188d83c7925ea4a0a081fe29db64fc27fd64",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "dialogflow.svg",
+      "bytes": 709,
+      "sha256": "7b578ffead99a6b23c7e7409635fe95aa8dabe9a8cdcf4eef061500efee82d00",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "diamonds-1.svg",
+      "bytes": 1023,
+      "sha256": "324194b650100942e4da097ab9afadf5dab215c32feea08d07447eec73925fb3",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "diamonds-2.svg",
+      "bytes": 797,
+      "sha256": "81ad3062205f934991a9964e51e6f140e41b533dc55df289ff9f573c1bb51ea8",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "digitalocean.svg",
+      "bytes": 605,
+      "sha256": "5220bc9d8f551e29cda85c004b469008f92bc5494fc565cca7e8fd21c8ee5f1d",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "diners-club.svg",
+      "bytes": 24867,
+      "sha256": "868cce114d948fc46708bee33bbed681fe3c3fae6a2f1e8eb127c242fea83463",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "direction-ltr.svg",
+      "bytes": 1181,
+      "sha256": "621a03ce11a4a22147c20b9988604740104ed881befc3071b124ec4783037ad1",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "direction-rtl.svg",
+      "bytes": 1181,
+      "sha256": "cbe023aaeb9626e9d80da543e5902442da3fdcf48feb4e8d4e3edbb30c2011d2",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "discord-chat.svg",
+      "bytes": 2039,
+      "sha256": "141b95ddeb573ce06056cfad63ce1a7d62416e4e12401a8abdcb22d7129480d4",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "discord.svg",
+      "bytes": 1321,
+      "sha256": "28cfe952b293b9311310ec0683471e9574502ca574d62dfb11665452b54c06da",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "discover.svg",
+      "bytes": 3990,
+      "sha256": "a829e3b4505b498c0eecabb8ae47933b2c26f57c2872b17d3dd9a5dc06df998b",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "docker.svg",
+      "bytes": 1062,
+      "sha256": "8870bd840eefaa58eb18f3459d18e26caccf1beaca165ebe82ed72076d43e7da",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "dollar-circle.svg",
+      "bytes": 1447,
+      "sha256": "23d138a573c08ed2b620e8c61f18a581ad9fe62d4d468fe875594cb84d6ce497",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "dollar.svg",
+      "bytes": 1262,
+      "sha256": "c12c17949ac850d846d9f68973a3ea09b69ceed97c601f460796129c2530cf76",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "double-quotes-end-1.svg",
+      "bytes": 1904,
+      "sha256": "023242636cd4dd65a02cefe67490bb3e2f2854a5014fb66b20cae85707486031",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "download-1.svg",
+      "bytes": 1010,
+      "sha256": "7feb4db540c0b1f52ba7babdcbdc169e2fa58da819a9d06c60e362e4d64594e6",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "download-circle-1.svg",
+      "bytes": 1063,
+      "sha256": "b6f7cecbc7edf8c13b6160eaa4bef26917da174051f5bee7d47a770c758909dc",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "dribbble-symbol.svg",
+      "bytes": 1638,
+      "sha256": "52e8038e9cf15a597b1e1aac39c93fb5434f43030423bf598352b6f2705eaecf",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "dribbble.svg",
+      "bytes": 5015,
+      "sha256": "cfdc67b13d23fd97a410cdafd6e10292d52fca9e570ce1b974bf77b2b07f37f3",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "drizzle.svg",
+      "bytes": 1166,
+      "sha256": "8cb1d266d16109c2f438b3a3fdfc316aa3a30127b306b50776d8b18147358523",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "dropbox.svg",
+      "bytes": 537,
+      "sha256": "b05bdf7b53f85704cc90dabbc96399b50eecb990b6d5eed283324a7c00ab07c9",
+      "tags": [
+        "path"
+      ]
+    },
+    {
+      "file": "drupal.svg",
+      "bytes": 2958,
+      "sha256": "a843671de13449e8c879c9d38a43cb86b454560caa26e3a637f7652ea513ff4c",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "dumbbell-1.svg",
+      "bytes": 857,
+      "sha256": "4958eab26b23f17292782ca73c17b5386d94f565d05f3133823d30319759adb0",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "edge.svg",
+      "bytes": 645,
+      "sha256": "70dc937dcc7d182511414462b4f6cfe31f8f178ff2798e1a4c9ec821925b33f7",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "emoji-expressionless-flat-eyes.svg",
+      "bytes": 1175,
+      "sha256": "2ca9db1f791a90bc60d87b0a7cca67bce0c72add7284068d418003889ceb6a02",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "emoji-expressionless.svg",
+      "bytes": 1128,
+      "sha256": "dfc2a96f6e95794652fb3b0d564f70f0091e0394363b91333e26dd35a07e4b14",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "emoji-grin.svg",
+      "bytes": 1372,
+      "sha256": "c77a052e64df6fdff7c28ae3ad0b6d57a38c52d097b2bdd6dc602fb07528da44",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "emoji-sad.svg",
+      "bytes": 1306,
+      "sha256": "a9c13020c9bf29b3a6ba650948d1693ed46021dca0042725811dd8cfd01cb234",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "emoji-smile-side.svg",
+      "bytes": 1195,
+      "sha256": "6edf5856fcc7013bb18f8b7a1eb370390df17e6f3facfe7c1a4f0d52910816e0",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "emoji-smile-sunglass.svg",
+      "bytes": 1227,
+      "sha256": "8f8ded4492b0f8fe53a51a0c0644c2d87f936c3f91ef42f49243c37d008e337f",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "emoji-smile-tongue.svg",
+      "bytes": 1571,
+      "sha256": "ca98e20f759b4f197a6f4eb873602cf70c39cf715e72f175738114673e6ff600",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "emoji-smile.svg",
+      "bytes": 1300,
+      "sha256": "3826af23ba802217716f2eb1936404d384f6a9cae341d63065326a0ef6fbfef8",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "enter-down.svg",
+      "bytes": 1179,
+      "sha256": "a5d395cd22fe5d2fc7be3a621b93ce7caaee01b25c65d61d4c439bfc2e6f5e4a",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "enter.svg",
+      "bytes": 1162,
+      "sha256": "a267b31a41d3e06b8e5ee17d43e50ab73f9de803cf4a5279edfc49efacef4d9a",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "envato.svg",
+      "bytes": 1198,
+      "sha256": "348cb945f9080f5a320f44817d69ca0256eb3cf1636d428ca2d65c138f900824",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "envelope-1.svg",
+      "bytes": 860,
+      "sha256": "1a543513e43b6520a7061c05b157d0c2e9198434fe70fa63ed974ad5527febb1",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "eraser-1.svg",
+      "bytes": 1119,
+      "sha256": "75023637236edfecb99ae98a5a2d6f71021e209c3e84bc222b097e8974e38461",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "ethereum-logo.svg",
+      "bytes": 310,
+      "sha256": "9759272241b3641a2f7ac251dac3ba65fec182454c41d4923b5540d54a45234e",
+      "tags": [
+        "path"
+      ]
+    },
+    {
+      "file": "euro.svg",
+      "bytes": 1216,
+      "sha256": "8cc22933ade9d67b3d87b31c5d1a654cfa7e1761c3d3b11dcbff235158b30a6b",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "exit-up.svg",
+      "bytes": 1175,
+      "sha256": "2fc65c3cf99cc7c9289f0cc17f72163f0df6624f49b03decc4a534f32fe77c41",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "exit.svg",
+      "bytes": 1157,
+      "sha256": "ed4913ac019ed3f83b13f2856e7dab5938f318574e486cfaaf005c045dae079c",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "expand-arrow-1.svg",
+      "bytes": 1411,
+      "sha256": "8e4f1636e65f7ff5ebbeb7cff754d5cf4c2e6a65353d76f4aae306c8291bac49",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "expand-square-4.svg",
+      "bytes": 1366,
+      "sha256": "1519cd8b72109e8d0ab229ef91dc1f5a87975a53d4dab3e39c5b082fd052ae4b",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "expressjs.svg",
+      "bytes": 1068,
+      "sha256": "b4cb964dceb4e3aa92035d2a2b38167fe7d4de677faeacfd2905a84404b98c2a",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "eye.svg",
+      "bytes": 1184,
+      "sha256": "309c50f651f45655519afe684e4033538e9650f2561f42a3d4c2d9e15b19902c",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "facebook-messenger.svg",
+      "bytes": 907,
+      "sha256": "ba26e0b6adb52543879997e4da62b647e8a3dd5763d75148f13bd1c1af6474b2",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "facebook-rounded.svg",
+      "bytes": 632,
+      "sha256": "848eadb6af75aa62d51dff0a76cb615b0b603a6b9c214385604ed7703bf86ea1",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "facebook-square.svg",
+      "bytes": 581,
+      "sha256": "6beb5809242dd4eada336c55747fc121b5883ab73642a4fb744188ea8c5983a5",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "facebook.svg",
+      "bytes": 701,
+      "sha256": "1f0c65afeec37c889989520c465bafb63f27c2158efe3c177bf7599ceb92fdf2",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "facetime.svg",
+      "bytes": 587,
+      "sha256": "29d75399b9de5d70c8a9f9350c66281b864cfb7c7b1305f4240ab8eb280b4fda",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "figma.svg",
+      "bytes": 1504,
+      "sha256": "09f8e5bc451321524ffb468d89a65a6feaf4679222a3ece107cd7472c261729a",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "file-format-zip.svg",
+      "bytes": 3241,
+      "sha256": "4fc64acb0b787f5b58d59d45b0b3a1d161d52d3b033555d76cd4294ad5450a7b",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "file-multiple.svg",
+      "bytes": 1136,
+      "sha256": "43ee755e1d85077c3513aa616de371e209f03b364cc589072513721a1207ed1b",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "file-pencil.svg",
+      "bytes": 1257,
+      "sha256": "f50ff6ddf8a7130d85a4019cd532a8d3eb773dac84941fe024a1f91442f29c47",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "file-plus-circle.svg",
+      "bytes": 1567,
+      "sha256": "769e011f826f7ed25d5426c0c7acd04fc6de7fd0baeb67fd0e5364c795ac2c95",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "file-question.svg",
+      "bytes": 1628,
+      "sha256": "7bee274891a0ded17e802946144be9b3fffbcb98195a30d4c712705b1a14dc25",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "file-xmark.svg",
+      "bytes": 1170,
+      "sha256": "3d24d01bb20637fc8fb251a17b117308d77d5ba7102024446bfd42562d12d5f3",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "firebase.svg",
+      "bytes": 527,
+      "sha256": "7ae64aab6ea85cabedd59ca55f2367d072f56811d4ce62eb9ea6a9ebb9ba403a",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "firefox.svg",
+      "bytes": 3305,
+      "sha256": "a0e7f5de5d153c4bcd5e290525328a659c50248444cbbca7873312b1543f7165",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "firework-rocket-4.svg",
+      "bytes": 1746,
+      "sha256": "bc58a2a86799a17046ee1aa0a0df9ad60027a787ec847f76e3c0e4c9250b88fd",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "fitbit.svg",
+      "bytes": 2834,
+      "sha256": "58f60d803059514491d0890241d8782f4ca7935074c73b30b451a19d28ede458",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "flag-1.svg",
+      "bytes": 773,
+      "sha256": "9d58aaab391e8ea931a5e6c5d0d99aeff9a27a041a97d3e196350e8d81161e6c",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "flag-2.svg",
+      "bytes": 1029,
+      "sha256": "4685662ad525839a6f9c4323f281a9069a09e5d4a5082c61618d69a1168e6298",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "flickr.svg",
+      "bytes": 527,
+      "sha256": "cd500baf4aa488f94f7411ca473ed5e0e7f51981ca224090a183ccb3de7bf3c2",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "floppy-disk-1.svg",
+      "bytes": 1104,
+      "sha256": "95705c21ce032e2465d1ac8bde75a82ebe7e7fc6eb40ab4dcc7b731e616d00b5",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "flower-2.svg",
+      "bytes": 5158,
+      "sha256": "d9cc57895a7ee4494942c457405f64652b69ca21942f46ff41343b07c66644dc",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "flutter.svg",
+      "bytes": 291,
+      "sha256": "e31231d9bc7f617146c14583cd3f60862426780e63fc5ce9cff3653829b9a1cb",
+      "tags": [
+        "path"
+      ]
+    },
+    {
+      "file": "folder-1.svg",
+      "bytes": 673,
+      "sha256": "d92764c9871ba8fb6fb90b599e3bce6e7195914edd89f42b61c395e3d5d0ad74",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "ford.svg",
+      "bytes": 5931,
+      "sha256": "4d2adf9de8fb1e37c35a5bbd63afdac2804aa6167b712755dd19b1d69476f816",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "framer.svg",
+      "bytes": 252,
+      "sha256": "3c68d313acd78de33423f13870590ec99f9b7869d803992055aee69d10309f24",
+      "tags": [
+        "path"
+      ]
+    },
+    {
+      "file": "funnel-1.svg",
+      "bytes": 1130,
+      "sha256": "7f1adea52a6f750fb819c6d174dfdeec340f8487baf0f1b8775ff83380b0559a",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "gallery.svg",
+      "bytes": 1197,
+      "sha256": "e5060cfcadca6c57477d61055e5b2b04dabdac4441347d5345ca52cad22525c5",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "game-pad-modern-1.svg",
+      "bytes": 2284,
+      "sha256": "423859483668866c3a08a4a150a18032e5cd2044f34a5a167a776a5f36a23095",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "gatsby.svg",
+      "bytes": 681,
+      "sha256": "7061455581950d2093646212259dfac070308b5d7fe80442a4f93aee69360baa",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "gauge-1.svg",
+      "bytes": 3735,
+      "sha256": "459ea72bcafa1e1ddbea72235b5e758507feb6ad639a910e5b26b0df28be06bc",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "gear-1.svg",
+      "bytes": 2559,
+      "sha256": "1936d2a92f70b6972507af2a253ca8be14937ce6af25a3db5e5f4dacdf43d36c",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "gears-3.svg",
+      "bytes": 3671,
+      "sha256": "d3275108101c10efdb2d1464d007ccb4ea8082745343cc093a8be786a6e9fc3f",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "gemini.svg",
+      "bytes": 364,
+      "sha256": "622eeb1ecb6071ef4b4d2a7bc76bc274df45e440d5b556f5fd522e6b76f91acb",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "git.svg",
+      "bytes": 1158,
+      "sha256": "dd5179fff7be4045cc644ff7717dda3370d0505e155f7332fcd222565741473a",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "github.svg",
+      "bytes": 1293,
+      "sha256": "d9b1555c31df34a36d88eef1b266dc6179ce5d78fa13955a6ed7588e7bdd472e",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "glass-juice-1.svg",
+      "bytes": 901,
+      "sha256": "2a179e1ad2dd15764dc48a44c86931ff45f4c83091feb19ec722076170f9a63b",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "globe-1.svg",
+      "bytes": 3613,
+      "sha256": "75e9449f88ddac72e10766458e1bc75d0c1e0d4c9039c97fa715b5d01a4c455e",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "globe-stand.svg",
+      "bytes": 1386,
+      "sha256": "eef1a4559654dd95183f98f6b8864804d53e2f79251f6f89e5a9941428389472",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "go.svg",
+      "bytes": 2861,
+      "sha256": "700138b1471bf7b0e11b398fdf550f297cf6598023e76d68460f0abd791a7b5b",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "goodreads.svg",
+      "bytes": 1267,
+      "sha256": "b034c6ca52dd41b0151ec0911d24d1444c2d96c8b4990b188e074e5456b73ea0",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "google-cloud.svg",
+      "bytes": 2152,
+      "sha256": "4b8c162303f6b3313848741eb8d0389ef083b0a5301599d6c40c649bcbf9923a",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "google-drive.svg",
+      "bytes": 328,
+      "sha256": "bb9149b0559f710067e4b81057dc3be7e93f2096a44ea1c26fa57b9d990c39f0",
+      "tags": [
+        "path"
+      ]
+    },
+    {
+      "file": "google-meet.svg",
+      "bytes": 568,
+      "sha256": "2201e4a24092a997bdb790444b2302128fff8d21656ca5fa78addbb1153814d8",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "google-pay.svg",
+      "bytes": 3131,
+      "sha256": "acf6c66752634a763ea180a24004ac27292a3324e86c476982b542d34a4f844f",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "google-wallet.svg",
+      "bytes": 959,
+      "sha256": "b09c134129119b80b8c30acd91a977b94f7dd4baf757e378ce5ad0b3b78d3528",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "google.svg",
+      "bytes": 600,
+      "sha256": "12f60a025e22d4238d153f49aa53c623068d1ad46537409d53cb42ab84d25a80",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "graduation-cap-1.svg",
+      "bytes": 1791,
+      "sha256": "5b5bc18784e4238cd358c4e6de36b7b80a6ed94a55a68210eab5e3e8bbd9c73e",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "grammarly.svg",
+      "bytes": 1454,
+      "sha256": "57c044783b387b01287a2f1d69a8b09114b9705e1127b64376dc32755b91a86a",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "hacker-news.svg",
+      "bytes": 326,
+      "sha256": "aa416a123acce3ae225351540dabba4d16d73dc6295fa87543df4e10114bf690",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "hammer-1.svg",
+      "bytes": 756,
+      "sha256": "56fa7cdff662346ea2bcae06c1634ada7355fcffce9a547320b75a0b9590826e",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "hammer-2.svg",
+      "bytes": 896,
+      "sha256": "151e87da891129ca3433cef2ac5fb2b85848129182a15706d1e10bc0b9e7cc6a",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "hand-mic.svg",
+      "bytes": 946,
+      "sha256": "bc4ebcd10b698c1a3e79b4c3d7454321cf3ea050bffb30cd0aef5bb8ce826150",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "hand-shake.svg",
+      "bytes": 2234,
+      "sha256": "92ad62bc79abd936928bdcc65ab83caa125e0a7e43feb3c808135727f316ef1a",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "hand-stop.svg",
+      "bytes": 2341,
+      "sha256": "fee4dc4050196cdc4264a731f1f533ea1ed23e9b51688d8af5d99eca6acd750f",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "hand-taking-dollar.svg",
+      "bytes": 2730,
+      "sha256": "ab92f193c65da561ae6b0743f097f66b52d6fc7b27e2936903d0a74faa5cda3a",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "hand-taking-leaf-1.svg",
+      "bytes": 3043,
+      "sha256": "4e70d8a1d272f4743d79d5b84ae0ffe05bd7072dec62d54cecad37c0a6f68f10",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "hand-taking-user.svg",
+      "bytes": 2525,
+      "sha256": "a757f114eb940dc83f28819517d9f558a66e379bd1d01419bb69f445e3142a91",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "hashnode.svg",
+      "bytes": 602,
+      "sha256": "a3613f7030db29152ef8df843e80d1f28ed5abfdce0a54680c6ba7a4de05b25a",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "hat-chef-3.svg",
+      "bytes": 1206,
+      "sha256": "a365018ebd81e6bdb3b3ac3f7aca029efc1b25b2662d345c34554af3bec99ecc",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "headphone-1.svg",
+      "bytes": 1290,
+      "sha256": "0dd52b8a11b34e3d60d6e0859efeb58ce6da67730238c995d0e630d586597d2f",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "heart.svg",
+      "bytes": 884,
+      "sha256": "0985996374b118b75639c1f5a3560da601cecddb1d9692beed0a1a5e07b11a03",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "helicopter-2.svg",
+      "bytes": 1656,
+      "sha256": "953ecda8edca4633b0911ae43ad4220f79ce1946954b7ce6869910450a11e2e8",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "helmet-safety-1.svg",
+      "bytes": 1170,
+      "sha256": "8a0468bb9f6f8789c6364293f4b4ab8570ec595c78f72c64fe6d095f01d87aa2",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "hierarchy-1.svg",
+      "bytes": 2875,
+      "sha256": "58563c5a0b8d3fbbb544a442eee3ee5372ee7d172f39931557affe590af8bdb0",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "highlighter-1.svg",
+      "bytes": 1321,
+      "sha256": "abfb73dd92217e93391f0e2b096905fcf292a6a8c5cd75a7c50c8dbeb6aba300",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "highlighter-2.svg",
+      "bytes": 1306,
+      "sha256": "4d1b80b81ac0095e2ff373178bb234fbce0b59cdd7f36885be3050f5d61d8fdc",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "home-2.svg",
+      "bytes": 1006,
+      "sha256": "4e99252da41ab85478141040d309d325de4fa4b263b0b9237992b023bd8d5ef9",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "hospital-2.svg",
+      "bytes": 1237,
+      "sha256": "ec61d77e29236c5708afe920527d06c42ac41aa37be9c0014ab62b5a79ea681c",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "hourglass.svg",
+      "bytes": 1028,
+      "sha256": "defb2b38cfde1635ab7a1e06533ba32bb2a38adb95db35027f566299883f4767",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "html5.svg",
+      "bytes": 954,
+      "sha256": "9f0338ade66bfff4a3ed2e8cb99dfb533dba838eda482942122cff34df8816d5",
+      "tags": [
+        "path",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "ibm.svg",
+      "bytes": 2347,
+      "sha256": "7432f317145181b1d5c413dd62c783e158bf88a22ad4ab02801f7db54fdfc0c0",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "id-card.svg",
+      "bytes": 1731,
+      "sha256": "c252d5ab428fe36de1a7b9ccb3c3c4cf32a89942ca8839ed9c9f2e3ee3a54cf7",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "imdb.svg",
+      "bytes": 2654,
+      "sha256": "c123b216cd535c23fad4c65b7cc08694659fcafdaa22fb8769332959a161e4e9",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "indent.svg",
+      "bytes": 2028,
+      "sha256": "ccfb09edf3a0ad36b0cf1a2f77db8a51b3516eb1b0ad29b0b8d7b894f1b1ecde",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "info.svg",
+      "bytes": 689,
+      "sha256": "3c7b01ab20ab30895531417a7b93d614be9848579536b7cf4b8903c70422a79b",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "injection-1.svg",
+      "bytes": 1493,
+      "sha256": "9792f1ac11d479c3084940761dfb2350847a96dbeca9ce9c62785617affd6d2f",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "instagram-logotype.svg",
+      "bytes": 9721,
+      "sha256": "715ab8bdbb863266124f5561f443be395b59a743a379e1a75c0209ba0dcc89c3",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "instagram.svg",
+      "bytes": 6235,
+      "sha256": "5ad35d0feab46d2120493f24e3712930d00a75cf8ed6db1586eea774e90e21d9",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "intel.svg",
+      "bytes": 4330,
+      "sha256": "a5d5051d4a84b73ffc56a50abae2b705e35e1cc51ebf2226610c83f067e4f179",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "ios.svg",
+      "bytes": 2126,
+      "sha256": "08e2cc958a138dae1b94dee33a51eccf21de0745ffee1503b89f10d47f4345a2",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "island-2.svg",
+      "bytes": 2468,
+      "sha256": "4a2979bbc8b76659786f6812799b2a61ef5a41d2ce331715b6a9ba098f93b262",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "jaguar.svg",
+      "bytes": 10684,
+      "sha256": "526b5466d697bac38f9dcf35b449c923969b0cffea8ddcb1980e08ce527edc72",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "jamstack.svg",
+      "bytes": 1433,
+      "sha256": "e2cb7b119401c16c75087196690c6dbd1348beafb8160838bda0b4d53cf71393",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "java.svg",
+      "bytes": 2013,
+      "sha256": "0927aa91f0aeff4a1ca7ee0e76d8faa06c80c38242c40da911e182e4a46b1953",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "javascript.svg",
+      "bytes": 1044,
+      "sha256": "f37d0a7b4215339f57194760204f410abc643ccf3834f0a78521e8771773bbb9",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "jcb.svg",
+      "bytes": 2066,
+      "sha256": "28c488bed1bf456c9ac63553bf96ac403246f6920ec725611d2b7435bc8c1da0",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "joomla.svg",
+      "bytes": 1984,
+      "sha256": "34ff2788c4ee82d8ab807623ac73ce71cc117948e3965604b7808c7fda2be6bc",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "jsfiddle.svg",
+      "bytes": 2896,
+      "sha256": "e462c413c6fd56bcc4aaacc51a6a152af189248ac2383685ce248cbffe42c80c",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "key-1.svg",
+      "bytes": 1032,
+      "sha256": "f8a32721baf1a98f27013d62562969cfa141a60f2cedffd0e5114e3f986094e4",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "keyboard.svg",
+      "bytes": 2816,
+      "sha256": "43aa98bca8b2ccb83dc361c8122cbee65927ab7818072e496a90e7497a49cfed",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "knife-fork-1.svg",
+      "bytes": 1038,
+      "sha256": "e339514206609de98a755848b29154ccb386ab15b99b224b47cf44d81b979f27",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "kubernetes.svg",
+      "bytes": 11127,
+      "sha256": "0f7af4a50946c8d8a0c0f7817bfe847e5abc75d69ae22957ab1c129ab33983bd",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "label-dollar-2.svg",
+      "bytes": 1882,
+      "sha256": "1642c6c20cfe616aba9d7b3ddc63b1623e0dfac937eea3d0e44dd18b84926929",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "laptop-2.svg",
+      "bytes": 755,
+      "sha256": "07893ace2a566be6eadb4823102f648eb7014c0fa32afaa8c945db022af6bad2",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "laptop-phone.svg",
+      "bytes": 1328,
+      "sha256": "c519c63c2331cb078c6b67f1a7aacd63a7115003cb500b9f5973e7142582f945",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "laravel.svg",
+      "bytes": 2890,
+      "sha256": "255903d6bfeafd4745441fafc1944c1f17104b8979859bdf37363042029894d7",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "layers-1.svg",
+      "bytes": 1009,
+      "sha256": "371042ddfafe2d162384f7d53e87215a8ba6cb90afa3b8f53718ca61ca78a1d3",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "layout-26.svg",
+      "bytes": 1548,
+      "sha256": "5671320958d6afaa228e614c6427fc634e188588cdf320c9fce2d95c74a7373c",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "layout-9.svg",
+      "bytes": 707,
+      "sha256": "045529f9a01c44f1386669587f50135948acdece590e488bc0606c44e0b3cb7f",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "leaf-1.svg",
+      "bytes": 816,
+      "sha256": "a34c09ad447fd4a57928ebed930607c0acf24989ec1f282a2326bdd8ea8d4c5f",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "leaf-6.svg",
+      "bytes": 2209,
+      "sha256": "cdf3d732ddd3defe6621d4e7ed65f8d37fd4c6f2d577e67306fe6ee13228d778",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "lemon-squeezy.svg",
+      "bytes": 1319,
+      "sha256": "2e8078e4b9eba10adbdd8dada35fe39a742f0b8458a37f531caabec729b75d6d",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "life-guard-tube-1.svg",
+      "bytes": 2569,
+      "sha256": "2dc527fbf4ba4177f9f460d8d7ee555a535e1a2e0cb31f241b417120b933ee6c",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "line-dashed.svg",
+      "bytes": 778,
+      "sha256": "d452a04d8cca22e6519cd43f80b9803d099c87684448fa665669da9d6c94fd84",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "line-dotted.svg",
+      "bytes": 1520,
+      "sha256": "a7721b26e867454826e1069adc843bb20b656180596cf970968053b242eea854",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "line-height.svg",
+      "bytes": 1691,
+      "sha256": "34cccf5ab08f4647373372aa81a52c05ec042a07e86ecd09e1e82c92db856a83",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "line.svg",
+      "bytes": 2204,
+      "sha256": "ac96740c5568b7eaf1f0975f701c025563c64d96283ffed03d4c08537d49fdec",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "lineicons.svg",
+      "bytes": 1862,
+      "sha256": "2dd91d582a3ee96c264fb2443d9faaf6a63c5dc386643e083479b41d15ff0a8b",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "link-2-angular-right.svg",
+      "bytes": 1536,
+      "sha256": "429f8c5392112c23e2fbf9c7c52c6952b01f84c31bf3df0cc0685e343603b2de",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "linkedin.svg",
+      "bytes": 857,
+      "sha256": "8e866a00b2d374b04741a8a03294be74c7428c0cc29fde51d0ac17ba8da586f5",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "location-arrow-right.svg",
+      "bytes": 713,
+      "sha256": "8d85d9d24dc8613caa36b6ab7ab5690011ac4587cc798ff8fe760357a6a4aef7",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "locked-1.svg",
+      "bytes": 846,
+      "sha256": "508b7fb88801a3e57fbce22efbfc559333e3662c3c6e7c76384c52039a9b4500",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "locked-2.svg",
+      "bytes": 915,
+      "sha256": "a2890ec5d6ca2c7acacd004263b898dcb9a05ca03c12befa7075c1a4a548147a",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "loom.svg",
+      "bytes": 761,
+      "sha256": "31932f085a2b36e550822fdeb6aca7b9c9bc3b747a45cb3078912c09edb3e581",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "magento.svg",
+      "bytes": 406,
+      "sha256": "cac1ebcdeecf4c3b02994d89dc6bf574a6fadbbb7f831ed449539e9b545c5820",
+      "tags": [
+        "path"
+      ]
+    },
+    {
+      "file": "magnet.svg",
+      "bytes": 981,
+      "sha256": "b834d0acd937184640c719ed1145a3ceb18b6b5112c183cc2861e6125bc8a00b",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "mailchimp.svg",
+      "bytes": 5016,
+      "sha256": "29f5a9ab24ee99333f51156079eca18c1dea914340138f8352f3e2df26c83a87",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "map-marker-1.svg",
+      "bytes": 2596,
+      "sha256": "87bf7f2c5fc91b7af2cc6c3b0c68bab40268dc3d9e5fb2008386e5f232a24fe6",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "map-marker-5.svg",
+      "bytes": 1353,
+      "sha256": "d0484624a0245c0eaab568aa14f618806af21f9c924e0db73a7bd9be4feb7f8f",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "map-pin-5.svg",
+      "bytes": 715,
+      "sha256": "f30354309d5ab23711be66c1f19343fbd3189a873c026090cd0c9b527d7c1416",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "markdown.svg",
+      "bytes": 869,
+      "sha256": "218a6a76d872e9bcce72988273712467d53927b110e9cfc7e27540ee08e0ed18",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "mastercard.svg",
+      "bytes": 6028,
+      "sha256": "531f4c92e762b5b9e89373e2d6f4f0010bb915bf691a897801ec654ce9347e2c",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "medium-alt.svg",
+      "bytes": 693,
+      "sha256": "f08fd6dac26207ef8fa648ce5504a9de69f0f79748809a27a4243fbe356b979f",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "medium.svg",
+      "bytes": 960,
+      "sha256": "15b657abded6e37174ab1b0441bc136e059f09e737f64b1d187363f5dc14df75",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "megaphone-1.svg",
+      "bytes": 999,
+      "sha256": "57bb6e6b2d541ed9e51ac7df4bef7cbb47c21aac8cf56c7909e044d2d8e3d031",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "menu-cheesburger.svg",
+      "bytes": 1482,
+      "sha256": "797e92baa4dd50efac516a0020e6ac059aabf39b0645b7c5fcde45b8a62d88e4",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "menu-hamburger-1.svg",
+      "bytes": 786,
+      "sha256": "d35b4fccb47767fe83faf1112b238535fca20654b655a60a7b05ad6f67f0cb36",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "menu-meatballs-1.svg",
+      "bytes": 837,
+      "sha256": "b512192ec085edbf3a197e04201497ea0d02b113f1e029adac761b7618804eee",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "menu-meatballs-2.svg",
+      "bytes": 1532,
+      "sha256": "098a76ff7d07a29a72635e5b840c37e6187fedef8d0dd85b77c603ea10b5210f",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "mercedes.svg",
+      "bytes": 750,
+      "sha256": "120d3f0f0da79ff51f8750c5d1dbd836fc5a1fdb416e668b2ad1c073c9902ede",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "message-2-question.svg",
+      "bytes": 1506,
+      "sha256": "d700829447a48fc830082fa0def2bb15072843b373489506122ad189e6a8daab",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "message-2.svg",
+      "bytes": 607,
+      "sha256": "a19c6bb30e46b578d92ba81fe0bcf9a6d7fb1f4a0f1500a7115e8709e8217bd5",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "message-3-text.svg",
+      "bytes": 1262,
+      "sha256": "0448ee92db3af1b24d6fd413bce73caa18d78aff9496e19596c401066e45a046",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "meta-alt.svg",
+      "bytes": 1130,
+      "sha256": "089ec9897f068aa5dbe6a7d56699d4f2ff5f526606990a60215478639dc8e754",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "meta.svg",
+      "bytes": 3701,
+      "sha256": "e7b414b07e3bd4f3e46a50cb849d21d75912ff60163c700525ed7000f6fbfaa3",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "microphone-1.svg",
+      "bytes": 1018,
+      "sha256": "8fa05a128901425feaec1f5b1c6ca623f4c97893cd76491d44500697bcc22843",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "microscope.svg",
+      "bytes": 1590,
+      "sha256": "84063bad610017148df46f4127fc36cefbd7e8b5efda06c9d15b896a1b94fdb1",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "microsoft-edge.svg",
+      "bytes": 2672,
+      "sha256": "159fc149425f44688d0260494cddf39bee52820626f58ca69754c4c62950fbb3",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "microsoft-teams.svg",
+      "bytes": 1606,
+      "sha256": "520a930b29a9142121a46f91a5e0c608bda973a0d5d296064f1618eee8ae9ca7",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "microsoft.svg",
+      "bytes": 755,
+      "sha256": "2a46bb2795286dd75dc3997fa657b9c2627b490c49be7023ed1fe5bc6de09cc3",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "minus-circle.svg",
+      "bytes": 650,
+      "sha256": "1f25506868b32334ccc5b4b72e6d63941ab18f00f3ebc1060c26cc13b4bdd22e",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "minus.svg",
+      "bytes": 305,
+      "sha256": "cd47ef2fb9a633305dd40c21ee29380101c12acf020073fbec30fa62f8b8c706",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "mongodb.svg",
+      "bytes": 991,
+      "sha256": "5beeccdc5bfbabefd106ba66168b92527572a5141666972fb8087cbeccabddf3",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "monitor-code.svg",
+      "bytes": 1423,
+      "sha256": "7e9d6513709a3ce0006eb4c0bb5bd5143294aeff5f9b4732bbca56028e72dc44",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "monitor-mac.svg",
+      "bytes": 891,
+      "sha256": "b1d8e061aca32238300ea4754e7364c08f05d130fec47b463162d8d2c3ab0923",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "monitor.svg",
+      "bytes": 790,
+      "sha256": "d0db2ff42ca7e5ab2bb1f44cbff07041cf422736ed5220915f4c5a2d282823de",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "moon-half-right-5.svg",
+      "bytes": 939,
+      "sha256": "95a4724ee547772a255fc5b0db7a4da4a9e3325c56e5ea5af7f3c546035bba44",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "mountains-2.svg",
+      "bytes": 933,
+      "sha256": "b27d6a8a30b149aea0774dcff68536f677fc06a3f31dfc7a2d21f7e57d4db7ff",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "mouse-2.svg",
+      "bytes": 762,
+      "sha256": "d5046dfded3a4e9e2b70f19afb0284fa42fd1daa7ae7d31177d6d7ddd7b70760",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "mushroom-1.svg",
+      "bytes": 982,
+      "sha256": "bd037de07bfd9c7d96112cf1dc31da824f03db609c9eab5fbedcc46cc3307ace",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "mushroom-5.svg",
+      "bytes": 1696,
+      "sha256": "a33ae684118dac69c100c4ff154ba278111fa741860bae0e94e90c74bd43ab43",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "music.svg",
+      "bytes": 1826,
+      "sha256": "5a483103240f9eb47effdd91be7e051ccf1d71047eb31548a506e687f5cee855",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "mysql.svg",
+      "bytes": 3787,
+      "sha256": "8ff45d9e7b6d6ac64f372d9e0ed54d658501a7bd060cd04977fc661da1dbc6a8",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "nasa.svg",
+      "bytes": 22146,
+      "sha256": "fa091d55c15cf9919443e427724d39e202610bcd8e6b05ead24dc2646a14f768",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "netflix.svg",
+      "bytes": 1248,
+      "sha256": "de3af65cf9c485caa8a4f9babb082c75f24d9dc974264dae2babd326481bc22c",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "netlify.svg",
+      "bytes": 6642,
+      "sha256": "dca79a6bb24b9d94c609c4cdf1fb9cfd2d8257167d20299c25add7d82964b228",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "next-step-2.svg",
+      "bytes": 674,
+      "sha256": "f06144fb97569a5ad2a7dbc772e79de357d92656062a17ca65c5ab41082b3085",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "nextjs.svg",
+      "bytes": 1991,
+      "sha256": "9896889c1778b9f97f882a01cf8a3dcdf7c3768b7d4a375884fbc48b0fc6f755",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "nike.svg",
+      "bytes": 418,
+      "sha256": "cb5f4e6a26fbb19647d7c5f6975eefd2d3ddcc4c58ae8c4b88ce5135b1352b8d",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "nissan.svg",
+      "bytes": 4771,
+      "sha256": "c3517d765a00f96e05317680c5864c1a80e9171cf472511622bd41fbc2c79e97",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "nodejs-alt.svg",
+      "bytes": 6617,
+      "sha256": "d200bfa54e3d94fd6794c6d8520cae9058fa7c447ec843514f2aa6ce7b0d6701",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "nodejs.svg",
+      "bytes": 2173,
+      "sha256": "389ab11145a1ba7090a0458a1f31777d86d6b51e392f354d278c99447b1e59e2",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "notebook-1.svg",
+      "bytes": 924,
+      "sha256": "d86ad3ad67b477e99fcfc757080bca1767a0c7e18a700166b0736c55b72547bf",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "notion.svg",
+      "bytes": 1618,
+      "sha256": "7480ae31bad10b5611901c53aac5149bcee82a35cedf9fb845b8e313f52faf0f",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "npm.svg",
+      "bytes": 498,
+      "sha256": "bc63d46013799d95a066521deaade059be86a3ca683bea26e9b21a831dd172c1",
+      "tags": [
+        "path"
+      ]
+    },
+    {
+      "file": "nuxt.svg",
+      "bytes": 1158,
+      "sha256": "825ce90383f45e19ea32d1c477c369b0085033b4e50a6adeb846c3a646f8e2f9",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "nvidia.svg",
+      "bytes": 1438,
+      "sha256": "e4a520eafd71df5ac0fa423e1c4e58f7ad7aef8192e6ad2a4ff77c37d191a52b",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "oculus.svg",
+      "bytes": 3598,
+      "sha256": "0ddfbd3e5d14281097ce3cd0515f0e60408b7eb7b6567680b34f08a9184fa51b",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "open-ai.svg",
+      "bytes": 2561,
+      "sha256": "01bba6b6f5e528254b54f9c8d190ecc7e7e0eeeb9d77caf9801c6ae5a886ef6c",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "opera-mini.svg",
+      "bytes": 755,
+      "sha256": "1a2f67de19724bd74a2b3b3d307427c7d9b659dcac96461f7555d15c810038ab",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "oracle.svg",
+      "bytes": 672,
+      "sha256": "3abbc240f4fccaf44b486093d4fc9a432355cfb3b1655ee5e7569b4048702680",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "outdent.svg",
+      "bytes": 2020,
+      "sha256": "5a9d464e04aec6561972f918515d43a48f13c3c02cf332b8b4f67b6016e07bf5",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "paddle.svg",
+      "bytes": 1000,
+      "sha256": "ccac2508f3a525cab345d366b520d96fd05d70c8f54fe307231ea348ad8a6a7a",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "page-break-1.svg",
+      "bytes": 2008,
+      "sha256": "e72d9e15f14a871b3288f55dc9df5ee9085aebae88da094bf8588d30cf4c5e9e",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "pagination.svg",
+      "bytes": 1356,
+      "sha256": "f61a64d1b2f4006dfe650e0a3c749d3e23aa46b5eaa9f48378257ad141668dcf",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "paint-bucket.svg",
+      "bytes": 1264,
+      "sha256": "b1f23bcbc16e8004cbb87a8127ac803fcf99ffed319707be375d36e0242ad414",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "paint-roller-1.svg",
+      "bytes": 1244,
+      "sha256": "7d4304ddf9c302cc9f2dfc136cc29b9c537cf23649905403355f32cc760bc829",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "paperclip-1.svg",
+      "bytes": 1151,
+      "sha256": "df4622738c6121d4108f02641fb755d9d23cf1fba0b738374644f30fb00edbc8",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "party-flags.svg",
+      "bytes": 1638,
+      "sha256": "c3f709a463e5afedce153469185e5637ae3723c386049a25e705935430ec7bee",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "party-spray.svg",
+      "bytes": 725,
+      "sha256": "e7cdbe2f605a73d4b0004ffc298746e01a4fef55b6e10650859a786178ebae95",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "patreon.svg",
+      "bytes": 352,
+      "sha256": "bb60f357652b7676c9a1dc80e49ab95c9367dd28afea82c49327fbdb4be3995c",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "pause.svg",
+      "bytes": 950,
+      "sha256": "0969a3f360c4d53560b737ad5e445d65a08118793e60ee4f3dd7c7bf020c7f9a",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "payoneer.svg",
+      "bytes": 3407,
+      "sha256": "0532e1403ebb79b80347b9d5037ef39d873a3fa4d26739bbcfc4e5378cde55d0",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "paypal.svg",
+      "bytes": 1152,
+      "sha256": "b610088efb5321255191df03ef869b0e6c0721cbee0d592401b44804c7a6988d",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "pen-to-square.svg",
+      "bytes": 1073,
+      "sha256": "992b48543d671d52f70a45f4b059860e82b3c59e2532d630992e74bd6b58ba0a",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "pencil-1.svg",
+      "bytes": 979,
+      "sha256": "50db9b710480c9140548578d1cba4341146869432c07e8fbca27ec419c1bef20",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "pepsi.svg",
+      "bytes": 969,
+      "sha256": "a4242914f1e97cf1d5cba30b5c812429d738013c370e44454677216da83b2344",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "phone.svg",
+      "bytes": 672,
+      "sha256": "6380da9cfbad927c70ece5965ca37c1c308ad2edd0c37a5b20df98828d4ce209",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "photos.svg",
+      "bytes": 1283,
+      "sha256": "c306035a6d30428cc87689c4896529df23afe145644a06973a2955b93fc037a5",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "php.svg",
+      "bytes": 1393,
+      "sha256": "aa152cf4406793bd48b9599c845586a9b1b7f1a5d08d14edf7969b06cf52a1e6",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "pie-chart-2.svg",
+      "bytes": 612,
+      "sha256": "8b4db26ac3a367eae1d6447a45a4026d6de5d6fc3b49a8bbd7575aec7d92d99c",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "pilcrow.svg",
+      "bytes": 725,
+      "sha256": "1846e4d6e51c2d4135d643a1f0f175ef343205b669608921edec32dbd266d4e5",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "pimjo-logo.svg",
+      "bytes": 2549,
+      "sha256": "eee02a6fa7663ca5156fb4332c7066e5a8b9224ea613df2e6ed637935db7826b",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "pimjo-symbol.svg",
+      "bytes": 523,
+      "sha256": "919769793e5e487d4571a4e6c9e72c11b0288782f1d20eefca9e3fa05ef36d2a",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "pinterest.svg",
+      "bytes": 1857,
+      "sha256": "85540e3ec7d5aabb2ab350d0adddf83a70822c72aa46bc7c76673adea6f970b7",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "pizza-2.svg",
+      "bytes": 1426,
+      "sha256": "43eecb26f4da2ecd64fbb79e53510beb0c1a22c8ded9844692088582134f840d",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "placeholder-dollar.svg",
+      "bytes": 2303,
+      "sha256": "9c9ac8b8391388eccfafb486a5bf3c96bfc36cea5e6162061d03322288622ae9",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "plantscale.svg",
+      "bytes": 461,
+      "sha256": "e571bc34e9aa6789cc1b0193eb7e8dd657a2154b5529c0ca605cce4df384e3d3",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "play-store.svg",
+      "bytes": 809,
+      "sha256": "46bd21ad62769a30e1c1d00cb87c58b6d3ee8cad0ebe3f269ca797318bcd9f5f",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "play.svg",
+      "bytes": 571,
+      "sha256": "638d3e0cf2ce40f8ada32247c5477c77d8d3548182e963b467890c123ae2bf45",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "playstation.svg",
+      "bytes": 1227,
+      "sha256": "6a5156f8c761a76abbaaa049b864d4f70c063d457316acb50e58437aea301eef",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "plug-1.svg",
+      "bytes": 861,
+      "sha256": "392c3e6bf8ce702d13b22e8ae9a62fccecd0633be8c3c48119006f37b79d5a18",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "plus-circle.svg",
+      "bytes": 912,
+      "sha256": "d64e6a02858f47719432c637ada9bd2af75df2c59ec9be45f2134c64df1168a3",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "plus.svg",
+      "bytes": 544,
+      "sha256": "f1af34fbb59201f9fe680b6251c4136654dd48b7894fbc9db1b3d1bef6883e2d",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "pnpm.svg",
+      "bytes": 644,
+      "sha256": "6bc3d19bd22c4c9d3519561cad1f9192b77306a3c645094d68d69093bed2f73b",
+      "tags": [
+        "path"
+      ]
+    },
+    {
+      "file": "postgresql.svg",
+      "bytes": 10615,
+      "sha256": "0f9d800205fa7e4618f850a58ec7c0c48039c337b6ed92d65d97971c43a61cc3",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "postman.svg",
+      "bytes": 3265,
+      "sha256": "58dad0d512e1584d40e96d19040b0cd9439cefb39e4f6bab2446e3de258ca569",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "pound.svg",
+      "bytes": 1298,
+      "sha256": "1cae2db1b9b913e647aff17f6309931f26fe38f6411d93e5d86dabac36a49ffd",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "power-button.svg",
+      "bytes": 721,
+      "sha256": "94e8592145807bf432c269091deb4c8b8c60922cc0c642d82c26a8040ec1ab84",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "previous-step-2.svg",
+      "bytes": 684,
+      "sha256": "fc9a500710a09c20424d073d7a3d51ba386eb30f8c976d06ab923ed59394acfa",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "printer.svg",
+      "bytes": 1347,
+      "sha256": "f9f5f49a9d1f822ee8e1d0ecfb3590ed3d89241d45541dec0a6ccf8acdaf5d34",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "prisma.svg",
+      "bytes": 610,
+      "sha256": "a3f5a432c9b0a3b90529a58e9989127f6dbb1606964c713964ff2c67e8a11073",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "producthunt.svg",
+      "bytes": 517,
+      "sha256": "4a4261cbccbca0246b99e00623315d341e756fb6c620662a04bc496c375f35b2",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "proton-mail-logo.svg",
+      "bytes": 2251,
+      "sha256": "adf104196c4e7ed59b6dc74f27e6e68a9092ba6138c82fe3478c3c4367d1ad21",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "proton-mail-symbol.svg",
+      "bytes": 876,
+      "sha256": "b0a886cd1116d1595fb3ff28fd1b603fe6f60e8d697d43bf42cc365e6f454467",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "python.svg",
+      "bytes": 1452,
+      "sha256": "2ad49114bb98c4b9d7aaf420ef4f043dcde49a01dfbba1bcc0db552a06e7533d",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "question-mark-circle.svg",
+      "bytes": 1327,
+      "sha256": "3a2d9e62b78ae1a15716705cce4d4b1ef52a9fa9417ba71850f518afdeef7ee4",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "question-mark.svg",
+      "bytes": 1017,
+      "sha256": "90abac8c571c5d94f069e82496705038b09dfa05052a8022c72d588920b66693",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "quora.svg",
+      "bytes": 2366,
+      "sha256": "a0bdf39dbd65ee4b7a3e75481b6d4596d3ac33239a0b9832ceb14e70877a34d5",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "radis.svg",
+      "bytes": 3798,
+      "sha256": "c970ed6290f387f6cc4a6cac1b003a1364cd33f3c590d5e9ac4b5d8c8c80c7d3",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "react.svg",
+      "bytes": 5119,
+      "sha256": "b11016aa6330dd106f488786dc7ff98d91722ef3d944c31608da29dbdb20faba",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "reddit.svg",
+      "bytes": 3921,
+      "sha256": "24e0361a5e3b2767cafdf026fd8701d7a808f7e5b2ffe03bcf9b956b323a4916",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "refresh-circle-1-clockwise.svg",
+      "bytes": 1805,
+      "sha256": "8dfeee5e9ddf98ea11f8eb543ab10018dde9050f565dc8fc1f36f25c976bbc7f",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "refresh-dollar-1.svg",
+      "bytes": 2908,
+      "sha256": "f972d1dd01526c81170a5ca9c1d5dc99737ff8e8129a4d6f149193cd4e646337",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "refresh-user-1.svg",
+      "bytes": 2501,
+      "sha256": "5bbbd73b767bad5e10aaab52372e6617bdbfc055b1055fd50e2688c84ed5aed9",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "remix-js.svg",
+      "bytes": 762,
+      "sha256": "ecd6100e8af286cb41e454906cd8a976af33071728cc5098ad0e11d1bdbac47e",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "road-1.svg",
+      "bytes": 1332,
+      "sha256": "74e4c17dfff38f2b476ca8eede77139d1edacddd61ca62962a2beb01e0b50f06",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "rocket-5.svg",
+      "bytes": 3414,
+      "sha256": "35ba3d811e4b4a6b1cc7ad85f7fb36384d13d259bd9dc79751ce09da172092fa",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "route-1.svg",
+      "bytes": 3774,
+      "sha256": "2d2a157f7777b918153a4045b52874530521ee480fe4d27616e553aacca41274",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "rss-right.svg",
+      "bytes": 1329,
+      "sha256": "d9caf70b983074467cf3e9ae1673905996188ed97e4d100442ec19d0ea4510b8",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "ruler-1.svg",
+      "bytes": 1599,
+      "sha256": "f2aa133b86f7f49becd7977e4e974daf14c2c4fb8b7b49eab27cf1cee8f7fe47",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "ruler-pen.svg",
+      "bytes": 1657,
+      "sha256": "3a503301118c8f08aa564b3362dcb640626fcb3d464cac99289220e879feb118",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "rupee.svg",
+      "bytes": 1001,
+      "sha256": "82a24223d53a95e3784c067eb21bbb601dc2411ab82481b30de9ee399b9c9dd6",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "safari.svg",
+      "bytes": 8583,
+      "sha256": "3089aa63c2d00cd513a7ee074cc08f8768684a2308e77e7d4da31cfa1df80c0d",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "sanity.svg",
+      "bytes": 2280,
+      "sha256": "ec9fdd10c17318fb303e75f202c11f992b02431723e46dc082348d295d3bf8ec",
+      "tags": [
+        "path",
+        "bezier",
+        "group"
+      ]
+    },
+    {
+      "file": "school-bench-1.svg",
+      "bytes": 855,
+      "sha256": "e2ed5110c53b06fa66f8edb09a0f45a4f11d31aecf00413aaca5e697c71fa1d7",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "school-bench-2.svg",
+      "bytes": 928,
+      "sha256": "b4effa5b95e030f0973708f676e1d3b8efcdcb288fa2f4ead8b6d470307f35c6",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "scissors-1-vertical.svg",
+      "bytes": 1402,
+      "sha256": "9b369bb3351ef83e4b83427469c16d212c5a09c203d75ea6417f6699f264cfab",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "scoter.svg",
+      "bytes": 1703,
+      "sha256": "3360b5c95cfe3fc7cf588f40eae9702070538a9fa28cec3db2f8c5c3c24039af",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "scroll-down-2.svg",
+      "bytes": 1282,
+      "sha256": "0104cce31113054ba02ccec27d7b77d56514dfa8202d08fa7adc97722affac08",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "search-1.svg",
+      "bytes": 669,
+      "sha256": "476dbcf8ba3958c4656beb30d7f4fcbc64b5ef82d163f69f663bd80da96dc5df",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "search-2.svg",
+      "bytes": 1023,
+      "sha256": "eba8b2b849cdc909c6d70c96d1ec7012fd48cdd03443853cfd39cd3370a535db",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "search-minus.svg",
+      "bytes": 944,
+      "sha256": "a25f126d46a0d2575d3dd766d1d4d375f946115ace5603d3ef38856eda28ab5c",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "search-plus.svg",
+      "bytes": 1172,
+      "sha256": "fa577e278b53461656cd7c892318eb29be789a7df093e7dd6733ee7473335cc6",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "search-text.svg",
+      "bytes": 1209,
+      "sha256": "d15ec536fde871f5617b8d048e83c897233dec081ee7a0385394db5e7ca3c770",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "select-cursor-1.svg",
+      "bytes": 2677,
+      "sha256": "d63d9dd00e3c9af52f0312b4a70a5a9395cdc34f6255dd200aa06400654aac1a",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "seo-monitor.svg",
+      "bytes": 3212,
+      "sha256": "9bdf0eaa26e787ded341bbf6a59f264522d083b8dba659d71a2a341793e6af52",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "service-bell-1.svg",
+      "bytes": 665,
+      "sha256": "fdb880809dbb35a9465ee519f2cb4ade506edeb195c9e0e7d57d91fe8b8923be",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "share-1-circle.svg",
+      "bytes": 1583,
+      "sha256": "dc077fe9ace0e9a4ef76f7abe3cee820585528e479ee0cd26463324313d89cdf",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "share-1.svg",
+      "bytes": 1013,
+      "sha256": "1b40c64ac470f88794ff483ed02f826ca1a4c001c37df51d40a51558b799dd2e",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "share-2.svg",
+      "bytes": 1214,
+      "sha256": "acb1a219215aedf10bed6a2b599f8eb12f8e3efe795c420972bcc2f389550027",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "shield-2-check.svg",
+      "bytes": 1182,
+      "sha256": "b70411514441a785f590686677ddca971a4bc82bd54a9bdc1f3223d1c9db64e4",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "shield-2.svg",
+      "bytes": 837,
+      "sha256": "1b41dc947c0b50a1c2f9d85bd9434931d7baecbf33fa6e745cfaf890d72c53a1",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "shield-dollar.svg",
+      "bytes": 2430,
+      "sha256": "31d1ba146ec80de7106576e99ca1b47f3efadad7f00814b84a5970c4e9324fd8",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "shift-left.svg",
+      "bytes": 851,
+      "sha256": "d92bbc5d33b0978ef2715b420528f2a4e71d19c4688b071e16ce453907d33f56",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "shift-right.svg",
+      "bytes": 842,
+      "sha256": "ac0dcd12d226378b9d8b4243cc96691d729fbd0a45e5a6c47da49823d175c9d7",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "ship-1.svg",
+      "bytes": 2285,
+      "sha256": "0b220ea2cc188581bdb88cf2c32e890b66909c9898863a46c14648561c7a203c",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "shirt-1.svg",
+      "bytes": 1457,
+      "sha256": "63129f846c8a4197d97f4d0f72e9d52869c4c2e90eacd2252ee01dbe0344c717",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "shopify.svg",
+      "bytes": 2115,
+      "sha256": "899e7c61a1c499ae5c7e84ff6b2e3d18928c676d08894461c5c53d80e73d73ba",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "shovel.svg",
+      "bytes": 1142,
+      "sha256": "be2001b38899dd0427ab9b220ffbf97e82669687a0caa5295ddc5f6f2eb6147a",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "shuffle.svg",
+      "bytes": 1419,
+      "sha256": "31da53d339e7348dff693d306d2328a76426c928af0a01a46953f31c7cb4dc11",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "sign-post-left.svg",
+      "bytes": 981,
+      "sha256": "918be35ba70dffeee0e81cf942e38956b6786204dfb9abbe024c3603912ba1b0",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "signal-app.svg",
+      "bytes": 3351,
+      "sha256": "68f01f22f9cffd9b2b59b687dbd8da4a8d2accf5367515f603f5ba497e410c8a",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "signs-post-2.svg",
+      "bytes": 1255,
+      "sha256": "f4cf4998f62cab8ac09d6c303db072aed956a58ffe9ba1c6fa94a1dbbd429490",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "sketch.svg",
+      "bytes": 694,
+      "sha256": "faed53090d1afedf3a9ad1534fc3e922eb849feff981497596fccaa89f963a66",
+      "tags": [
+        "path"
+      ]
+    },
+    {
+      "file": "skype.svg",
+      "bytes": 2571,
+      "sha256": "040ec9909617f294f85c142ce6f45c32e140bbbc053df03db2c6284e58b31b8b",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "slack.svg",
+      "bytes": 1833,
+      "sha256": "2abaf381dfef56a91dcfe5ea15bfd9d09fbce18f23dc145e1ac84b8d689d9101",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "slice-2.svg",
+      "bytes": 720,
+      "sha256": "fcc2cdc589a8086e818ee2a782fd125f7ad9c3da9e1937ee7272815f6c5e83f2",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "sliders-horizontal-square-2.svg",
+      "bytes": 1639,
+      "sha256": "d1e32ca1e08c21c5fe62a505c1694b42a5ba94683a4d01cea32b7fc616c65378",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "slideshare.svg",
+      "bytes": 3843,
+      "sha256": "dbd7bd05afa273f97c204f7114f28ce0e97ef2fdd396a0c15b4f8293a3a3cfd3",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "snapchat.svg",
+      "bytes": 4430,
+      "sha256": "e635421cb45e8896b4bbb525d0473ddafbc80b3818337a6ae8910b8b2e77bd66",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "sort-alphabetical.svg",
+      "bytes": 1872,
+      "sha256": "42bee707da6c5212938178f5954cc6da1778fd589a95d6c5d377cfe3ebdc2450",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "sort-high-to-low.svg",
+      "bytes": 1468,
+      "sha256": "a552a92a6e5fabf9b9845a2c14e11307dd0253b1d1e6a9cef616a8b875e280a2",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "soundcloud.svg",
+      "bytes": 7319,
+      "sha256": "831dce4072042d8ff58f8fa7cf58f441d5b10b8bb5ed096819a3a0e2c3018972",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "spacex.svg",
+      "bytes": 493,
+      "sha256": "4ffff1572acdd26d74d42d1fb7bf633062e712117b190b6f0bef9795131cd3e1",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "spellcheck.svg",
+      "bytes": 902,
+      "sha256": "9db2fcf160821f15b0a71cc339cee94cd606e157d0fdf2f3084c76afc00cbc9a",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "spinner-2-sacle.svg",
+      "bytes": 1944,
+      "sha256": "94e5e7b7d3e12c37f082dc919b98af5c444df7196b46b80edf3830b3cd0e0219",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "spinner-3.svg",
+      "bytes": 454,
+      "sha256": "d354fa4a28c6846184d5f064b142996d68d2b6be124efe109e11516afd26fcd4",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "sports.svg",
+      "bytes": 1385,
+      "sha256": "bfab246ed77eda8fba24b71dd4e9c41bd7db346555f97681476d1cd73de4eccd",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "spotify-alt.svg",
+      "bytes": 1875,
+      "sha256": "34c269a996f7710e50a16b0c5f4d046d6d03f5d4897dafb6f97527b194901fdc",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "spotify.svg",
+      "bytes": 1130,
+      "sha256": "daf76eccf8de8eb328cb688cddecfbe1e3e6dd1fbe54e20129f26830524a74ec",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "squarespace.svg",
+      "bytes": 1619,
+      "sha256": "5ad5d68b9d83d3181616b24cc840a00bfe9bd95ddec75415dc44cf8ce1644fa1",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "stackoverflow.svg",
+      "bytes": 707,
+      "sha256": "32a89191967f00d53448e68a69a3963a1daee7b882d3ac1c077e4b8136848082",
+      "tags": [
+        "path"
+      ]
+    },
+    {
+      "file": "stamp.svg",
+      "bytes": 884,
+      "sha256": "adda94b87f0a09c7794d7b9dcd65d6c1257e31ac84a4754f3deae70f0fc3e40c",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "star-fat-half-2.svg",
+      "bytes": 1296,
+      "sha256": "c52bbb82923cfa5b749c9499ff229da90838f29684fb8d449d67cb9197db31aa",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "star-fat.svg",
+      "bytes": 1225,
+      "sha256": "3288349bf8d7f856370611746235d1080748dc0c153a118fb1dbd397c2cf5474",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "star-sharp-disabled.svg",
+      "bytes": 1411,
+      "sha256": "0a22194202bc2686dad24ae7f75b17e01c7d8af9a9b618f088b0eb46cf602f36",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "statista.svg",
+      "bytes": 1220,
+      "sha256": "2d2c95cdb88c10fdb811ede62bac2ad24b6ddec8a55d3641abf218dd85b8f6e5",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "steam.svg",
+      "bytes": 1678,
+      "sha256": "9aa1a760f7254a38c0ffe812e7d761863fe0370099837090a8f28350ab0a086c",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "stethoscope-1.svg",
+      "bytes": 1312,
+      "sha256": "43a1bd59d7528b5a9cb15a795eb3ac7866013620c47b26c36b5e26ccc2e71cca",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "stopwatch.svg",
+      "bytes": 1167,
+      "sha256": "e5f43038874e5b259faa6e288c78b6998a63f66c2f964eacf959387812254364",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "storage-hdd-2.svg",
+      "bytes": 1162,
+      "sha256": "592e0f09948e45b6fab687f8b8b3736e843ac775c4da06ce50baa5546aa5da99",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "strikethrough-1.svg",
+      "bytes": 842,
+      "sha256": "82adfa0c473eefe28abc72994b7d6018125ce62e06f4a6043a1afa77e13c5985",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "stripe.svg",
+      "bytes": 2487,
+      "sha256": "9f8020e71c74e3b37e780099cbc57c6a78b0715bdd8723cf3fbdfdbf663431bb",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "stumbleupon.svg",
+      "bytes": 898,
+      "sha256": "339b2f8c1344af28a63618eab38cc1cc504f5dba56a1e244a17835d3b9a29b84",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "sun-1.svg",
+      "bytes": 2476,
+      "sha256": "ebb96c9f12f05bf375cb04aeca17a02afa839d1d927f10ef37672fc292dd3151",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "supabase.svg",
+      "bytes": 641,
+      "sha256": "609aba05e7643a0153e1207c616a947c9b40db5dbfcde84b8319d2bdb24c7503",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "surfboard-2.svg",
+      "bytes": 2275,
+      "sha256": "73289584f175f0980c952ede75407814e1df59e1498ec2fd8aec7950f6621677",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "svelte.svg",
+      "bytes": 3924,
+      "sha256": "9968cfd57520cd899418778d68f6e3f2457cb1a5dd9518832d1147d8ce9f95fa",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "swift.svg",
+      "bytes": 2461,
+      "sha256": "694aad9fff58d677277edd5acb479d9516aa8cc66ac9e0047f2821a78638c386",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "tab.svg",
+      "bytes": 722,
+      "sha256": "caa08266ff1461114447225a91e54c49dda364e1bdcd74ffe9eed4a98ecaf84a",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "tailwindcss.svg",
+      "bytes": 652,
+      "sha256": "4940112156f91458fe23e81e0e403ea907b88b4b8fa71e0d220bd519b9f858fd",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "target-user.svg",
+      "bytes": 1816,
+      "sha256": "0a8c473b92a478d6c6266c47cbf33f8ca8570a15406a832c1ee04ea74884d32f",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "telegram.svg",
+      "bytes": 507,
+      "sha256": "ad757496a8975f0505deaa0f6b9c70313af26b43aaa23a1826ac380b7118b487",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "telephone-1.svg",
+      "bytes": 1773,
+      "sha256": "881760781906ce8cff1ab636baebf3d2f029d2fa3224dcb36bd128b08f15a754",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "telephone-3.svg",
+      "bytes": 2630,
+      "sha256": "81024d813e6462bde726f7645a3fbaf21a050308d13f80718a1868a49ec7d838",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "tesla.svg",
+      "bytes": 836,
+      "sha256": "303a6edb7a25f61e27ce8744cb15535b1f04bc71777ac0f83b364a96a1425ac4",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "text-format-remove.svg",
+      "bytes": 1399,
+      "sha256": "55381f8b65e58d82e29530638070b65009105fddb342c2ae7261ada5101691ba",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "text-format.svg",
+      "bytes": 1092,
+      "sha256": "8992862af48d3ed87de9df36549488442f8766d3958d94bb7751792704c471ef",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "text-paragraph.svg",
+      "bytes": 973,
+      "sha256": "7f0f3f0f8508f779a3402d10c782da29c3f518334dd06e90a22a84ac7c90532b",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "thumbs-down-3.svg",
+      "bytes": 1813,
+      "sha256": "8bb9418c3d6f910afbb79960c2e59b959573992b5adc00db1d33c93eb6386e9b",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "thumbs-up-3.svg",
+      "bytes": 1770,
+      "sha256": "511abb89ad9d475a13aaf4b2af0e8982ea0788461b19f40c0e0a3d13978f900f",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "ticket-1.svg",
+      "bytes": 1049,
+      "sha256": "3a54a3527154e94e75f6c529b89cf726a0968b1ff88ecf2850dd69363f1eba68",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "tickets-3.svg",
+      "bytes": 1939,
+      "sha256": "b2b610e1c85d9f93b10e0c9432b28dea50fabc2d14913ea10a3357f50acda92a",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "tiktok-alt.svg",
+      "bytes": 1314,
+      "sha256": "de9824155260285d9ea32e395d090c8d054a101c0bdd5e9cb885ea1a9bdcb5f9",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "tiktok.svg",
+      "bytes": 1193,
+      "sha256": "b8f97236814f4e0ef1eb00c76e23b55791618d99db45c9ce458a6be7c450d350",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "tower-broadcast-1.svg",
+      "bytes": 1782,
+      "sha256": "af311f6ed70e13809e1514daaa913cc416efe0b52ec35bb98f3117ba80411618",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "toyota.svg",
+      "bytes": 4682,
+      "sha256": "21e1e7add32e2ef233c8b446c250e3b77a758b7413c17a4848039e78aafa5537",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "train-1.svg",
+      "bytes": 1065,
+      "sha256": "a040506357a1db8ccc880b2e004408dbc4adee6bacf3902f52eaa8837f574a96",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "train-3.svg",
+      "bytes": 1292,
+      "sha256": "f8e7e3b3792b4373c01c237425b1a1a4cfc8597e2dba145be2140bc9fa8283fb",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "trash-3.svg",
+      "bytes": 1455,
+      "sha256": "6afedece8316e6deeb77d9584dc21fc1c8bfd25688f7ac83a863200aa0417f07",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "tree-2.svg",
+      "bytes": 1049,
+      "sha256": "5e9fa58ec8298c797df8e79841329191e2117fad426f19b4bec61192e62778f5",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "trees-3.svg",
+      "bytes": 2131,
+      "sha256": "ed99a6bd7643a3fa81a714f9d4e2a390a727af3d46fb1ccb1b9acc37b7852555",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "trello.svg",
+      "bytes": 847,
+      "sha256": "76caf740c8da3e239d63474c52ca14f061204484f1971fa041da98873c10f1c7",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "trend-down-1.svg",
+      "bytes": 1005,
+      "sha256": "1b9827b51c349ea6c70dbcea83f8bbf13a1fbb455395187073ab439796cfdc03",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "trend-up-1.svg",
+      "bytes": 1005,
+      "sha256": "dab42fc2be1bb941da4ef3f7895eb24e48d69e41a39cf3710cbbcf78c7e1de77",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "trophy-1.svg",
+      "bytes": 989,
+      "sha256": "c44bf9e477b6f68252bab4dda11fd1096391978a1a5558e87c5a5aec39e23a0a",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "trowel-1.svg",
+      "bytes": 1235,
+      "sha256": "96f22f8606aa8a7d1412b779c5ed034e167a086488555a63f812414e55c7d05e",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "truck-delivery-1.svg",
+      "bytes": 1546,
+      "sha256": "b7c6aca75278f4e4ff686b7c297d59a8fe368d9d1fafc3f85d7256f5b70a8206",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "tumblr.svg",
+      "bytes": 812,
+      "sha256": "9901b16444b4a7c8afccce508203fb3ae9b1a75f670ad9113fc7a05bd77bbca2",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "turborepo.svg",
+      "bytes": 1098,
+      "sha256": "7089d8306387151f2c223620cce88b543ad45b58c9381008c95a80dbb7ef9531",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "twitch.svg",
+      "bytes": 428,
+      "sha256": "244b03c2c301ef3356732954a02b60394265a2e4dd02a58f25a2765c946c3946",
+      "tags": [
+        "path"
+      ]
+    },
+    {
+      "file": "twitter-old.svg",
+      "bytes": 1136,
+      "sha256": "927453a32f1627e42e2b28d9e9fcf62bb5bf917482343855ddae0ec6b5226184",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "typescript.svg",
+      "bytes": 2405,
+      "sha256": "03c808411cbe043bf0e905cdc24c0630db240b567bb5f99b226809afb92d8087",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "uber-symbol.svg",
+      "bytes": 753,
+      "sha256": "565cb79572ce2359fc3a49d1a9ff1d00ee8c0012cc099cb22caa8cac71651314",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "uber.svg",
+      "bytes": 1467,
+      "sha256": "42aff62c7ddde7762adfb010550058bb6d6c410fcd31971839bb916af77e39a6",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "ubuntu.svg",
+      "bytes": 1960,
+      "sha256": "26af3e1b7730ae85a2fef91b046f459e6e71bda1b731f7ab2d3ee9136c8c670f",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "underline.svg",
+      "bytes": 584,
+      "sha256": "6c6787c91895304c489f51baf35169e9ed318ef22d4405f6d3ee4ab6f3160641",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "unlink-2-angular-eft.svg",
+      "bytes": 2647,
+      "sha256": "bcfbc1101eb54d2a195f7b4d3fd7c1e2aac055069e869a0f42e2d76cc4f3bd11",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "unlocked-2.svg",
+      "bytes": 1087,
+      "sha256": "d5b5378695ac4eaf5c49432bb34267f1daf5b449aa6e55c69fc74d239a7de16c",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "unsplash.svg",
+      "bytes": 261,
+      "sha256": "f5e4b0501303f7c36231da9569ecf8808dcece33d2b0192a2a48cbd4f33e3076",
+      "tags": [
+        "path"
+      ]
+    },
+    {
+      "file": "upload-1.svg",
+      "bytes": 1005,
+      "sha256": "c5a2cc70e1c2b36a060009dac764f0d9c3de487be96bdf25f545ce744ab01685",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "upload-circle-1.svg",
+      "bytes": 1049,
+      "sha256": "56529819e203c516cde7377855ce3629499941b200d9d6a6bf4916d87e531aa5",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "user-4.svg",
+      "bytes": 1182,
+      "sha256": "f75aef2e3d5e14dad32d073cc3f1a4403be193c643abefc55d0a37c5d6a2c939",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "user-multiple-4.svg",
+      "bytes": 3832,
+      "sha256": "fe5aa6ca9174beed0054322a4814b626c83988351bd2414ac52a79509c99ddd5",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "vector-nodes-6.svg",
+      "bytes": 2157,
+      "sha256": "f05405d0835e038d736c0f8be7baf8198bd2fd37957dfde20a28ec594f99ed4d",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "vector-nodes-7.svg",
+      "bytes": 1164,
+      "sha256": "f1204ae688ab498e150aee1eec7b69f733997a8c1dd0accb7fcb2f10bfd8fdcd",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "vercel.svg",
+      "bytes": 207,
+      "sha256": "aff8131ae9cf0db60ac737c678a14b6db8290cd291d3a2d8dc2e261d8bfb509b",
+      "tags": [
+        "path",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "vimeo.svg",
+      "bytes": 963,
+      "sha256": "11521ca54e85acaeba2eb592ead2a75445c1a89bb2403aabb89d212e78c9f0d3",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "visa.svg",
+      "bytes": 1182,
+      "sha256": "c80e0a082389be87b66054c8426fa3bf498b237339334d6948a412267171d65b",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "vite.svg",
+      "bytes": 1695,
+      "sha256": "d042ea26edf82f68a9a70a6a986c171c1104a42e6764be057789571fad732540",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "vk.svg",
+      "bytes": 1443,
+      "sha256": "480eedc8c9841d04f6c2f7166566cd5aa2a931fb0ab3467837fa5643ebe8368f",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "vmware.svg",
+      "bytes": 1165,
+      "sha256": "b52a55e0418debc9c59bc141fd97497314280e7cf7b789ec39f70bd1fcfb2d40",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "volkswagen.svg",
+      "bytes": 1418,
+      "sha256": "d50bfec69f70f08116c319c17b76640526303e2a71c11b69d9ce2b3f4597a3ff",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "volume-1.svg",
+      "bytes": 1415,
+      "sha256": "fc7f7c216956cfe35a7417f0962e6fa0248cdfb8df56790ffa6ec2d35c0f0a59",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "volume-high.svg",
+      "bytes": 1746,
+      "sha256": "007c1b538a6a9d761b80b464dfa98daccb22b6674b095c7b2d3669765c4a1ef4",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "volume-low.svg",
+      "bytes": 1087,
+      "sha256": "2ba1be68a734ecd74680b17ef17e7e7f1ca95596084171ee0088cc1a8ef6f4d3",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "volume-mute.svg",
+      "bytes": 1585,
+      "sha256": "98111d4436c7761769f6fb970aef002d97f280ad99bbc4324f96c2d9988164ea",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "volume-off.svg",
+      "bytes": 754,
+      "sha256": "f650c3ec45017c74d23e8fee935a4138b82242c55bc6adf69ae65e592851c6d4",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "vs-code.svg",
+      "bytes": 1778,
+      "sha256": "d701959c98b2fcfe785f38171c20bda8a42d78202cb55ac8094e89653c4152c7",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "vuejs.svg",
+      "bytes": 412,
+      "sha256": "6559d43ad1b2e62cb7c03adf077ef2482b4000e1a481fb1f9a80ab9af733578b",
+      "tags": [
+        "path"
+      ]
+    },
+    {
+      "file": "wallet-1.svg",
+      "bytes": 570,
+      "sha256": "dc49e3d8c615420cd82d4d1f8311a90557d121296131be78beeb254b4db73162",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "watch-beat-1.svg",
+      "bytes": 1770,
+      "sha256": "11b9406ea0aade0735fc4f8b92dfd37bc6103a30929df25b4fe8286ac1f45c65",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "water-drop-1.svg",
+      "bytes": 1448,
+      "sha256": "e3aa3ffaabd4b9903204a96f0fc450f0ae9028986df9e6f2175f9bdbb5ff47aa",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "webflow.svg",
+      "bytes": 415,
+      "sha256": "9aa2cd45ffb110a6a401528c36df4f12edc7cb4a566383f0ae104c81ed69535d",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "webhooks.svg",
+      "bytes": 2635,
+      "sha256": "e4376f8a09f9b0eca1960105e1c261ab12920d9d3f1ee8ad7370c199ecf64e97",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "wechat.svg",
+      "bytes": 2387,
+      "sha256": "5f4233df75dc246edd8068765edcd43ef6651af9cf5db64375912bf15a690b43",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "weight-machine-1.svg",
+      "bytes": 1274,
+      "sha256": "8c87a44741ca37627ef490716dd8bbd8ef7f11e225e7327a991f976fcf504a86",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "whatsapp.svg",
+      "bytes": 1846,
+      "sha256": "ea1e66a53656884a2ebd8d9dcd996b3c5e984f058cf834be94f5c96a149a5669",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "wheelbarrow-empty.svg",
+      "bytes": 1289,
+      "sha256": "483a83d88a6e5c90ba68454608295db6565e7eafbdedf2a1505b4c91e125e016",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "wheelchair-1.svg",
+      "bytes": 1368,
+      "sha256": "dd6c51053436fe81cac330b2107e5bdf16782822bbde194a4ab133772aafeb22",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "windows.svg",
+      "bytes": 908,
+      "sha256": "7db3f2ab5bfb6172baf6fdb7b0c73b801dd973f27153852e59be0bae97308e5a",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "wise.svg",
+      "bytes": 296,
+      "sha256": "2dce3ad7fac14a44ef9f7102852d4cdd4a07111eafccdbb9f289dee70fe9f170",
+      "tags": [
+        "path"
+      ]
+    },
+    {
+      "file": "wordpress.svg",
+      "bytes": 1313,
+      "sha256": "d428cd0f8ec12ad86cb638b8730be3780ebad99e4e34f3a0a819e401878d4624",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "www-cursor.svg",
+      "bytes": 3846,
+      "sha256": "42aabfbb3f9f911fc20e0a29fe188844538abfb82ea690a0fe1a56617026a4cb",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "www.svg",
+      "bytes": 3398,
+      "sha256": "d28ce998c5d51c0e01863602c513096cae37b8541d9c9fa8e6e51d2dfe5f6f14",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "x.svg",
+      "bytes": 360,
+      "sha256": "0c64daa72b476a388cb51bea4ed8eca175f77282bc1b2c6507841a0554d0cae1",
+      "tags": [
+        "path"
+      ]
+    },
+    {
+      "file": "xampp.svg",
+      "bytes": 4535,
+      "sha256": "1f7224f1311f3fe284974b2248c9cf2b3326f643bcf0981f373746b4b31f93e6",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "xbox.svg",
+      "bytes": 1979,
+      "sha256": "54816446d85fe2568c9e68455db217712aec6574ee80a0b58e382b1b91342a54",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "xmark-circle.svg",
+      "bytes": 964,
+      "sha256": "fbba7372cc7e6a70971264028526cf18731ec26eb78b347b37f3378d024ca01a",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "xmark.svg",
+      "bytes": 654,
+      "sha256": "5214a452519dfc256bc150f0c91b03ca519754bd03ad198cd0e757a32489c807",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "xrp.svg",
+      "bytes": 2133,
+      "sha256": "2b5d2dfc0a9e85ad4d3775c2603b626fdbcb6a97374215e9386e0d2e2761ca96",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "yahoo.svg",
+      "bytes": 2150,
+      "sha256": "5d731eeaee8b3c523416e757819a1ec82342ecbb2b06a1eae97521aeeecbb926",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "yarn.svg",
+      "bytes": 6077,
+      "sha256": "6363067ee74ff0f8af790fd7253945381985a18a4fd94c3c7b3dd3c62354d5cd",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "ycombinator.svg",
+      "bytes": 323,
+      "sha256": "e4e80e83d1455e4b2a092051b9588a72233f04d1b5ed1ec935ad0e1caa60c7a7",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "yen.svg",
+      "bytes": 967,
+      "sha256": "1983378f1563386d390024f4d8cf1387991a13a2adabd7e109e058e875573c52",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "youtube-kids.svg",
+      "bytes": 1744,
+      "sha256": "6d5f628711e7962cd06b5a1b68152abc78f472b04b2eae7e18b7278802bd76e9",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "youtube-music.svg",
+      "bytes": 1431,
+      "sha256": "dd3c3fdef5187e9a3abb175114b402854c00fc8c9b9b1b91d14bd885aeaa342b",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "youtube.svg",
+      "bytes": 580,
+      "sha256": "fb166dea448732cf054ea404bc440a4816a17c3839a695f4bb3ce064c2dd0ba2",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "zapier.svg",
+      "bytes": 1490,
+      "sha256": "da283ac56d409071bafce0909b568d6ae1a505e0b216b0a11d4819ae2dc23805",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    },
+    {
+      "file": "zero-size.svg",
+      "bytes": 3106,
+      "sha256": "1b5ca7adef1398657bc8b72a75ac28ed71dc4a3a9ab81c4a97b9f1f73861ef8d",
+      "tags": [
+        "path",
+        "bezier",
+        "fill-rule"
+      ]
+    },
+    {
+      "file": "zoom.svg",
+      "bytes": 969,
+      "sha256": "654fa734527d71c20550d9b545d4d15e27870e4891e1c382de2b980a6ef97a6a",
+      "tags": [
+        "path",
+        "bezier"
+      ]
+    }
+  ]
+}

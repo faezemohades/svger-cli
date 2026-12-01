@@ -11,8 +11,7 @@ import { performanceEngine as defaultPerformanceEngine } from '../core/performan
 import { frameworkTemplateEngine as defaultFrameworkTemplateEngine } from '../core/framework-templates.js';
 import { OptimizerPipeline } from '../optimizers/optimizer-pipeline.js';
 import { OptLevel, getDefaultOptConfig } from '../optimizers/types.js';
-import { basicCleaningStage } from '../optimizers/basic-cleaner.js';
-import { numericStage } from '../optimizers/advanced-stages.js';
+import { createProductionOptimizer } from '../optimizers/production-optimizer.js';
 import { transformSVGAttributeValues } from '../optimizers/xml-attribute-transform.js';
 import { readSVGInputFile } from '../security/input-safety.js';
 import { getPluginManager } from '../core/enhanced-plugin-manager.js';
@@ -91,18 +90,8 @@ export class SVGProcessor {
   }
 
   private createOptimizer(level: OptLevel): OptimizerPipeline {
-    const optimizer = new OptimizerPipeline(getDefaultOptConfig(level));
-    if (level !== OptLevel.NONE) {
-      optimizer.registerStage('basic-cleaning', basicCleaningStage);
-    }
-    if (
-      level === OptLevel.BALANCED ||
-      level === OptLevel.AGGRESSIVE ||
-      level === OptLevel.MAXIMUM
-    ) {
-      optimizer.registerStage('numeric', numericStage);
-    }
-    return optimizer;
+    // Single authoritative wiring shared with the benchmark harness (A3).
+    return createProductionOptimizer(level);
   }
 
   /**

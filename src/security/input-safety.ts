@@ -29,6 +29,10 @@ export interface AdmittedSVGAttribute {
   readonly name: AdmittedSVGName;
   readonly value: string;
   readonly sourceSpan: AdmittedSVGSourceSpan;
+  /** Span of the raw value between quotes (exclusive), enabling in-place edits. */
+  readonly valueSpan?: AdmittedSVGSourceSpan;
+  /** Quote delimiter of the raw value (`"` or `'`). */
+  readonly valueQuote?: '"' | "'";
 }
 export interface AdmittedSVGTextNode {
   readonly kind: 'text' | 'cdata' | 'comment';
