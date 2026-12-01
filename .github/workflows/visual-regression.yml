@@ -79,6 +79,29 @@ jobs:
           echo "Review the uploaded artifacts for detailed diff images."
           exit 1
 
+      # ED-SVGER-2026-03 PR-F: independent, real-renderer, corpus-wide visual
+      # qualification of the safe-path (Euclidean) gate. This suite FAILS
+      # CLOSED: if the rasterizer is missing it prints SKIP and exits non-zero,
+      # so a skipped run can never masquerade as a pass. report-validation-
+      # outcome.mjs also treats a SKIP as a failure.
+      - name: Run optimizer visual qualification (all 606 fixtures + adversarial)
+        id: visual-qualification
+        shell: bash
+        run: |
+          set +e
+          node tests/optimizer/visual-qualification.test.mjs 2>&1 | tee "$RUNNER_TEMP/visual-qualification.log"
+          echo "suite_status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Require explicit PASS from the optimizer visual qualification suite
+        run: node scripts/report-validation-outcome.mjs "$RUNNER_TEMP/visual-qualification.log" "optimizer visual qualification"
+
+      - name: Fail if the optimizer visual qualification suite exited non-zero
+        if: steps.visual-qualification.outputs.suite_status != '0'
+        run: |
+          echo "optimizer visual qualification exited with status ${{ steps.visual-qualification.outputs.suite_status }}"
+          exit 1
+
       - name: Upload visual diff artifacts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
