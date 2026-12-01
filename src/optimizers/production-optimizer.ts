@@ -11,8 +11,8 @@
  *   none        → (no stages)
  *   basic       → basic-cleaning
  *   balanced    → basic-cleaning, numeric
- *   aggressive  → basic-cleaning, numeric, safe-path(round→2, equivalence-gated)
- *   maximum     → basic-cleaning, numeric, safe-path(round→1, equivalence-gated)
+ *   aggressive  → basic-cleaning, numeric, safe-path(round→2), attribute-cleanup
+ *   maximum     → basic-cleaning, numeric, safe-path(round→1), attribute-cleanup
  *
  * The `safe-path` stage is geometry-safe: it edits `<path d>` in place via
  * admitted source spans (never the lossy tree parser/serializer) and applies a
@@ -20,6 +20,13 @@
  * gated to `aggressive`/`maximum` because the sealed `balanced`
  * semantic-preservation baseline requires the admitted `d` bytes to be
  * preserved verbatim (see docs/optimizer/PATH-OPTIMIZATION.md).
+ *
+ * The `attribute-cleanup` stage (PR-E) is semantic-safe: it likewise edits the
+ * admitted source in place, shortening hex colours and removing only provably
+ * redundant default presentation attributes (guarded by local/ancestor/style
+ * checks) and collapsing empty groups. It is gated to `aggressive`/`maximum`
+ * for the same `balanced` byte-preservation reason (see
+ * docs/optimizer/ATTRIBUTE-CLEANUP.md).
  */
 
 import { OptimizerPipeline } from './optimizer-pipeline.js';
@@ -27,6 +34,7 @@ import { OptLevel, getDefaultOptConfig } from './types.js';
 import { basicCleaningStage } from './basic-cleaner.js';
 import { numericStage } from './advanced-stages.js';
 import { optimizePathsInSVG } from './safe-path-stage.js';
+import { cleanupAttributesInSVG } from './attribute-cleanup-stage.js';
 
 /**
  * Populate `optimizer` with the standard production stages for `level`.
@@ -55,6 +63,15 @@ export function registerStandardStages(
         tolerance: 0.5 * Math.pow(10, -precision) + 1e-9,
       }).svg;
     });
+    optimizer.registerStage(
+      'attribute-cleanup',
+      svg =>
+        cleanupAttributesInSVG(svg, {
+          shortenColors: true,
+          removeDefaultAttributes: true,
+          collapseEmptyGroups: true,
+        }).svg
+    );
   }
   return optimizer;
 }
