@@ -57,10 +57,16 @@ export function registerStandardStages(
   if (level === OptLevel.AGGRESSIVE || level === OptLevel.MAXIMUM) {
     optimizer.registerStage('safe-path', svg => {
       const precision = level === OptLevel.AGGRESSIVE ? 2 : 1;
+      // The equivalence gate compares points by Euclidean distance with a
+      // geometric budget of two coordinate-rounding steps (`2 * roundingEps`).
+      // This admits a correctly-rounded point (worst case `sqrt(2)*roundingEps`
+      // Euclidean) and an implied closing edge whose two endpoints each rounded
+      // one step apart — while still bounding every point to `2*roundingEps`.
+      const roundingEps = 0.5 * Math.pow(10, -precision);
       return optimizePathsInSVG(svg, {
         preservePrecision: false,
         precision,
-        tolerance: 0.5 * Math.pow(10, -precision) + 1e-9,
+        tolerance: 2 * roundingEps + 1e-9,
       }).svg;
     });
     optimizer.registerStage(
