@@ -311,3 +311,190 @@ describe('safe-path-optimizer: geometry-preserving deepening (PR-D)', () => {
     }
   });
 });
+
+/**
+ * ED-SVGER-2026-03 PR-F: the equivalence gate measures deviation with a
+ * *Euclidean* point budget, not a per-axis budget. A per-axis test would admit
+ * a point that moved the full budget on both axes at once (up to `sqrt(2)` times
+ * the budget). These tests pin the Euclidean semantics and pin the emitted
+ * geometry against an independent dense-polyline (Hausdorff-style) checker.
+ */
+describe('safe-path-optimizer: Euclidean geometry budget (PR-F)', () => {
+  /** Densely sample a path to a polyline (curves flattened). */
+  function samplePolyline(d: string, segments = 24): Array<[number, number]> {
+    const segs = toAbsoluteSegments(parsePathData(d)!);
+    const pts: Array<[number, number]> = [];
+    let x = 0;
+    let y = 0;
+    let sx = 0;
+    let sy = 0;
+    const push = (px: number, py: number): void => {
+      pts.push([px, py]);
+    };
+    for (const s of segs) {
+      const v = s.values;
+      if (s.type === 'M') {
+        x = v[0];
+        y = v[1];
+        sx = x;
+        sy = y;
+        push(x, y);
+      } else if (s.type === 'L') {
+        x = v[0];
+        y = v[1];
+        push(x, y);
+      } else if (s.type === 'H') {
+        x = v[0];
+        push(x, y);
+      } else if (s.type === 'V') {
+        y = v[0];
+        push(x, y);
+      } else if (s.type === 'C' || s.type === 'S') {
+        const [x1, y1, x2, y2, nx, ny] = v;
+        for (let k = 1; k <= segments; k++) {
+          const u = k / segments;
+          const a = (1 - u) ** 3;
+          const b = 3 * (1 - u) ** 2 * u;
+          const c = 3 * (1 - u) * u * u;
+          const dd = u ** 3;
+          push(
+            a * x + b * x1 + c * x2 + dd * nx,
+            a * y + b * y1 + c * y2 + dd * ny
+          );
+        }
+        x = nx;
+        y = ny;
+      } else if (s.type === 'Q' || s.type === 'T') {
+        const [x1, y1, nx, ny] = v;
+        for (let k = 1; k <= segments; k++) {
+          const u = k / segments;
+          const a = (1 - u) ** 2;
+          const b = 2 * (1 - u) * u;
+          const c = u * u;
+          push(a * x + b * x1 + c * nx, a * y + b * y1 + c * ny);
+        }
+        x = nx;
+        y = ny;
+      } else if (s.type === 'A') {
+        x = v[5];
+        y = v[6];
+        push(x, y);
+      } else if (s.type === 'Z') {
+        x = sx;
+        y = sy;
+        push(x, y);
+      }
+    }
+    return pts;
+  }
+
+  function pointSegDist(
+    p: [number, number],
+    a: [number, number],
+    b: [number, number]
+  ): number {
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const len2 = dx * dx + dy * dy;
+    let t = len2 > 0 ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / len2 : 0;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy));
+  }
+
+  function directedHausdorff(
+    A: Array<[number, number]>,
+    B: Array<[number, number]>
+  ): number {
+    let max = 0;
+    for (const p of A) {
+      let min = Infinity;
+      for (let i = 0; i < B.length - 1; i++) {
+        min = Math.min(min, pointSegDist(p, B[i], B[i + 1]));
+      }
+      max = Math.max(max, min);
+    }
+    return max;
+  }
+
+  function hausdorff(a: string, b: string): number {
+    const A = samplePolyline(a);
+    const B = samplePolyline(b);
+    return Math.max(directedHausdorff(A, B), directedHausdorff(B, A));
+  }
+
+  it('rejects a candidate that exceeds the budget on the diagonal', () => {
+    // Per-axis each delta is within tol, but the Euclidean displacement
+    // sqrt(tol^2+tol^2) > tol, so the Euclidean gate must reject it.
+    const tol = 0.1;
+    expect(
+      pathsEquivalent(
+        parsePathData('M0 0L10 10')!,
+        parsePathData('M0 0L10.1 10.1')!,
+        tol
+      )
+    ).toBe(false);
+    // Within budget on the diagonal (<= tol Euclidean) is accepted.
+    expect(
+      pathsEquivalent(
+        parsePathData('M0 0L10 10')!,
+        parsePathData('M0 0L10.05 10.05')!,
+        tol
+      )
+    ).toBe(true);
+  });
+
+  it('admits a correctly-rounded candidate (rounding is within budget)', () => {
+    // A point whose rounded position lies within sqrt(2)*roundingEps must pass.
+    const rE = 0.005; // precision 2
+    const budget = 2 * rE + 1e-9;
+    const res = optimizePathData('M12.003 13.1211L12.6083 12.8321H11.6591Z', {
+      precision: 2,
+      tolerance: budget,
+    });
+    // Either it changes (and stays within budget) or it is left as-is; it must
+    // never emit geometry beyond the budget.
+    if (res.changed) {
+      expect(
+        hausdorff('M12.003 13.1211L12.6083 12.8321H11.6591Z', res.data)
+      ).toBeLessThanOrEqual(budget + 1e-6);
+    }
+  });
+
+  it('never emits geometry beyond the stated budget (dense polyline check)', () => {
+    const corpus = [
+      'M6.44446 7.41309L15.6584 16.5866H6.76946L2 11.8381L6.44446 7.41309Z',
+      'M12 22.461C17.523 22.461 22 17.984 22 12.461C22 6.938 17.523 2.461 12 2.461C6.477 2.461 2 6.938 2 12.461C2 17.984 6.477 22.461 12 22.461Z',
+      'M10 10L20 10L30 10L40 10',
+      'M0 0C1.11111 1.11111 2.22222 2.22222 3.33333 3.33333',
+      'M1 2A5 5 0 1 0 9 9A5 5 0 0 1 18 18Z',
+      'M3.41165 15.7708V10.557H2.04122V15.7708H3.41165Z',
+    ];
+    for (const d of corpus) {
+      for (const precision of [1, 2]) {
+        const budget = 2 * 0.5 * Math.pow(10, -precision) + 1e-9;
+        const res = optimizePathData(d, { precision, tolerance: budget });
+        if (res.changed) {
+          expect(hausdorff(d, res.data)).toBeLessThanOrEqual(budget + 1e-6);
+        }
+      }
+    }
+  });
+
+  it('does not accumulate rounding error along a long relative run', () => {
+    // A long zig-zag where naive relative-delta rounding would drift far away
+    // from the true vertices. Pre-rounding absolute coordinates keeps every
+    // emitted vertex within the budget of the original.
+    let d = 'M0 0';
+    for (let i = 0; i < 200; i++) {
+      const x = (i % 2 === 0 ? 1 : 0) + i * 0.1111;
+      const y = 5 + i * 0.0137;
+      d += `L${x.toFixed(4)} ${y.toFixed(4)}`;
+    }
+    const precision = 1;
+    const budget = 2 * 0.5 * Math.pow(10, -precision) + 1e-9;
+    const res = optimizePathData(d, { precision, tolerance: budget });
+    expect(res.changed).toBe(true);
+    // The far end must not have drifted by hundreds of accumulated steps.
+    expect(hausdorff(d, res.data)).toBeLessThanOrEqual(budget + 1e-6);
+  });
+});

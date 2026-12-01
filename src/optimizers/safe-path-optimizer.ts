@@ -594,21 +594,44 @@ interface ResolvedOp {
   kind: 'M' | 'LINE' | 'CUBIC' | 'QUAD' | 'ARC' | 'CLOSE';
   /** Absolute coordinates that define this operation (arc flags kept separate). */
   points: number[];
+  /**
+   * For `LINE` only: the absolute pen position the segment starts from (its
+   * `points` is the endpoint). Used by the equivalence alignment to decide
+   * whether a line is a sub-tolerance no-op that may be skipped.
+   */
+  from?: [number, number];
+  /**
+   * For `LINE` only: the subpath start the op belongs to. Used by the
+   * alignment to recognise an *implied-close* line — a straight segment
+   * immediately followed by a `CLOSE` that ends (within tolerance) at the
+   * subpath start — which `Z` redraws and which is therefore redundant even
+   * when the segment itself is long.
+   */
+  sub?: [number, number];
   /** For arcs only: the exact (non-rounded) large-arc / sweep flags. */
   arcFlags?: [number, number];
 }
 
 /**
  * Resolve a parsed path to a sequence of `ResolvedOp`s, dropping no-op
- * (zero-length) straight segments. The result represents *what is drawn*, not
- * *how it is spelled*. Two `d` strings that render the same picture produce
- * equal `ResolvedOp` sequences up to float tolerance, regardless of whether a
- * straight line was an `L`, an `H`, a `V`, a relative/absolute variant, or was
- * split into several collinear pieces (those still differ in count, but each
- * piece is an independent LINE and the walk tolerates that — see
- * `pathsEquivalent`).
+ * (zero-length) straight segments and an implied closing line. The result
+ * represents *what is drawn*, not *how it is spelled*. Two `d` strings that
+ * render the same picture produce equal `ResolvedOp` sequences, regardless of
+ * whether a straight line was an `L`, an `H`, a `V`, a relative/absolute
+ * variant, or was split into several collinear pieces.
+ *
+ * Drop decisions use `tolerance` so that a segment that moves the pen by no
+ * more than the allowed geometric error is treated as a no-op. This is safe
+ * (dropping such a segment changes the drawing by ≤ `tolerance`, which the gate
+ * already permits) and, because *both* sides are resolved with the *same*
+ * tolerance, it is deterministic and monotonic: a larger tolerance only ever
+ * makes more segments droppable, never fewer.
+ *
+ * Dropping remains best-effort: any residual op-count differences caused by a
+ * sub-tolerance segment surviving on one side but not the other are reconciled
+ * by the tolerance-aware alignment in `resolvedOpsEquivalent`.
  */
-function resolveOps(segments: AbsSegment[], tolerance = 0): ResolvedOp[] {
+function resolveOps(segments: AbsSegment[], tolerance: number): ResolvedOp[] {
   const ops: ResolvedOp[] = [];
   let x = 0;
   let y = 0;
@@ -630,20 +653,37 @@ function resolveOps(segments: AbsSegment[], tolerance = 0): ResolvedOp[] {
         const nx = v[0];
         const ny = v[1];
         if (!(near(nx, x) && near(ny, y)))
-          ops.push({ kind: 'LINE', points: [nx, ny] });
+          ops.push({
+            kind: 'LINE',
+            points: [nx, ny],
+            from: [x, y],
+            sub: [subX, subY],
+          });
         x = nx;
         y = ny;
         break;
       }
       case 'H': {
         const nx = v[0];
-        if (!near(nx, x)) ops.push({ kind: 'LINE', points: [nx, y] });
+        if (!near(nx, x))
+          ops.push({
+            kind: 'LINE',
+            points: [nx, y],
+            from: [x, y],
+            sub: [subX, subY],
+          });
         x = nx;
         break;
       }
       case 'V': {
         const ny = v[0];
-        if (!near(ny, y)) ops.push({ kind: 'LINE', points: [x, ny] });
+        if (!near(ny, y))
+          ops.push({
+            kind: 'LINE',
+            points: [x, ny],
+            from: [x, y],
+            sub: [subX, subY],
+          });
         y = ny;
         break;
       }
@@ -761,7 +801,12 @@ function coalesceLines(ops: ResolvedOp[], tolerance: number): ResolvedOp[] {
         j++;
       }
     }
-    out.push({ kind: 'LINE', points: [endX, endY] });
+    out.push({
+      kind: 'LINE',
+      points: [endX, endY],
+      from: [startX, startY],
+      sub: op.sub,
+    });
     penX = endX;
     penY = endY;
     i = j - 1;
@@ -791,9 +836,12 @@ export function pathsEquivalent(
   tolerance: number
 ): boolean {
   // Both sides are resolved with the SAME tolerance (so zero-length / implied-
-  // close decisions are made identically regardless of rounding) and then
-  // coalesced identically. This makes the check robust to representation-only
-  // differences (L↔H↔V, split collinear runs, spelled-out closing lines).
+  // close decisions are made identically and monotonic w.r.t. tolerance) and
+  // then coalesced identically. Representation-only differences (L↔H↔V, split
+  // collinear runs, spelled-out closing lines) vanish; any residual sub-
+  // tolerance op-count skew is reconciled by the tolerant alignment. The
+  // caller-supplied `tolerance` is the full allowed deviation, so that is also
+  // the comparison allowance.
   const oa = coalesceLines(
     resolveOps(toAbsoluteSegments(a), tolerance),
     tolerance
@@ -802,35 +850,390 @@ export function pathsEquivalent(
     resolveOps(toAbsoluteSegments(b), tolerance),
     tolerance
   );
-  return resolvedOpsEquivalent(oa, ob, tolerance);
+  return resolvedOpsEquivalent(oa, ob, tolerance, tolerance);
 }
 
 /**
- * Compare two resolved-then-coalesced op sequences for geometric equivalence.
- * Inputs must already be coalesced with `tolerance`; this just walks them.
+ * Determine whether two coalesced op sequences are geometrically equivalent
+ * within `tolerance` user units.
+ *
+ * The two sequences are aligned with a bounded look-ahead so that a straight
+ * `LINE` op that is a *no-op within tolerance* may be skipped on either side,
+ * and an *implied-close* `LINE` (immediately before a `CLOSE`, landing on the
+ * subpath start within tolerance) may likewise be skipped because `Z` redraws
+ * it. This is what makes the gate robust when a straight segment of
+ * sub-tolerance length exists on one side but was eliminated (by rounding to
+ * ~0 or by coalescing) on the other: the pictures still match, because the
+ * missing line draws nothing beyond `tolerance`. It is also what keeps the
+ * check *monotonic*: increasing `tolerance` only ever makes more lines
+ * skippable and more coordinates acceptable, never fewer.
+ *
+ * Non-`LINE` ops must match one-to-one (kind, arity, points within tolerance,
+ * exact arc flags).
  */
 function resolvedOpsEquivalent(
   oa: ResolvedOp[],
   ob: ResolvedOp[],
-  tolerance: number
+  tolerance: number,
+  _alignEps: number = tolerance
 ): boolean {
-  if (oa.length !== ob.length) return false;
-  for (let i = 0; i < oa.length; i++) {
-    const x = oa[i];
-    const y = ob[i];
-    if (x.kind !== y.kind) return false;
-    if (x.points.length !== y.points.length) return false;
-    for (let k = 0; k < x.points.length; k++) {
-      if (Math.abs(x.points[k] - y.points[k]) > tolerance) return false;
-    }
-    if (x.kind === 'ARC') {
-      // Arc flags are exact, never rounded.
-      if (
-        x.arcFlags![0] !== y.arcFlags![0] ||
-        x.arcFlags![1] !== y.arcFlags![1]
-      ) {
-        return false;
+  // Coordinate comparisons use **Euclidean** point distance bounded by the
+  // geometric budget `tolerance` (= two coordinate-rounding steps). A correctly
+  // rounded candidate point moves by at most `sqrt(2)·roundingEps` Euclidean
+  // (`<= 2·roundingEps`), and an implied closing edge may span up to
+  // `2·roundingEps` between two independently-rounded endpoints, so both are
+  // admitted — while no single point can exceed the budget. Because the bound is
+  // now Euclidean (see `opsMatch`), no extra "alignment" slack is needed or
+  // safe: adding it would let drawings stray beyond the stated tolerance. The
+  // historical `alignEps` argument is therefore retained only for signature
+  // compatibility and is intentionally ignored.
+  void _alignEps;
+  const matchEps = tolerance + 1e-9;
+  return alignOps(oa, 0, ob, 0, matchEps, tolerance) === ob.length;
+}
+
+/**
+ * Does an op draw nothing beyond what an `eps`-maximum-gap alignment permits
+ * (i.e. may it be skipped on its side)?
+ *
+ * An op is skippable when:
+ *   - it is a `LINE` whose pen travel is ≤ `eps` (a true no-op), OR
+ *   - it is a `LINE` immediately followed by a `CLOSE` whose endpoint is within
+ *     `eps` of that subpath's start — the `Z` redraws this closing line, so it
+ *     is redundant no matter how long the segment is, OR
+ *   - it is a curve (`CUBIC`/`QUAD`) whose every point collapses into an
+ *     `eps`-sized ball (e.g. after rounding a tiny curve to a single point).
+ *
+ * `next` is the op that follows this one in the same sequence (or `null` at the
+ * end), needed for the implied-close test.
+ */
+function isSkippableOp(
+  op: ResolvedOp,
+  next: ResolvedOp | null,
+  eps: number
+): boolean {
+  switch (op.kind) {
+    case 'LINE': {
+      if (!op.from) return false;
+      // Implied-close line: Z redraws the closing edge, so a LINE directly
+      // before a CLOSE that lands (within eps) on the subpath start is
+      // redundant even though the segment may be long.
+      if (next && next.kind === 'CLOSE' && op.sub) {
+        const cdx = op.points[0] - op.sub[0];
+        const cdy = op.points[1] - op.sub[1];
+        if (Math.hypot(cdx, cdy) <= eps) return true;
       }
+      const dx = op.points[0] - op.from[0];
+      const dy = op.points[1] - op.from[1];
+      return Math.hypot(dx, dy) <= eps;
+    }
+    case 'CUBIC':
+    case 'QUAD': {
+      // A curve whose control points and endpoint all collapse into one
+      // eps-sized ball draws a sub-tolerance curve (e.g. after rounding every
+      // coordinate of a tiny curve to the same value). It is a visual no-op.
+      const pts = op.points;
+      let minX = Infinity;
+      let maxX = -Infinity;
+      let minY = Infinity;
+      let maxY = -Infinity;
+      for (let k = 0; k < pts.length; k += 2) {
+        if (pts[k] < minX) minX = pts[k];
+        if (pts[k] > maxX) maxX = pts[k];
+        if (pts[k + 1] < minY) minY = pts[k + 1];
+        if (pts[k + 1] > maxY) maxY = pts[k + 1];
+      }
+      return Math.hypot(maxX - minX, maxY - minY) <= eps;
+    }
+    default:
+      return false;
+  }
+}
+
+/**
+ * Alignment walker. Returns the index into `b` reached when `a` is fully
+ * consumed via a valid alignment, or `-1` if no alignment exists. `ia`/`ib` are
+ * the current indices into `a`/`b`.
+ *
+ * Two kinds of skips are permitted, both provably within `eps`:
+ *   - an op that is a *no-op / implied-close* (`isSkippableOp`), skipped on
+ *     whichever side has it, and
+ *   - a bounded run of up to `MAX_SKIP_RUN` consecutive ops on one side that is
+ *     *near-collinear* with its own chord and only then realigns
+ *     (`skipRunReconciles`). This reconciles structural reshaping introduced by
+ *     rounding: e.g. the reference keeps two near-collinear straight pieces of
+ *     a run that the candidate coalesced into one line. Dropping the run changes
+ *     the drawn shape by at most `eps` because every skipped point lies within
+ *     `eps` of the chord, and the op after the run matches its counterpart.
+ *
+ * The search is memoised on `(ia, ib)` so it stays polynomial even on
+ * adversarial inputs; the bounded skip-run length keeps the branching factor
+ * small.
+ */
+const MAX_SKIP_RUN = 2;
+
+function alignOps(
+  a: ResolvedOp[],
+  ia: number,
+  b: ResolvedOp[],
+  ib: number,
+  eps: number,
+  geomEps: number = eps
+): number {
+  const stride = b.length + 1;
+  const seen = new Set<number>();
+  const stack: Array<[number, number]> = [[ia, ib]];
+  while (stack.length > 0) {
+    const [ca, cb] = stack.pop()!;
+    if (ca === a.length && cb === b.length) return cb;
+    const key = ca * stride + cb;
+    if (seen.has(key)) continue;
+    seen.add(key);
+
+    const opA = ca < a.length ? a[ca] : null;
+    const opB = cb < b.length ? b[cb] : null;
+    if (!opA && !opB) return cb;
+
+    // Direct match of the two current ops takes priority (pushed last so it is
+    // popped first).
+    if (opA && opB && opsMatch(opA, opB, eps)) {
+      stack.push([ca + 1, cb + 1]);
+    }
+    // A sub-tolerance straight LINE / collapsed curve may be skipped on a side.
+    // A skipped op must itself be a no-op within the *geometric* budget.
+    if (
+      opA &&
+      isSkippableOp(opA, ca + 1 < a.length ? a[ca + 1] : null, geomEps)
+    ) {
+      stack.push([ca + 1, cb]);
+    }
+    if (
+      opB &&
+      isSkippableOp(opB, cb + 1 < b.length ? b[cb + 1] : null, geomEps)
+    ) {
+      stack.push([ca, cb + 1]);
+    }
+    // A bounded run of near-collinear ops may be skipped on a side if doing so
+    // realigns the sequences within `eps`. The skipped run's geometry must lie
+    // within the *geometric* budget (`geomEps`) of the counterpart op it
+    // realigns to, so a skip can never inflate the accepted error.
+    for (let k = 1; k <= MAX_SKIP_RUN; k++) {
+      if (
+        opB &&
+        ca + k < a.length &&
+        opsMatch(a[ca + k], opB, eps) &&
+        skipRunReconciles(a, ca, k, opB, geomEps)
+      ) {
+        stack.push([ca + k + 1, cb + 1]);
+      }
+      if (
+        opA &&
+        cb + k < b.length &&
+        opsMatch(opA, b[cb + k], eps) &&
+        skipRunReconciles(b, cb, k, opA, geomEps)
+      ) {
+        stack.push([ca + 1, cb + k + 1]);
+      }
+    }
+  }
+  return -1;
+}
+
+/**
+ * Can the `k` ops of `ops` starting at `i` be dropped because the counterpart
+ * op `target` (which the run realigns to) already draws their geometry? This is
+ * true when every point of the skipped run lies within `eps` of the polyline
+ * traced by `target` (for a `LINE`: its single segment; for a curve: a dense
+ * sampling of it). Only then does dropping the run leave the rendered shape
+ * within `eps` of the original.
+ */
+function skipRunReconciles(
+  ops: ResolvedOp[],
+  i: number,
+  k: number,
+  target: ResolvedOp,
+  eps: number
+): boolean {
+  const first = ops[i];
+  if (!first || first.kind === 'CLOSE' || first.kind === 'M') return false;
+  const lastOp = ops[i + k - 1];
+  if (!lastOp || lastOp.kind === 'CLOSE' || lastOp.kind === 'M') return false;
+
+  const start = opStartPoint(first, ops, i);
+  const end = opEndPoint(lastOp);
+  if (!start || !end) return false;
+  // A zero-length run is a no-op handled by `isSkippableOp`; don't double-handle.
+  if (Math.hypot(end[0] - start[0], end[1] - start[1]) <= eps) return false;
+
+  // Sample the counterpart op into a short polyline.
+  const targetLine = sampleOpPolyline(target, start, end);
+  if (!targetLine) return false;
+
+  // Every point of every skipped op must be within `eps` of the target polyline.
+  for (let m = i; m < i + k; m++) {
+    const op = ops[m];
+    if (op.kind === 'CLOSE' || op.kind === 'M') return false;
+    const pts = op.points;
+    for (let p = 0; p < pts.length; p += 2) {
+      if (polylineDistance(pts[p], pts[p + 1], targetLine) > eps) return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Build a short polyline approximating `op`'s drawn geometry, anchored at the
+ * pen point `start` (its `from` when known). Used to measure how far a skipped
+ * run strays from the op that replaces it. Returns `null` for unsupported ops.
+ */
+function sampleOpPolyline(
+  op: ResolvedOp,
+  fallbackStart: [number, number],
+  fallbackEnd: [number, number]
+): Array<[number, number]> | null {
+  if (op.kind === 'LINE') {
+    const a = op.from ?? fallbackStart;
+    return [a, [op.points[0], op.points[1]]];
+  }
+  if (op.kind === 'CUBIC' || op.kind === 'QUAD') {
+    const start = op.from ?? fallbackStart;
+    // opStartPoint may not have `from` for curves; derive start from the
+    // caller-provided anchor when missing.
+    const p = op.points;
+    const out: Array<[number, number]> = [start];
+    const N = 16;
+    if (op.kind === 'CUBIC') {
+      const [x1, y1, x2, y2, x3, y3] = p;
+      for (let t = 1; t <= N; t++) {
+        const u = t / N;
+        const a = (1 - u) ** 3;
+        const b = 3 * (1 - u) ** 2 * u;
+        const c = 3 * (1 - u) * u * u;
+        const d = u ** 3;
+        out.push([
+          a * start[0] + b * x1 + c * x2 + d * x3,
+          a * start[1] + b * y1 + c * y2 + d * y3,
+        ]);
+      }
+    } else {
+      const [x1, y1, x3, y3] = p;
+      for (let t = 1; t <= N; t++) {
+        const u = t / N;
+        const a = (1 - u) ** 2;
+        const b = 2 * (1 - u) * u;
+        const c = u * u;
+        out.push([
+          a * start[0] + b * x1 + c * x3,
+          a * start[1] + b * y1 + c * y3,
+        ]);
+      }
+    }
+    return out;
+  }
+  // ARC and others: no reliable cheap polyline; fall back to endpoints only.
+  void fallbackEnd;
+  return null;
+}
+
+/** Distance from (px,py) to the nearest segment of a polyline. */
+function polylineDistance(
+  px: number,
+  py: number,
+  line: Array<[number, number]>
+): number {
+  if (line.length === 1) return Math.hypot(px - line[0][0], py - line[0][1]);
+  let best = Infinity;
+  for (let i = 0; i < line.length - 1; i++) {
+    const d = pointToSegmentDistance(px, py, line[i], line[i + 1]);
+    if (d < best) best = d;
+  }
+  return best;
+}
+
+/** The start pen point of `ops[i]` (using `from` when available, else the prior op's end). */
+function opStartPoint(
+  op: ResolvedOp,
+  ops: ResolvedOp[],
+  i: number
+): [number, number] | null {
+  if (op.from) return op.from;
+  if (op.kind === 'M') return [op.points[0], op.points[1]];
+  // Fall back to the previous op's endpoint.
+  const prev = i > 0 ? ops[i - 1] : null;
+  if (prev) return opEndPoint(prev);
+  return null;
+}
+
+/** The end pen point of an op. */
+function opEndPoint(op: ResolvedOp): [number, number] | null {
+  if (op.kind === 'CLOSE') return null;
+  if (op.kind === 'M') return [op.points[0], op.points[1]];
+  return [op.points[op.points.length - 2], op.points[op.points.length - 1]];
+}
+
+/** Distance from point (px,py) to the segment (ax,ay)-(bx,by). */
+function pointToSegmentDistance(
+  px: number,
+  py: number,
+  a: [number, number],
+  b: [number, number]
+): number {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const len2 = dx * dx + dy * dy;
+  if (len2 === 0) return Math.hypot(px - a[0], py - a[1]);
+  let t = ((px - a[0]) * dx + (py - a[1]) * dy) / len2;
+  if (t < 0) t = 0;
+  else if (t > 1) t = 1;
+  return Math.hypot(px - (a[0] + t * dx), py - (a[1] + t * dy));
+}
+
+/**
+ * Do two individual resolved ops match (kind, arity, coords, arc flags)?
+ *
+ * Coordinate deviation is measured as **Euclidean** distance between
+ * corresponding *points* (not per-axis). This is essential for a correct
+ * geometric bound: two curves lie in the convex hull of their control points,
+ * so when every corresponding control point of `a` is within `eps` (Euclidean)
+ * of the matching control point of `b`, the drawn curves are within `eps` too.
+ * A per-axis test would allow a point to move `eps` on *both* axes at once
+ * (up to `sqrt(2)·eps` Euclidean) and would therefore silently admit drawings
+ * that stray beyond the stated tolerance — which independent per-coordinate
+ * rounding of a relative candidate readily produces.
+ *
+ * For arcs the first three values (rx, ry, rotation) are not point positions
+ * and are compared with a plain absolute bound; only the endpoint (x, y) is
+ * compared as a point.
+ */
+function opsMatch(a: ResolvedOp, b: ResolvedOp, eps: number): boolean {
+  if (a.kind !== b.kind) return false;
+  if (a.points.length !== b.points.length) return false;
+  if (a.kind === 'ARC') {
+    // rx, ry, rotation — not point positions.
+    for (let k = 0; k < 3; k++) {
+      if (Math.abs(a.points[k] - b.points[k]) > eps) return false;
+    }
+    // endpoint (x, y) — Euclidean.
+    if (
+      Math.hypot(a.points[3] - b.points[3], a.points[4] - b.points[4]) > eps
+    ) {
+      return false;
+    }
+    if (
+      a.arcFlags![0] !== b.arcFlags![0] ||
+      a.arcFlags![1] !== b.arcFlags![1]
+    ) {
+      return false;
+    }
+    return true;
+  }
+  // All other ops store an even-length list of coordinate pairs.
+  for (let k = 0; k + 1 < a.points.length; k += 2) {
+    if (
+      Math.hypot(a.points[k] - b.points[k], a.points[k + 1] - b.points[k + 1]) >
+      eps
+    ) {
+      return false;
     }
   }
   return true;
@@ -877,37 +1280,66 @@ export function optimizePathData(
   const precision = preservePrecision
     ? 17
     : clampPrecision(options.precision ?? 2);
-  // Tolerance: in preserve mode require near-exact equality; otherwise allow
-  // the rounding envelope (never more than half a unit at the precision).
+  // Tolerance is the *maximum geometric deviation the optimizer may introduce*
+  // (in user units). By default it equals one coordinate-rounding step at the
+  // chosen precision, so a correctly-rounded coordinate is always admissible.
   const roundingEps = preservePrecision ? 0 : 0.5 * Math.pow(10, -precision);
-  const tolerance = options.tolerance ?? roundingEps + 1e-9;
+  // The gate compares points by **Euclidean** distance (`opsMatch`). The
+  // geometric budget is two coordinate-rounding steps (`2·roundingEps`), which
+  // comfortably admits both:
+  //   - a correctly-rounded point, whose worst-case Euclidean deviation is
+  //     `sqrt(2)·roundingEps` (each axis errs by up to `roundingEps`), and
+  //   - an implied closing line whose rounded endpoint lands within one step of
+  //     a rounded subpath start (two independently-rounded points ⇒ up to
+  //     `2·roundingEps` apart), which `Z` redraws.
+  // Because the comparison is Euclidean, this budget is honoured per *point*
+  // (not per axis), so no single point can stray beyond `2·roundingEps`.
+  const tolerance = options.tolerance ?? 2 * roundingEps + 1e-9;
 
   if (!data || !data.trim()) return { data, changed: false, reason: 'empty' };
 
   const original = parsePathData(data, { maxTokens: options.maxTokens });
   if (!original) return { data, changed: false, reason: 'parse-failed' };
 
-  // Resolve the ORIGINAL's drawn geometry once, at the gate tolerance, and
-  // coalesce it. The candidate is checked against this exact reference, so the
-  // gate answers the real question "does the candidate draw the same picture?"
-  // for the same tolerance (robust to L↔H↔V, split collinear runs, implied
-  // closing lines, and rounding), independent of how the candidate was built.
+  // Drop/coalesce and comparison decisions use the stated `tolerance` (the
+  // geometric budget), applied identically to reference and candidate so they
+  // are deterministic and monotonic. The comparison is Euclidean-per-point
+  // (`opsMatch`) at exactly this budget, so no point — and therefore no drawn
+  // curve, which lies in the convex hull of its control points — can deviate by
+  // more than `tolerance` user units.
+  const gateTol = tolerance;
   const referenceOps = coalesceLines(
-    resolveOps(toAbsoluteSegments(original), tolerance + roundingEps),
-    tolerance + roundingEps
+    resolveOps(toAbsoluteSegments(original), gateTol),
+    gateTol
   );
 
   const candidates: string[] = [];
   // Derive every candidate from the same (geometry-preserving) simplified
   // segment stream so absolute/relative/hybrid forms index-pair correctly.
   const simplified = simplifySegments(toAbsoluteSegments(original));
-  const abs = segmentsToAbsoluteCommands(simplified);
-  const rel = segmentsToRelativeCommands(simplified);
 
-  candidates.push(serializePathData(abs, precision));
-  candidates.push(serializePathData(rel, precision));
+  // Round each *absolute* coordinate to `precision` up front, then build the
+  // relative candidate from those already-rounded absolute positions. This keeps
+  // every emitted point within `sqrt(2)·roundingEps` (Euclidean) of the
+  // reference; deriving relative deltas from un-rounded positions and rounding
+  // the deltas instead would accumulate one rounding error *per segment* along a
+  // relative run, drifting far beyond the stated tolerance on long paths (the
+  // gate would then have to reject them). Pre-rounding makes the relative and
+  // absolute candidates carry identical per-point error, so the gate's
+  // `sqrt(2)·roundingEps <= 2·roundingEps` allowance holds for both.
+  const roundedSegments =
+    precision >= PRESERVE_PRECISION
+      ? simplified
+      : roundSegmentCoordinates(simplified, precision);
+  const absRounded = segmentsToAbsoluteCommands(roundedSegments);
+  const relRounded = segmentsToRelativeCommands(roundedSegments);
+
+  candidates.push(serializePathData(absRounded, precision));
+  candidates.push(serializePathData(relRounded, precision));
   // Also a "shorter of abs/rel per command" hybrid.
-  candidates.push(serializePathData(hybridize(abs, rel, precision), precision));
+  candidates.push(
+    serializePathData(hybridize(absRounded, relRounded, precision), precision)
+  );
 
   let best = data;
   let bestReason: PathOptimizationResult['reason'] = 'not-smaller';
@@ -919,9 +1351,7 @@ export function optimizePathData(
     });
     if (!reparsed) continue;
     // Resolve + coalesce the candidate identically to the reference and compare
-    // drawn geometry. This is the same computation the public `pathsEquivalent`
-    // performs, but reusing the precomputed reference.
-    const gateTol = tolerance + roundingEps;
+    // drawn geometry within the geometric budget `gateTol`.
     const candidateOps = coalesceLines(
       resolveOps(toAbsoluteSegments(reparsed), gateTol),
       gateTol
@@ -943,6 +1373,58 @@ export function optimizePathData(
 function clampPrecision(p: number): number {
   if (!Number.isFinite(p)) return 2;
   return Math.max(0, Math.min(6, Math.floor(p)));
+}
+
+/** Round a single coordinate to `precision` fractional digits (nearest). */
+function roundCoord(value: number, precision: number): number {
+  const factor = Math.pow(10, precision);
+  const r = Math.round(value * factor) / factor;
+  return Object.is(r, -0) ? 0 : r;
+}
+
+/**
+ * Round every *positional* coordinate of a simplified absolute segment stream to
+ * `precision` fractional digits, leaving arc rotation and the arc flags
+ * untouched (they are not coordinates). Rounding absolute positions before
+ * relative-delta derivation prevents rounding error from accumulating along
+ * relative runs (see `optimizePathData`).
+ */
+function roundSegmentCoordinates(
+  segments: AbsSegment[],
+  precision: number
+): AbsSegment[] {
+  const r = (v: number): number => roundCoord(v, precision);
+  return segments.map(seg => {
+    switch (seg.type) {
+      case 'M':
+      case 'L':
+        return { type: seg.type, values: [r(seg.values[0]), r(seg.values[1])] };
+      case 'H':
+      case 'V':
+        return { type: seg.type, values: [r(seg.values[0])] };
+      case 'C':
+      case 'S':
+        // x1,y1,x2,y2,x,y — all coordinates.
+        return { type: seg.type, values: seg.values.map(r) };
+      case 'Q':
+      case 'T':
+        // x1,y1,x,y — all coordinates.
+        return { type: seg.type, values: seg.values.map(r) };
+      case 'A': {
+        // rx ry rotation largeArc sweep x y — round radii (lengths) and the
+        // endpoint; never round rotation or the boolean flags.
+        const v = seg.values;
+        return {
+          type: 'A',
+          values: [r(v[0]), r(v[1]), v[2], v[3], v[4], r(v[5]), r(v[6])],
+        };
+      }
+      case 'Z':
+        return seg;
+      default:
+        return seg;
+    }
+  });
 }
 
 /**
