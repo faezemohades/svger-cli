@@ -39,7 +39,9 @@ describe('safe-path-stage: in-place path rewriting', () => {
     expect(res.svg).toContain('<desc>A &amp; B</desc>');
     expect(res.svg).toContain('Hello &lt;world&gt;');
     // Re-admit to prove the document is still valid.
-    expect(() => scanSVGSecurityBoundary(res.svg, { collectDocument: true })).not.toThrow();
+    expect(() =>
+      scanSVGSecurityBoundary(res.svg, { collectDocument: true })
+    ).not.toThrow();
   });
 
   it('handles single-quoted attribute values', () => {
@@ -97,8 +99,7 @@ describe('safe-path-stage: safety and fallback', () => {
   });
 
   it('never emits a document with a security finding', () => {
-    const svg =
-      `<svg ${NS}><path d="M 0 0 L 10 10 L 20 20 L 30 30"/></svg>`;
+    const svg = `<svg ${NS}><path d="M 0 0 L 10 10 L 20 20 L 30 30"/></svg>`;
     const res = optimizePathsInSVG(svg);
     const scan = scanSVGSecurityBoundary(res.svg);
     expect(scan.findings).toHaveLength(0);
@@ -109,6 +110,8 @@ describe('safe-path-stage: safety and fallback', () => {
     // must not corrupt it.
     const svg = `<svg ${NS}><path d="M0 0 L10 10"/></svg>`;
     const res = optimizePathsInSVG(svg);
-    expect(() => scanSVGSecurityBoundary(res.svg, { collectDocument: true })).not.toThrow();
+    expect(() =>
+      scanSVGSecurityBoundary(res.svg, { collectDocument: true })
+    ).not.toThrow();
   });
 });

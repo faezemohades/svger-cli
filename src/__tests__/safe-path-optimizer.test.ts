@@ -206,3 +206,108 @@ describe('safe-path-optimizer: optimization output', () => {
     expect(arcs[1].values[4]).toBe(1);
   });
 });
+
+/**
+ * PR-D: geometry-preserving path deepening. These assert the *observable*
+ * effects of the simplification pass (H/V conversion, zero-length removal,
+ * implied-closing-line removal, collinear coalescing) through `optimizePathData`,
+ * and that the equivalence gate judges representation-only changes as equal.
+ */
+describe('safe-path-optimizer: geometry-preserving deepening (PR-D)', () => {
+  const opt = (d: string, precision = 2) =>
+    optimizePathData(d, { precision }).data;
+
+  it('collapses a straight left-to-right run into a single H', () => {
+    // Four collinear horizontal Ls → one H to the last x.
+    expect(opt('M10 10L20 10L30 10L40 10')).toBe('M10 10H40');
+  });
+
+  it('uses V for vertical runs and H/V for axis-aligned Ls', () => {
+    // Rectangle with axis-aligned Ls → H/V box.
+    expect(opt('M0 0L10 0L10 10L0 10L0 0Z')).toBe('M0 0H10V10H0Z');
+  });
+
+  it('drops an explicit closing line that returns to the subpath start', () => {
+    // The trailing L0 0 == start is implied by Z and must vanish.
+    const out = opt('M0 0L10 0L10 10L0 0Z');
+    expect(out).toBe('M0 0H10V10Z');
+  });
+
+  it('drops zero-length straight segments', () => {
+    const out = opt('M5 5L5 5L15 5L15 5L15 15');
+    expect(out).toBe('M5 5H15V15');
+  });
+
+  it('still rounds coordinates at the requested precision', () => {
+    expect(opt('M1.234567 2.987654L20.111111 2.987654', 1)).toBe('M1.2 3H20.1');
+  });
+
+  it('representation-only rewrites are judged equivalent by the gate', () => {
+    const tol = 0.02;
+    // H form vs equivalent L form.
+    expect(
+      pathsEquivalent(
+        parsePathData('M0 0H10')!,
+        parsePathData('M0 0L10 0')!,
+        tol
+      )
+    ).toBe(true);
+    // Split collinear run vs a single segment.
+    expect(
+      pathsEquivalent(
+        parsePathData('M0 0L5 0L10 0')!,
+        parsePathData('M0 0L10 0')!,
+        tol
+      )
+    ).toBe(true);
+    // Spelled-out closing line vs implied Z.
+    expect(
+      pathsEquivalent(
+        parsePathData('M0 0H10V10L0 0Z')!,
+        parsePathData('M0 0H10V10Z')!,
+        tol
+      )
+    ).toBe(true);
+  });
+
+  it('does NOT judge genuinely different geometry equivalent', () => {
+    const tol = 0.02;
+    // Same commands, different endpoint.
+    expect(
+      pathsEquivalent(
+        parsePathData('M0 0L10 0')!,
+        parsePathData('M0 0L10 1')!,
+        tol
+      )
+    ).toBe(false);
+    // Different arc sweep flag.
+    expect(
+      pathsEquivalent(
+        parsePathData('M0 0A5 5 0 1 0 9 9')!,
+        parsePathData('M0 0A5 5 0 1 1 9 9')!,
+        tol
+      )
+    ).toBe(false);
+  });
+
+  it('every emitted optimization is equivalent and not longer (mixed corpus)', () => {
+    const samples = [
+      'M10 10L20 10L30 10L40 10',
+      'M0 0L10 0L10 10L0 10L0 0Z',
+      'M14.5806 3.62891H22V20.2741L14.5806 3.62891Z',
+      'M3.41165 15.7708V10.557H2.04122V15.7708H3.41165Z',
+      'M0 0C1.11111 1.11111 2.22222 2.22222 3.33333 3.33333',
+      'M1 2A5 5 0 1 0 9 9A5 5 0 0 1 18 18Z',
+    ];
+    for (const s of samples) {
+      for (const precision of [1, 2]) {
+        const res = optimizePathData(s, { precision });
+        expect(res.data.length).toBeLessThanOrEqual(s.length);
+        const tol = 0.5 * Math.pow(10, -precision) + 1e-9;
+        expect(
+          pathsEquivalent(parsePathData(s)!, parsePathData(res.data)!, tol * 2)
+        ).toBe(true);
+      }
+    }
+  });
+});

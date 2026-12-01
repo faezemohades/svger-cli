@@ -27,16 +27,26 @@
 
 /** Path command types (case encodes absolute vs relative). */
 export type SafePathCommandLetter =
-  | 'M' | 'm'
-  | 'L' | 'l'
-  | 'H' | 'h'
-  | 'V' | 'v'
-  | 'C' | 'c'
-  | 'S' | 's'
-  | 'Q' | 'q'
-  | 'T' | 't'
-  | 'A' | 'a'
-  | 'Z' | 'z';
+  | 'M'
+  | 'm'
+  | 'L'
+  | 'l'
+  | 'H'
+  | 'h'
+  | 'V'
+  | 'v'
+  | 'C'
+  | 'c'
+  | 'S'
+  | 's'
+  | 'Q'
+  | 'q'
+  | 'T'
+  | 't'
+  | 'A'
+  | 'a'
+  | 'Z'
+  | 'z';
 
 /** A single command group with one or more parameter sets flattened. */
 export interface SafePathCommand {
@@ -69,21 +79,49 @@ export interface PathOptimizationResult {
 
 /** Arity (number of parameters) per command letter. */
 const ARITY: Readonly<Record<SafePathCommandLetter, number>> = {
-  M: 2, m: 2,
-  L: 2, l: 2,
-  H: 1, h: 1,
-  V: 1, v: 1,
-  C: 6, c: 6,
-  S: 4, s: 4,
-  Q: 4, q: 4,
-  T: 2, t: 2,
-  A: 7, a: 7,
-  Z: 0, z: 0,
+  M: 2,
+  m: 2,
+  L: 2,
+  l: 2,
+  H: 1,
+  h: 1,
+  V: 1,
+  v: 1,
+  C: 6,
+  c: 6,
+  S: 4,
+  s: 4,
+  Q: 4,
+  q: 4,
+  T: 2,
+  t: 2,
+  A: 7,
+  a: 7,
+  Z: 0,
+  z: 0,
 };
 
 const COMMAND_SET = new Set<string>([
-  'M', 'm', 'L', 'l', 'H', 'h', 'V', 'v', 'C', 'c', 'S', 's',
-  'Q', 'q', 'T', 't', 'A', 'a', 'Z', 'z',
+  'M',
+  'm',
+  'L',
+  'l',
+  'H',
+  'h',
+  'V',
+  'v',
+  'C',
+  'c',
+  'S',
+  's',
+  'Q',
+  'q',
+  'T',
+  't',
+  'A',
+  'a',
+  'Z',
+  'z',
 ]);
 
 function isCommandLetter(char: string): boolean {
@@ -153,7 +191,14 @@ export function parsePathData(
     while (i < n) {
       const c = data.charCodeAt(i);
       // space, tab, LF, CR, FF
-      if (c === 0x20 || c === 0x09 || c === 0x0a || c === 0x0d || c === 0x0c || c === 0x2c /* , */) {
+      if (
+        c === 0x20 ||
+        c === 0x09 ||
+        c === 0x0a ||
+        c === 0x0d ||
+        c === 0x0c ||
+        c === 0x2c /* , */
+      ) {
         i++;
         continue;
       }
@@ -237,7 +282,10 @@ export function parsePathData(
     i = next;
 
     // Arc flags must be 0 or 1; enforce on the flag positions. Arc arity is 7.
-    if (currentArity === 7 && (currentGroup.length === 3 || currentGroup.length === 4)) {
+    if (
+      currentArity === 7 &&
+      (currentGroup.length === 3 || currentGroup.length === 4)
+    ) {
       if (value !== 0 && value !== 1) return null;
     }
 
@@ -321,9 +369,9 @@ function expandExponential(value: number): string {
   const negative = mantissa.startsWith('-');
   const unsigned = negative ? mantissa.slice(1) : mantissa;
   const [intPart, fracPart = ''] = unsigned.split('.');
-  let digits = intPart + fracPart;
+  const digits = intPart + fracPart;
   // Decimal point moves `exp` places to the right of the current position.
-  let pointPos = intPart.length + exp;
+  const pointPos = intPart.length + exp;
   let result: string;
   if (pointPos <= 0) {
     result = '0.' + '0'.repeat(-pointPos) + digits;
@@ -360,8 +408,10 @@ export function serializePathData(
         if (firstInCommand && k === 0) {
           out.push(numStr);
         } else {
-          const needsSep =
-            !(numStr.startsWith('-') || (prevNumberEndsInDigit && numStr.startsWith('.')));
+          const needsSep = !(
+            numStr.startsWith('-') ||
+            (prevNumberEndsInDigit && numStr.startsWith('.'))
+          );
           if (needsSep) out.push(' ');
           out.push(numStr);
         }
@@ -378,7 +428,10 @@ export function serializePathData(
 // ---------------------------------------------------------------------------
 
 interface AbsSegment {
-  type: Exclude<SafePathCommandLetter, 'm' | 'l' | 'h' | 'v' | 'c' | 's' | 'q' | 't' | 'a'>;
+  type: Exclude<
+    SafePathCommandLetter,
+    'm' | 'l' | 'h' | 'v' | 'c' | 's' | 'q' | 't' | 'a'
+  >;
   /** Absolute parameters (same arity as the command). */
   values: number[];
 }
@@ -532,31 +585,252 @@ export function toAbsoluteSegments(commands: SafePathCommand[]): AbsSegment[] {
 }
 
 /**
+ * A single resolved drawing operation, independent of the absolute/relative
+ * choice and of L↔H↔V encoding. Straight lines (`L`/`H`/`V`) all collapse to
+ * `LINE` with just an endpoint, so representation-only differences vanish;
+ * every operation records its absolute geometry as points.
+ */
+interface ResolvedOp {
+  kind: 'M' | 'LINE' | 'CUBIC' | 'QUAD' | 'ARC' | 'CLOSE';
+  /** Absolute coordinates that define this operation (arc flags kept separate). */
+  points: number[];
+  /** For arcs only: the exact (non-rounded) large-arc / sweep flags. */
+  arcFlags?: [number, number];
+}
+
+/**
+ * Resolve a parsed path to a sequence of `ResolvedOp`s, dropping no-op
+ * (zero-length) straight segments. The result represents *what is drawn*, not
+ * *how it is spelled*. Two `d` strings that render the same picture produce
+ * equal `ResolvedOp` sequences up to float tolerance, regardless of whether a
+ * straight line was an `L`, an `H`, a `V`, a relative/absolute variant, or was
+ * split into several collinear pieces (those still differ in count, but each
+ * piece is an independent LINE and the walk tolerates that — see
+ * `pathsEquivalent`).
+ */
+function resolveOps(segments: AbsSegment[], tolerance = 0): ResolvedOp[] {
+  const ops: ResolvedOp[] = [];
+  let x = 0;
+  let y = 0;
+  let subX = 0;
+  let subY = 0;
+  const near = (a: number, b: number): boolean => Math.abs(a - b) <= tolerance;
+
+  for (const seg of segments) {
+    const v = seg.values;
+    switch (seg.type) {
+      case 'M':
+        x = v[0];
+        y = v[1];
+        subX = x;
+        subY = y;
+        ops.push({ kind: 'M', points: [x, y] });
+        break;
+      case 'L': {
+        const nx = v[0];
+        const ny = v[1];
+        if (!(near(nx, x) && near(ny, y)))
+          ops.push({ kind: 'LINE', points: [nx, ny] });
+        x = nx;
+        y = ny;
+        break;
+      }
+      case 'H': {
+        const nx = v[0];
+        if (!near(nx, x)) ops.push({ kind: 'LINE', points: [nx, y] });
+        x = nx;
+        break;
+      }
+      case 'V': {
+        const ny = v[0];
+        if (!near(ny, y)) ops.push({ kind: 'LINE', points: [x, ny] });
+        y = ny;
+        break;
+      }
+      case 'C':
+        ops.push({
+          kind: 'CUBIC',
+          points: [v[0], v[1], v[2], v[3], v[4], v[5]],
+        });
+        x = v[4];
+        y = v[5];
+        break;
+      case 'S':
+        // `toAbsoluteSegments` already expanded S to its reflected control
+        // point (S carries 6 absolute values: x1,y1,x2,y2,x,y).
+        ops.push({
+          kind: 'CUBIC',
+          points: [v[0], v[1], v[2], v[3], v[4], v[5]],
+        });
+        x = v[4];
+        y = v[5];
+        break;
+      case 'Q':
+        ops.push({ kind: 'QUAD', points: [v[0], v[1], v[2], v[3]] });
+        x = v[2];
+        y = v[3];
+        break;
+      case 'T':
+        // `toAbsoluteSegments` expanded T to its reflected control point.
+        ops.push({ kind: 'QUAD', points: [v[0], v[1], v[2], v[3]] });
+        x = v[2];
+        y = v[3];
+        break;
+      case 'A':
+        // rx ry rotation largeArc sweep x y — arc geometry as-is.
+        ops.push({
+          kind: 'ARC',
+          points: [v[0], v[1], v[2], v[5], v[6]],
+          arcFlags: [v[3], v[4]],
+        });
+        x = v[5];
+        y = v[6];
+        break;
+      case 'Z': {
+        // A straight line to the current subpath start immediately before a
+        // close is *implied* by the close (`Z` draws that same line). Drop it so
+        // the signature reflects what is drawn, whether or not the source
+        // spelled out the closing line explicitly.
+        const last = ops[ops.length - 1];
+        if (
+          last &&
+          last.kind === 'LINE' &&
+          near(last.points[0], subX) &&
+          near(last.points[1], subY)
+        ) {
+          ops.pop();
+        }
+        ops.push({ kind: 'CLOSE', points: [] });
+        x = subX;
+        y = subY;
+        break;
+      }
+    }
+  }
+  // Collinear coalescing is applied later, identically to both sides, inside
+  // `resolvedOpsEquivalent` (so the tolerance is shared and symmetric).
+  return ops;
+}
+
+/**
+ * Merge runs of collinear straight `LINE` ops into a single `LINE` op, keeping
+ * only the endpoint of the final piece in each run. A run is collinear when
+ * every intermediate vertex lies on the same horizontal or vertical line as the
+ * run's endpoints (the only collinearity that arises from H/V batching or from
+ * splitting a single straight line). Non-straight ops break runs.
+ */
+function coalesceLines(ops: ResolvedOp[], tolerance: number): ResolvedOp[] {
+  const tol = tolerance > 0 ? tolerance : 0;
+  const close = (a: number, b: number): boolean => Math.abs(a - b) <= tol;
+  const out: ResolvedOp[] = [];
+  let penX = 0;
+  let penY = 0;
+  for (let i = 0; i < ops.length; i++) {
+    const op = ops[i];
+    if (op.kind !== 'LINE') {
+      out.push(op);
+      if (op.kind === 'M' || op.kind === 'CLOSE') {
+        penX = op.kind === 'M' ? op.points[0] : penX;
+        penY = op.kind === 'M' ? op.points[1] : penY;
+      } else {
+        penX = op.points[op.points.length - 2];
+        penY = op.points[op.points.length - 1];
+      }
+      continue;
+    }
+    // Start a straight run from the current pen to this endpoint.
+    const startX = penX;
+    const startY = penY;
+    let endX = op.points[0];
+    let endY = op.points[1];
+    // A run is horizontal/vertical when its fixed coordinate is preserved
+    // within tolerance (tolerance-aware so a rounded straight run that is no
+    // longer *exactly* axis-aligned still coalesces the same way on both sides).
+    const horizontal = close(startY, endY);
+    const vertical = close(startX, endX);
+    let j = i + 1;
+    if (horizontal || vertical) {
+      while (j < ops.length && ops[j].kind === 'LINE') {
+        const nx = ops[j].points[0];
+        const ny = ops[j].points[1];
+        const staysH = horizontal && close(ny, endY);
+        const staysV = vertical && close(nx, endX);
+        if (!(staysH || staysV)) break;
+        endX = nx;
+        endY = ny;
+        j++;
+      }
+    }
+    out.push({ kind: 'LINE', points: [endX, endY] });
+    penX = endX;
+    penY = endY;
+    i = j - 1;
+  }
+  return out;
+}
+
+/**
  * Determine whether two parsed paths render equivalent geometry within
- * `tolerance` user units. Compares absolute segments: same sequence of command
- * types, same number of groups, and all coordinate deltas within tolerance.
- * Arc flags (indices 3,4) must match exactly; arc radii/rotation use tolerance.
+ * `tolerance` user units.
+ *
+ * Both paths are resolved to `ResolvedOp` sequences (`resolveOps`), which erase
+ * the absolute/relative and L↔H↔V spelling differences and drop zero-length
+ * straight segments, then compared op-by-op on absolute coordinates. Arc flags
+ * are compared exactly. Two adjacent straight `LINE` ops are treated as equal
+ * when their *final* endpoints agree, so a path whose straight run was split
+ * differently (e.g. two collinear `L`s vs one `L`) is still recognised.
+ *
+ * This deliberately does NOT rely on structural normalization being applied
+ * identically to both sides: rounding can flip an axis-alignment decision
+ * (`L`→`H`) on one side but not the other, which would otherwise cascade into a
+ * spurious "not equivalent". Resolving to drawn-op geometry is robust to that.
  */
 export function pathsEquivalent(
   a: SafePathCommand[],
   b: SafePathCommand[],
   tolerance: number
 ): boolean {
-  const sa = toAbsoluteSegments(a);
-  const sb = toAbsoluteSegments(b);
-  if (sa.length !== sb.length) return false;
-  for (let i = 0; i < sa.length; i++) {
-    const x = sa[i];
-    const y = sb[i];
-    if (x.type !== y.type) return false;
-    if (x.values.length !== y.values.length) return false;
-    for (let k = 0; k < x.values.length; k++) {
-      // Arc flags are exact.
-      if (x.type === 'A' && (k === 3 || k === 4)) {
-        if (x.values[k] !== y.values[k]) return false;
-        continue;
+  // Both sides are resolved with the SAME tolerance (so zero-length / implied-
+  // close decisions are made identically regardless of rounding) and then
+  // coalesced identically. This makes the check robust to representation-only
+  // differences (L↔H↔V, split collinear runs, spelled-out closing lines).
+  const oa = coalesceLines(
+    resolveOps(toAbsoluteSegments(a), tolerance),
+    tolerance
+  );
+  const ob = coalesceLines(
+    resolveOps(toAbsoluteSegments(b), tolerance),
+    tolerance
+  );
+  return resolvedOpsEquivalent(oa, ob, tolerance);
+}
+
+/**
+ * Compare two resolved-then-coalesced op sequences for geometric equivalence.
+ * Inputs must already be coalesced with `tolerance`; this just walks them.
+ */
+function resolvedOpsEquivalent(
+  oa: ResolvedOp[],
+  ob: ResolvedOp[],
+  tolerance: number
+): boolean {
+  if (oa.length !== ob.length) return false;
+  for (let i = 0; i < oa.length; i++) {
+    const x = oa[i];
+    const y = ob[i];
+    if (x.kind !== y.kind) return false;
+    if (x.points.length !== y.points.length) return false;
+    for (let k = 0; k < x.points.length; k++) {
+      if (Math.abs(x.points[k] - y.points[k]) > tolerance) return false;
+    }
+    if (x.kind === 'ARC') {
+      // Arc flags are exact, never rounded.
+      if (
+        x.arcFlags![0] !== y.arcFlags![0] ||
+        x.arcFlags![1] !== y.arcFlags![1]
+      ) {
+        return false;
       }
-      if (Math.abs(x.values[k] - y.values[k]) > tolerance) return false;
     }
   }
   return true;
@@ -613,14 +887,27 @@ export function optimizePathData(
   const original = parsePathData(data, { maxTokens: options.maxTokens });
   if (!original) return { data, changed: false, reason: 'parse-failed' };
 
+  // Resolve the ORIGINAL's drawn geometry once, at the gate tolerance, and
+  // coalesce it. The candidate is checked against this exact reference, so the
+  // gate answers the real question "does the candidate draw the same picture?"
+  // for the same tolerance (robust to L↔H↔V, split collinear runs, implied
+  // closing lines, and rounding), independent of how the candidate was built.
+  const referenceOps = coalesceLines(
+    resolveOps(toAbsoluteSegments(original), tolerance + roundingEps),
+    tolerance + roundingEps
+  );
+
   const candidates: string[] = [];
-  const abs = commandsToAbsolute(original);
-  const rel = commandsToRelative(original);
+  // Derive every candidate from the same (geometry-preserving) simplified
+  // segment stream so absolute/relative/hybrid forms index-pair correctly.
+  const simplified = simplifySegments(toAbsoluteSegments(original));
+  const abs = segmentsToAbsoluteCommands(simplified);
+  const rel = segmentsToRelativeCommands(simplified);
 
   candidates.push(serializePathData(abs, precision));
   candidates.push(serializePathData(rel, precision));
   // Also a "shorter of abs/rel per command" hybrid.
-  candidates.push(serializePathData(hybridize(original, precision), precision));
+  candidates.push(serializePathData(hybridize(abs, rel, precision), precision));
 
   let best = data;
   let bestReason: PathOptimizationResult['reason'] = 'not-smaller';
@@ -631,7 +918,15 @@ export function optimizePathData(
       maxTokens: options.maxTokens,
     });
     if (!reparsed) continue;
-    if (!pathsEquivalent(original, reparsed, tolerance + roundingEps)) {
+    // Resolve + coalesce the candidate identically to the reference and compare
+    // drawn geometry. This is the same computation the public `pathsEquivalent`
+    // performs, but reusing the precomputed reference.
+    const gateTol = tolerance + roundingEps;
+    const candidateOps = coalesceLines(
+      resolveOps(toAbsoluteSegments(reparsed), gateTol),
+      gateTol
+    );
+    if (!resolvedOpsEquivalent(referenceOps, candidateOps, gateTol)) {
       bestReason = 'not-equivalent';
       continue;
     }
@@ -650,16 +945,204 @@ function clampPrecision(p: number): number {
   return Math.max(0, Math.min(6, Math.floor(p)));
 }
 
-/** Convert a parsed path to all-absolute commands (one group per set). */
-function commandsToAbsolute(commands: SafePathCommand[]): SafePathCommand[] {
-  const segments = toAbsoluteSegments(commands);
-  // Rebuild as relative-free commands. H/V/A preserved as absolute variants.
-  return segments.map(seg => ({ type: seg.type as SafePathCommandLetter, groups: [seg.values] }));
+/**
+ * Geometry-preserving segment simplification applied to the ABSOLUTE segment
+ * stream before candidate encoding. Every transform below is an identity on the
+ * rendered geometry, so it can never break the equivalence gate; it only ever
+ * *reduces* the token count so a candidate can be shorter:
+ *
+ *   1. Axis-aligned lines  : `L` with dy==0 → `H`, with dx==0 → `V` (1 param
+ *      instead of 2). `H`/`V` are already single-param.
+ *   2. Zero-length segments: a `L`/`H`/`V` that does not move the pen and is
+ *      not the final segment is a no-op and is dropped.
+ *   3. Redundant-closing   : the straight-line segment immediately before a
+ *      `Z` that returns to the current subpath start is implied by `Z` and is
+ *      dropped.
+ *
+ * Tolerances are exact (`===`) for axis-alignment and zero-length detection;
+ * this is deliberate — a near-zero but nonzero delta is *not* axis-aligned and
+ * must be kept to preserve geometry. (Coordinate *rounding* happens later at
+ * serialization and is separately gated.)
+ */
+function simplifySegments(segments: AbsSegment[]): AbsSegment[] {
+  // Pass 1: axis-alignment + zero-length removal (needs current point tracking).
+  const pass1: Array<AbsSegment | { type: 'DROP' }> = [];
+  let x = 0;
+  let y = 0;
+
+  // We do a lookahead-free pass; "zero-length" is decided against the point
+  // *before* applying the segment, and we keep the segment if it is the last
+  // geometry before a Z (it may be that Z's implied close).
+  for (let i = 0; i < segments.length; i++) {
+    const seg = segments[i];
+    const next = segments[i + 1];
+    const isLastBeforeZ = next !== undefined && next.type === 'Z';
+
+    if (seg.type === 'Z') {
+      pass1.push(seg);
+      continue;
+    }
+
+    if (seg.type === 'M') {
+      x = seg.values[0];
+      y = seg.values[1];
+      pass1.push(seg);
+      continue;
+    }
+
+    // Axis-aligned conversion for cubic-free straight segments.
+    if (seg.type === 'L') {
+      const nx = seg.values[0];
+      const ny = seg.values[1];
+      if (nx === x && ny === y && !isLastBeforeZ) {
+        // Zero-length line: drop.
+        pass1.push({ type: 'DROP' });
+        continue;
+      }
+      if (ny === y && nx !== x) {
+        pass1.push({ type: 'H', values: [nx] });
+      } else if (nx === x && ny !== y) {
+        pass1.push({ type: 'V', values: [ny] });
+      } else {
+        pass1.push(seg);
+      }
+      x = nx;
+      y = ny;
+      continue;
+    }
+
+    if (seg.type === 'H') {
+      const nx = seg.values[0];
+      if (nx === x && !isLastBeforeZ) {
+        pass1.push({ type: 'DROP' });
+        continue;
+      }
+      pass1.push(seg);
+      x = nx;
+      continue;
+    }
+
+    if (seg.type === 'V') {
+      const ny = seg.values[0];
+      if (ny === y && !isLastBeforeZ) {
+        pass1.push({ type: 'DROP' });
+        continue;
+      }
+      pass1.push(seg);
+      y = ny;
+      continue;
+    }
+
+    // Curves / arcs: track endpoint only (already absolute).
+    if (seg.type === 'C' || seg.type === 'S') {
+      x = seg.values[4];
+      y = seg.values[5];
+    } else if (seg.type === 'Q' || seg.type === 'T') {
+      x = seg.values[2];
+      y = seg.values[3];
+    } else if (seg.type === 'A') {
+      x = seg.values[5];
+      y = seg.values[6];
+    }
+    pass1.push(seg);
+  }
+
+  // Pass 2: drop the straight-line segment that closes back to subpath start
+  // immediately before a Z (Z already draws that line).
+  const pass2: AbsSegment[] = [];
+  let px = 0;
+  let py = 0;
+  let psx = 0;
+  let psy = 0;
+  const emit = (s: AbsSegment | { type: 'DROP' }): void => {
+    if ((s as { type: string }).type === 'DROP') return;
+    pass2.push(s as AbsSegment);
+  };
+  for (let i = 0; i < pass1.length; i++) {
+    const seg = pass1[i];
+    if (seg.type === 'DROP') continue;
+    const next = pass1[i + 1];
+    const nextIsZ = next !== undefined && next.type === 'Z';
+
+    if (nextIsZ) {
+      // Would this straight segment return us to the subpath start? If so, Z's
+      // implied close-line reproduces it exactly — drop it.
+      let endpoint: [number, number] | null = null;
+      if (seg.type === 'L') endpoint = [seg.values[0], seg.values[1]];
+      else if (seg.type === 'H') endpoint = [seg.values[0], py];
+      else if (seg.type === 'V') endpoint = [px, seg.values[0]];
+      if (endpoint && endpoint[0] === psx && endpoint[1] === psy) {
+        // Drop: Z will draw the closing line.
+        continue;
+      }
+    }
+
+    // Track current point.
+    if (seg.type === 'M') {
+      px = seg.values[0];
+      py = seg.values[1];
+      psx = px;
+      psy = py;
+    } else if (seg.type === 'L') {
+      px = seg.values[0];
+      py = seg.values[1];
+    } else if (seg.type === 'H') {
+      px = seg.values[0];
+    } else if (seg.type === 'V') {
+      py = seg.values[0];
+    } else if (seg.type === 'C' || seg.type === 'S') {
+      px = seg.values[4];
+      py = seg.values[5];
+    } else if (seg.type === 'Q' || seg.type === 'T') {
+      px = seg.values[2];
+      py = seg.values[3];
+    } else if (seg.type === 'A') {
+      px = seg.values[5];
+      py = seg.values[6];
+    } else if (seg.type === 'Z') {
+      px = psx;
+      py = psy;
+    }
+    emit(seg);
+  }
+
+  // Pass 3: coalesce runs of same-axis straight segments. Two consecutive `H`
+  // (or `V`) commands trace the same horizontal (vertical) line; only the final
+  // endpoint matters, so every element of a run except its last can drop (we
+  // keep the last, i.e. drop `seg` whenever the *next* is the same axis).
+  const pass3: AbsSegment[] = [];
+  for (let i = 0; i < pass2.length; i++) {
+    const seg = pass2[i];
+    const next = pass2[i + 1];
+    if (seg.type === 'H' && next && next.type === 'H') continue;
+    if (seg.type === 'V' && next && next.type === 'V') continue;
+    pass3.push(seg);
+  }
+
+  return pass3;
 }
 
-/** Convert a parsed path to all-relative commands (except the first moveto). */
-function commandsToRelative(commands: SafePathCommand[]): SafePathCommand[] {
-  const segments = toAbsoluteSegments(commands);
+/**
+ * Convert simplified absolute segments to absolute command objects. Note that
+ * `toAbsoluteSegments` expands `S`/`T` to their fully-resolved control points
+ * (6 and 4 values respectively, same as `C`/`Q`); we therefore emit `C`/`Q` for
+ * them rather than the shorthand letters, which have different arities (4/2)
+ * and would mis-serialize a 6/4-value group.
+ */
+function segmentsToAbsoluteCommands(segments: AbsSegment[]): SafePathCommand[] {
+  return segments.map(seg => {
+    const type: SafePathCommandLetter =
+      seg.type === 'S'
+        ? 'C'
+        : seg.type === 'T'
+          ? 'Q'
+          : (seg.type as SafePathCommandLetter);
+    return { type, groups: [seg.values] };
+  });
+}
+
+/** Convert simplified absolute segments to relative command objects. */
+function segmentsToRelativeCommands(segments: AbsSegment[]): SafePathCommand[] {
   const out: SafePathCommand[] = [];
   let x = 0;
   let y = 0;
@@ -704,28 +1187,47 @@ function commandsToRelative(commands: SafePathCommand[]): SafePathCommand[] {
       case 'C':
         out.push({
           type: 'c',
-          groups: [[v[0] - x, v[1] - y, v[2] - x, v[3] - y, v[4] - x, v[5] - y]],
+          groups: [
+            [v[0] - x, v[1] - y, v[2] - x, v[3] - y, v[4] - x, v[5] - y],
+          ],
         });
         x = v[4];
         y = v[5];
         break;
       case 'S':
-        out.push({ type: 's', groups: [[v[2] - x, v[3] - y, v[4] - x, v[5] - y]] });
+        // `S` was expanded to a full cubic control point by toAbsoluteSegments;
+        // its relative encoding is a full `c` (6 deltas), not the shorthand `s`.
+        out.push({
+          type: 'c',
+          groups: [
+            [v[0] - x, v[1] - y, v[2] - x, v[3] - y, v[4] - x, v[5] - y],
+          ],
+        });
         x = v[4];
         y = v[5];
         break;
       case 'Q':
-        out.push({ type: 'q', groups: [[v[0] - x, v[1] - y, v[2] - x, v[3] - y]] });
+        out.push({
+          type: 'q',
+          groups: [[v[0] - x, v[1] - y, v[2] - x, v[3] - y]],
+        });
         x = v[2];
         y = v[3];
         break;
       case 'T':
-        out.push({ type: 't', groups: [[v[2] - x, v[3] - y]] });
+        // `T` was expanded to a full quad control point; encode as full `q`.
+        out.push({
+          type: 'q',
+          groups: [[v[0] - x, v[1] - y, v[2] - x, v[3] - y]],
+        });
         x = v[2];
         y = v[3];
         break;
       case 'A':
-        out.push({ type: 'a', groups: [[v[0], v[1], v[2], v[3], v[4], v[5] - x, v[6] - y]] });
+        out.push({
+          type: 'a',
+          groups: [[v[0], v[1], v[2], v[3], v[4], v[5] - x, v[6] - y]],
+        });
         x = v[5];
         y = v[6];
         break;
@@ -735,12 +1237,15 @@ function commandsToRelative(commands: SafePathCommand[]): SafePathCommand[] {
 }
 
 /**
- * Per-command shortest encoding: for each absolute segment, pick whichever of
- * the absolute or relative form serializes shorter, preserving command types.
+ * Per-command shortest encoding: for each segment index, pick whichever of the
+ * absolute or relative form serializes shorter. `abs` and `rel` must be the
+ * same length (both derived from the same simplified segment stream).
  */
-function hybridize(commands: SafePathCommand[], precision: number): SafePathCommand[] {
-  const abs = commandsToAbsolute(commands);
-  const rel = commandsToRelative(commands);
+function hybridize(
+  abs: SafePathCommand[],
+  rel: SafePathCommand[],
+  precision: number
+): SafePathCommand[] {
   const out: SafePathCommand[] = [];
   for (let i = 0; i < abs.length; i++) {
     const absStr = serializePathData([abs[i]], precision);

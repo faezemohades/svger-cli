@@ -23,8 +23,14 @@
 
 import { collectAdmittedSVGDocument } from '../security/input-safety.js';
 import { scanSVGSecurityBoundary } from '../security/svg-xml-safety.js';
-import type { AdmittedSVGElement, AdmittedSVGDocument } from '../security/input-safety.js';
-import { optimizePathData, DEFAULT_MAX_PATH_TOKENS } from './safe-path-optimizer.js';
+import type {
+  AdmittedSVGElement,
+  AdmittedSVGDocument,
+} from '../security/input-safety.js';
+import {
+  optimizePathData,
+  DEFAULT_MAX_PATH_TOKENS,
+} from './safe-path-optimizer.js';
 
 export interface SafePathStageOptions {
   /** Fractional precision for path coordinates. */
@@ -153,7 +159,13 @@ export function optimizePathsInSVG(
 
   const edits: SpanEdit[] = [];
   const counters = { pathsChanged: 0, bytesSaved: 0 };
-  collectPathEdits(admitted.document.root, admitted.source, opts, edits, counters);
+  collectPathEdits(
+    admitted.document.root,
+    admitted.source,
+    opts,
+    edits,
+    counters
+  );
 
   if (edits.length === 0) {
     return { svg, pathsChanged: 0, bytesSaved: 0, changed: false };
@@ -163,7 +175,8 @@ export function optimizePathsInSVG(
   edits.sort((a, b) => b.start - a.start);
   let output = admitted.source;
   for (const edit of edits) {
-    output = output.slice(0, edit.start) + edit.replacement + output.slice(edit.end);
+    output =
+      output.slice(0, edit.start) + edit.replacement + output.slice(edit.end);
   }
 
   // Re-validate: the rewrite must not introduce any security finding.
