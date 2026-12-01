@@ -1,0 +1,674 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-01T18:04:02.126Z",
+    "node": "v24.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "corpus": "assets/svges-expanded",
+    "fixtureCount": 70,
+    "maximumPrecision": 1,
+    "fallbackChain": [
+      {
+        "precision": 1,
+        "tolerance": 0.100000001
+      },
+      {
+        "precision": 2,
+        "tolerance": 0.010000001
+      }
+    ],
+    "baselineLevel": "maximum"
+  },
+  "totals": {
+    "fixtures": 70,
+    "pathsAtMaximum": 17,
+    "pathsRejectedAtMaximum": 0,
+    "lever1RecoverableBytes": 0,
+    "lever1RecoveredPaths": 0,
+    "lever2LeadingZeroTokens": 0,
+    "lever3CubicSegments": 0,
+    "lever3SmoothableCubics": 0
+  },
+  "notes": {
+    "lever1": "Bytes recovered by retrying currently-rejected paths at a lower precision that still passes the SAME Euclidean gate. Zero policy risk: candidates are gate-admissible by construction.",
+    "lever2": "Number tokens of the form 0.x / -0.x present in the shipped maximum output; eliding the leading zero saves exactly one byte each with no numeric change.",
+    "lever3": "Cubic segments whose first control point is the exact reflection of the previous outgoing control point; each is byte-equivalent to an S segment that omits it."
+  },
+  "rankings": {
+    "byLever1": [],
+    "byLever2": [],
+    "byLever3": []
+  },
+  "perFile": [
+    {
+      "file": "clip-0.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "clip-1.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "clip-2.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "clip-3.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "clip-4.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "designer-export-0.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "designer-export-1.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "designer-export-2.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "designer-export-3.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "designer-export-4.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "designer-export-5.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "designer-export-6.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "designer-export-7.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "gradient-linear-0.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "gradient-linear-1.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "gradient-linear-2.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "gradient-linear-3.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "gradient-linear-4.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "gradient-linear-5.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "gradient-linear-6.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "gradient-linear-7.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "gradient-radial-0.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "gradient-radial-1.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "gradient-radial-2.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "gradient-radial-3.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "gradient-radial-4.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "gradient-radial-5.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "mask-0.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "mask-1.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "mask-2.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "mask-3.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "mask-4.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "multi-id-0.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "multi-id-1.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "multi-id-2.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "multi-id-3.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "multi-id-4.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "multi-id-5.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "pattern-0.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "pattern-1.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "pattern-2.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "pattern-3.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "pattern-4.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "shapes-0.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "shapes-1.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "shapes-2.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "shapes-3.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "shapes-4.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "shapes-5.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "stroke-0.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "stroke-1.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "stroke-2.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "stroke-3.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "stroke-4.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "stroke-5.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "stroke-6.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "stroke-7.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "stroke-8.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "text-0.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "text-1.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "text-2.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "text-3.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "text-4.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "text-5.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "transform-0.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "transform-1.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "transform-2.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "transform-3.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "transform-4.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "transform-5.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    }
+  ]
+}

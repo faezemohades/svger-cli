@@ -1,0 +1,6032 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-01T18:03:57.825Z",
+    "node": "v24.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "corpus": "assets/svges",
+    "fixtureCount": 606,
+    "maximumPrecision": 1,
+    "fallbackChain": [
+      {
+        "precision": 1,
+        "tolerance": 0.100000001
+      },
+      {
+        "precision": 2,
+        "tolerance": 0.010000001
+      }
+    ],
+    "baselineLevel": "maximum"
+  },
+  "totals": {
+    "fixtures": 606,
+    "pathsAtMaximum": 1312,
+    "pathsRejectedAtMaximum": 22,
+    "lever1RecoverableBytes": 21780,
+    "lever1RecoveredPaths": 20,
+    "lever2LeadingZeroTokens": 46526,
+    "lever3CubicSegments": 17463,
+    "lever3SmoothableCubics": 2661
+  },
+  "notes": {
+    "lever1": "Bytes recovered by retrying currently-rejected paths at a lower precision that still passes the SAME Euclidean gate. Zero policy risk: candidates are gate-admissible by construction.",
+    "lever2": "Number tokens of the form 0.x / -0.x present in the shipped maximum output; eliding the leading zero saves exactly one byte each with no numeric change.",
+    "lever3": "Cubic segments whose first control point is the exact reflection of the previous outgoing control point; each is byte-equivalent to an S segment that omits it."
+  },
+  "rankings": {
+    "byLever1": [
+      {
+        "file": "instagram-logotype.svg",
+        "leadingZeroTokens": 0,
+        "cubicSegments": 199,
+        "smoothableCubics": 2,
+        "pathsRejectedAtMaximum": 1,
+        "lever1RecoveredPaths": 1,
+        "lever1RecoverableBytes": 3808
+      },
+      {
+        "file": "kubernetes.svg",
+        "leadingZeroTokens": 128,
+        "cubicSegments": 205,
+        "smoothableCubics": 5,
+        "pathsRejectedAtMaximum": 1,
+        "lever1RecoveredPaths": 1,
+        "lever1RecoverableBytes": 3635
+      },
+      {
+        "file": "soundcloud.svg",
+        "leadingZeroTokens": 0,
+        "cubicSegments": 117,
+        "smoothableCubics": 6,
+        "pathsRejectedAtMaximum": 1,
+        "lever1RecoveredPaths": 1,
+        "lever1RecoverableBytes": 2958
+      },
+      {
+        "file": "connectdevelop.svg",
+        "leadingZeroTokens": 0,
+        "cubicSegments": 48,
+        "smoothableCubics": 3,
+        "pathsRejectedAtMaximum": 1,
+        "lever1RecoveredPaths": 1,
+        "lever1RecoverableBytes": 1692
+      },
+      {
+        "file": "intel.svg",
+        "leadingZeroTokens": 0,
+        "cubicSegments": 76,
+        "smoothableCubics": 11,
+        "pathsRejectedAtMaximum": 1,
+        "lever1RecoveredPaths": 1,
+        "lever1RecoverableBytes": 1606
+      },
+      {
+        "file": "discover.svg",
+        "leadingZeroTokens": 0,
+        "cubicSegments": 65,
+        "smoothableCubics": 10,
+        "pathsRejectedAtMaximum": 1,
+        "lever1RecoveredPaths": 1,
+        "lever1RecoverableBytes": 1544
+      },
+      {
+        "file": "ibm.svg",
+        "leadingZeroTokens": 0,
+        "cubicSegments": 8,
+        "smoothableCubics": 0,
+        "pathsRejectedAtMaximum": 1,
+        "lever1RecoveredPaths": 1,
+        "lever1RecoverableBytes": 1057
+      },
+      {
+        "file": "claude.svg",
+        "leadingZeroTokens": 0,
+        "cubicSegments": 1,
+        "smoothableCubics": 0,
+        "pathsRejectedAtMaximum": 1,
+        "lever1RecoveredPaths": 1,
+        "lever1RecoverableBytes": 895
+      },
+      {
+        "file": "diners-club.svg",
+        "leadingZeroTokens": 1427,
+        "cubicSegments": 404,
+        "smoothableCubics": 71,
+        "pathsRejectedAtMaximum": 2,
+        "lever1RecoveredPaths": 2,
+        "lever1RecoverableBytes": 890
+      },
+      {
+        "file": "shopify.svg",
+        "leadingZeroTokens": 0,
+        "cubicSegments": 38,
+        "smoothableCubics": 2,
+        "pathsRejectedAtMaximum": 1,
+        "lever1RecoveredPaths": 1,
+        "lever1RecoverableBytes": 818
+      },
+      {
+        "file": "discord-chat.svg",
+        "leadingZeroTokens": 17,
+        "cubicSegments": 36,
+        "smoothableCubics": 5,
+        "pathsRejectedAtMaximum": 1,
+        "lever1RecoveredPaths": 1,
+        "lever1RecoverableBytes": 610
+      },
+      {
+        "file": "refresh-dollar-1.svg",
+        "leadingZeroTokens": 70,
+        "cubicSegments": 52,
+        "smoothableCubics": 4,
+        "pathsRejectedAtMaximum": 1,
+        "lever1RecoveredPaths": 1,
+        "lever1RecoverableBytes": 443
+      },
+      {
+        "file": "bar-chart-dollar.svg",
+        "leadingZeroTokens": 68,
+        "cubicSegments": 44,
+        "smoothableCubics": 2,
+        "pathsRejectedAtMaximum": 1,
+        "lever1RecoveredPaths": 1,
+        "lever1RecoverableBytes": 418
+      },
+      {
+        "file": "hand-taking-dollar.svg",
+        "leadingZeroTokens": 106,
+        "cubicSegments": 45,
+        "smoothableCubics": 5,
+        "pathsRejectedAtMaximum": 1,
+        "lever1RecoveredPaths": 1,
+        "lever1RecoverableBytes": 418
+      },
+      {
+        "file": "heart.svg",
+        "leadingZeroTokens": 0,
+        "cubicSegments": 12,
+        "smoothableCubics": 1,
+        "pathsRejectedAtMaximum": 1,
+        "lever1RecoveredPaths": 1,
+        "lever1RecoverableBytes": 288
+      },
+      {
+        "file": "car-4.svg",
+        "leadingZeroTokens": 0,
+        "cubicSegments": 20,
+        "smoothableCubics": 4,
+        "pathsRejectedAtMaximum": 1,
+        "lever1RecoveredPaths": 1,
+        "lever1RecoverableBytes": 283
+      },
+      {
+        "file": "car-2.svg",
+        "leadingZeroTokens": 40,
+        "cubicSegments": 26,
+        "smoothableCubics": 7,
+        "pathsRejectedAtMaximum": 1,
+        "lever1RecoveredPaths": 1,
+        "lever1RecoverableBytes": 258
+      },
+      {
+        "file": "webflow.svg",
+        "leadingZeroTokens": 0,
+        "cubicSegments": 2,
+        "smoothableCubics": 0,
+        "pathsRejectedAtMaximum": 1,
+        "lever1RecoveredPaths": 1,
+        "lever1RecoverableBytes": 90
+      },
+      {
+        "file": "volkswagen.svg",
+        "leadingZeroTokens": 8,
+        "cubicSegments": 18,
+        "smoothableCubics": 7,
+        "pathsRejectedAtMaximum": 1,
+        "lever1RecoveredPaths": 1,
+        "lever1RecoverableBytes": 69
+      }
+    ],
+    "byLever2": [
+      {
+        "file": "diners-club.svg",
+        "leadingZeroTokens": 1427,
+        "cubicSegments": 404,
+        "smoothableCubics": 71,
+        "pathsRejectedAtMaximum": 2,
+        "lever1RecoveredPaths": 2,
+        "lever1RecoverableBytes": 890
+      },
+      {
+        "file": "postgresql.svg",
+        "leadingZeroTokens": 713,
+        "cubicSegments": 213,
+        "smoothableCubics": 28,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "cisco.svg",
+        "leadingZeroTokens": 700,
+        "cubicSegments": 156,
+        "smoothableCubics": 44,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "jaguar.svg",
+        "leadingZeroTokens": 655,
+        "cubicSegments": 206,
+        "smoothableCubics": 21,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "ford.svg",
+        "leadingZeroTokens": 437,
+        "cubicSegments": 118,
+        "smoothableCubics": 22,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "nodejs-alt.svg",
+        "leadingZeroTokens": 407,
+        "cubicSegments": 110,
+        "smoothableCubics": 16,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "yarn.svg",
+        "leadingZeroTokens": 407,
+        "cubicSegments": 119,
+        "smoothableCubics": 12,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "apple-pay.svg",
+        "leadingZeroTokens": 396,
+        "cubicSegments": 88,
+        "smoothableCubics": 23,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "amazon.svg",
+        "leadingZeroTokens": 394,
+        "cubicSegments": 104,
+        "smoothableCubics": 12,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "mastercard.svg",
+        "leadingZeroTokens": 373,
+        "cubicSegments": 98,
+        "smoothableCubics": 12,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "safari.svg",
+        "leadingZeroTokens": 356,
+        "cubicSegments": 60,
+        "smoothableCubics": 3,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "dribbble.svg",
+        "leadingZeroTokens": 355,
+        "cubicSegments": 100,
+        "smoothableCubics": 14,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "reddit.svg",
+        "leadingZeroTokens": 341,
+        "cubicSegments": 82,
+        "smoothableCubics": 18,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "brave.svg",
+        "leadingZeroTokens": 329,
+        "cubicSegments": 104,
+        "smoothableCubics": 17,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "mailchimp.svg",
+        "leadingZeroTokens": 316,
+        "cubicSegments": 98,
+        "smoothableCubics": 4,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "cloudflare.svg",
+        "leadingZeroTokens": 313,
+        "cubicSegments": 69,
+        "smoothableCubics": 15,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "snapchat.svg",
+        "leadingZeroTokens": 313,
+        "cubicSegments": 90,
+        "smoothableCubics": 9,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "coral.svg",
+        "leadingZeroTokens": 312,
+        "cubicSegments": 100,
+        "smoothableCubics": 24,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "audi.svg",
+        "leadingZeroTokens": 304,
+        "cubicSegments": 94,
+        "smoothableCubics": 31,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "nissan.svg",
+        "leadingZeroTokens": 303,
+        "cubicSegments": 101,
+        "smoothableCubics": 10,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      }
+    ],
+    "byLever3": [
+      {
+        "file": "diners-club.svg",
+        "leadingZeroTokens": 1427,
+        "cubicSegments": 404,
+        "smoothableCubics": 71,
+        "pathsRejectedAtMaximum": 2,
+        "lever1RecoveredPaths": 2,
+        "lever1RecoverableBytes": 890
+      },
+      {
+        "file": "cisco.svg",
+        "leadingZeroTokens": 700,
+        "cubicSegments": 156,
+        "smoothableCubics": 44,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "instagram.svg",
+        "leadingZeroTokens": 276,
+        "cubicSegments": 132,
+        "smoothableCubics": 34,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "audi.svg",
+        "leadingZeroTokens": 304,
+        "cubicSegments": 94,
+        "smoothableCubics": 31,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "postgresql.svg",
+        "leadingZeroTokens": 713,
+        "cubicSegments": 213,
+        "smoothableCubics": 28,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "coral.svg",
+        "leadingZeroTokens": 312,
+        "cubicSegments": 100,
+        "smoothableCubics": 24,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "apple-pay.svg",
+        "leadingZeroTokens": 396,
+        "cubicSegments": 88,
+        "smoothableCubics": 23,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "apple-music.svg",
+        "leadingZeroTokens": 264,
+        "cubicSegments": 75,
+        "smoothableCubics": 22,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "ford.svg",
+        "leadingZeroTokens": 437,
+        "cubicSegments": 118,
+        "smoothableCubics": 22,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "bittorrent.svg",
+        "leadingZeroTokens": 256,
+        "cubicSegments": 106,
+        "smoothableCubics": 21,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "jaguar.svg",
+        "leadingZeroTokens": 655,
+        "cubicSegments": 206,
+        "smoothableCubics": 21,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "netlify.svg",
+        "leadingZeroTokens": 220,
+        "cubicSegments": 110,
+        "smoothableCubics": 21,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "toyota.svg",
+        "leadingZeroTokens": 138,
+        "cubicSegments": 80,
+        "smoothableCubics": 21,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "gauge-1.svg",
+        "leadingZeroTokens": 234,
+        "cubicSegments": 68,
+        "smoothableCubics": 18,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "globe-1.svg",
+        "leadingZeroTokens": 176,
+        "cubicSegments": 70,
+        "smoothableCubics": 18,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "payoneer.svg",
+        "leadingZeroTokens": 190,
+        "cubicSegments": 54,
+        "smoothableCubics": 18,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "reddit.svg",
+        "leadingZeroTokens": 341,
+        "cubicSegments": 82,
+        "smoothableCubics": 18,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "500px.svg",
+        "leadingZeroTokens": 267,
+        "cubicSegments": 87,
+        "smoothableCubics": 17,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "brave.svg",
+        "leadingZeroTokens": 329,
+        "cubicSegments": 104,
+        "smoothableCubics": 17,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      },
+      {
+        "file": "nodejs-alt.svg",
+        "leadingZeroTokens": 407,
+        "cubicSegments": 110,
+        "smoothableCubics": 16,
+        "pathsRejectedAtMaximum": 0,
+        "lever1RecoveredPaths": 0,
+        "lever1RecoverableBytes": 0
+      }
+    ]
+  },
+  "perFile": [
+    {
+      "file": "500px.svg",
+      "leadingZeroTokens": 267,
+      "cubicSegments": 87,
+      "smoothableCubics": 17,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "adobe.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "adonis.svg",
+      "leadingZeroTokens": 28,
+      "cubicSegments": 16,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "aeroplane-1.svg",
+      "leadingZeroTokens": 118,
+      "cubicSegments": 27,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "agenda.svg",
+      "leadingZeroTokens": 26,
+      "cubicSegments": 10,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "airbnb.svg",
+      "leadingZeroTokens": 179,
+      "cubicSegments": 62,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "airtable.svg",
+      "leadingZeroTokens": 77,
+      "cubicSegments": 22,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "alarm-1.svg",
+      "leadingZeroTokens": 61,
+      "cubicSegments": 25,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "align-text-center.svg",
+      "leadingZeroTokens": 65,
+      "cubicSegments": 16,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "align-text-left.svg",
+      "leadingZeroTokens": 65,
+      "cubicSegments": 16,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "align-text-right.svg",
+      "leadingZeroTokens": 50,
+      "cubicSegments": 16,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "alpinejs.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "amazon-original.svg",
+      "leadingZeroTokens": 89,
+      "cubicSegments": 39,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "amazon-pay.svg",
+      "leadingZeroTokens": 210,
+      "cubicSegments": 60,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "amazon.svg",
+      "leadingZeroTokens": 394,
+      "cubicSegments": 104,
+      "smoothableCubics": 12,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "ambulance-1.svg",
+      "leadingZeroTokens": 100,
+      "cubicSegments": 36,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "amd.svg",
+      "leadingZeroTokens": 8,
+      "cubicSegments": 4,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "amex.svg",
+      "leadingZeroTokens": 13,
+      "cubicSegments": 8,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "anchor.svg",
+      "leadingZeroTokens": 62,
+      "cubicSegments": 26,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "android-old.svg",
+      "leadingZeroTokens": 180,
+      "cubicSegments": 54,
+      "smoothableCubics": 10,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "android.svg",
+      "leadingZeroTokens": 144,
+      "cubicSegments": 40,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "angellist.svg",
+      "leadingZeroTokens": 100,
+      "cubicSegments": 46,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "angle-double-down.svg",
+      "leadingZeroTokens": 40,
+      "cubicSegments": 10,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "angle-double-left.svg",
+      "leadingZeroTokens": 36,
+      "cubicSegments": 10,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "angle-double-right.svg",
+      "leadingZeroTokens": 36,
+      "cubicSegments": 10,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "angle-double-up.svg",
+      "leadingZeroTokens": 40,
+      "cubicSegments": 10,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "angular.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "app-store.svg",
+      "leadingZeroTokens": 68,
+      "cubicSegments": 25,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "apple-brand.svg",
+      "leadingZeroTokens": 26,
+      "cubicSegments": 19,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "apple-music-alt.svg",
+      "leadingZeroTokens": 205,
+      "cubicSegments": 45,
+      "smoothableCubics": 12,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "apple-music.svg",
+      "leadingZeroTokens": 264,
+      "cubicSegments": 75,
+      "smoothableCubics": 22,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "apple-pay.svg",
+      "leadingZeroTokens": 396,
+      "cubicSegments": 88,
+      "smoothableCubics": 23,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "arc-browser.svg",
+      "leadingZeroTokens": 81,
+      "cubicSegments": 30,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "arrow-all-direction.svg",
+      "leadingZeroTokens": 145,
+      "cubicSegments": 32,
+      "smoothableCubics": 11,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "arrow-angular-top-left.svg",
+      "leadingZeroTokens": 33,
+      "cubicSegments": 8,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "arrow-angular-top-right.svg",
+      "leadingZeroTokens": 35,
+      "cubicSegments": 8,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "arrow-both-direction-horizontal-1.svg",
+      "leadingZeroTokens": 43,
+      "cubicSegments": 11,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "arrow-both-direction-vertical-1.svg",
+      "leadingZeroTokens": 43,
+      "cubicSegments": 11,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "arrow-downward.svg",
+      "leadingZeroTokens": 37,
+      "cubicSegments": 8,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "arrow-left-circle.svg",
+      "leadingZeroTokens": 33,
+      "cubicSegments": 16,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "arrow-left.svg",
+      "leadingZeroTokens": 37,
+      "cubicSegments": 8,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "arrow-right-circle.svg",
+      "leadingZeroTokens": 37,
+      "cubicSegments": 16,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "arrow-right.svg",
+      "leadingZeroTokens": 37,
+      "cubicSegments": 9,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "arrow-upward.svg",
+      "leadingZeroTokens": 37,
+      "cubicSegments": 8,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "asana.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 12,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "astro.svg",
+      "leadingZeroTokens": 70,
+      "cubicSegments": 23,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "atlassian.svg",
+      "leadingZeroTokens": 26,
+      "cubicSegments": 9,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "audi-alt.svg",
+      "leadingZeroTokens": 171,
+      "cubicSegments": 60,
+      "smoothableCubics": 9,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "audi.svg",
+      "leadingZeroTokens": 304,
+      "cubicSegments": 94,
+      "smoothableCubics": 31,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "aws.svg",
+      "leadingZeroTokens": 199,
+      "cubicSegments": 63,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "azure.svg",
+      "leadingZeroTokens": 1,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "badge-decagram-percent.svg",
+      "leadingZeroTokens": 163,
+      "cubicSegments": 52,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "balloons.svg",
+      "leadingZeroTokens": 62,
+      "cubicSegments": 29,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "ban-2.svg",
+      "leadingZeroTokens": 2,
+      "cubicSegments": 10,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bar-chart-4.svg",
+      "leadingZeroTokens": 79,
+      "cubicSegments": 24,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bar-chart-dollar.svg",
+      "leadingZeroTokens": 68,
+      "cubicSegments": 44,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 1,
+      "lever1RecoveredPaths": 1,
+      "lever1RecoverableBytes": 418
+    },
+    {
+      "file": "basket-shopping-3.svg",
+      "leadingZeroTokens": 89,
+      "cubicSegments": 26,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "beat.svg",
+      "leadingZeroTokens": 62,
+      "cubicSegments": 14,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "behance.svg",
+      "leadingZeroTokens": 159,
+      "cubicSegments": 49,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bell-1.svg",
+      "leadingZeroTokens": 28,
+      "cubicSegments": 16,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bike.svg",
+      "leadingZeroTokens": 63,
+      "cubicSegments": 32,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bing.svg",
+      "leadingZeroTokens": 283,
+      "cubicSegments": 78,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bitbucket.svg",
+      "leadingZeroTokens": 40,
+      "cubicSegments": 28,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bitcoin.svg",
+      "leadingZeroTokens": 69,
+      "cubicSegments": 25,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bittorrent.svg",
+      "leadingZeroTokens": 256,
+      "cubicSegments": 106,
+      "smoothableCubics": 21,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "blogger-alt.svg",
+      "leadingZeroTokens": 83,
+      "cubicSegments": 28,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "blogger.svg",
+      "leadingZeroTokens": 136,
+      "cubicSegments": 36,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bluetooth-logo.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 4,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bluetooth.svg",
+      "leadingZeroTokens": 58,
+      "cubicSegments": 14,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bmw.svg",
+      "leadingZeroTokens": 42,
+      "cubicSegments": 35,
+      "smoothableCubics": 13,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "board-writing-3.svg",
+      "leadingZeroTokens": 47,
+      "cubicSegments": 16,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bold.svg",
+      "leadingZeroTokens": 17,
+      "cubicSegments": 12,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bolt-2.svg",
+      "leadingZeroTokens": 68,
+      "cubicSegments": 13,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bolt-3.svg",
+      "leadingZeroTokens": 52,
+      "cubicSegments": 12,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "book-1.svg",
+      "leadingZeroTokens": 38,
+      "cubicSegments": 15,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bookmark-1.svg",
+      "leadingZeroTokens": 33,
+      "cubicSegments": 10,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bookmark-circle.svg",
+      "leadingZeroTokens": 37,
+      "cubicSegments": 18,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "books-2.svg",
+      "leadingZeroTokens": 76,
+      "cubicSegments": 25,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bootstrap-5-square.svg",
+      "leadingZeroTokens": 14,
+      "cubicSegments": 13,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bootstrap-5.svg",
+      "leadingZeroTokens": 37,
+      "cubicSegments": 24,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "box-archive-1.svg",
+      "leadingZeroTokens": 52,
+      "cubicSegments": 16,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "box-closed.svg",
+      "leadingZeroTokens": 33,
+      "cubicSegments": 10,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "box-gift-1.svg",
+      "leadingZeroTokens": 45,
+      "cubicSegments": 24,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "brave.svg",
+      "leadingZeroTokens": 329,
+      "cubicSegments": 104,
+      "smoothableCubics": 17,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bricks.svg",
+      "leadingZeroTokens": 37,
+      "cubicSegments": 14,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bridge-3.svg",
+      "leadingZeroTokens": 57,
+      "cubicSegments": 18,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "briefcase-1.svg",
+      "leadingZeroTokens": 20,
+      "cubicSegments": 12,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "briefcase-2.svg",
+      "leadingZeroTokens": 30,
+      "cubicSegments": 16,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "briefcase-plus-1.svg",
+      "leadingZeroTokens": 60,
+      "cubicSegments": 20,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "brush-1-rotated.svg",
+      "leadingZeroTokens": 58,
+      "cubicSegments": 16,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "brush-2.svg",
+      "leadingZeroTokens": 106,
+      "cubicSegments": 29,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "btc.svg",
+      "leadingZeroTokens": 10,
+      "cubicSegments": 14,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bug-1.svg",
+      "leadingZeroTokens": 101,
+      "cubicSegments": 31,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "buildings-1.svg",
+      "leadingZeroTokens": 71,
+      "cubicSegments": 24,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bulb-2.svg",
+      "leadingZeroTokens": 56,
+      "cubicSegments": 25,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bulb-4.svg",
+      "leadingZeroTokens": 136,
+      "cubicSegments": 42,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "burger-1.svg",
+      "leadingZeroTokens": 37,
+      "cubicSegments": 16,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "burger-drink.svg",
+      "leadingZeroTokens": 71,
+      "cubicSegments": 22,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "bus-1.svg",
+      "leadingZeroTokens": 56,
+      "cubicSegments": 24,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "busket-ball.svg",
+      "leadingZeroTokens": 10,
+      "cubicSegments": 20,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "cake-1.svg",
+      "leadingZeroTokens": 71,
+      "cubicSegments": 24,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "calculator-1.svg",
+      "leadingZeroTokens": 170,
+      "cubicSegments": 36,
+      "smoothableCubics": 9,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "calculator-2.svg",
+      "leadingZeroTokens": 205,
+      "cubicSegments": 48,
+      "smoothableCubics": 13,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "calendar-days.svg",
+      "leadingZeroTokens": 135,
+      "cubicSegments": 36,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "camera-1.svg",
+      "leadingZeroTokens": 39,
+      "cubicSegments": 24,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "camera-movie-1.svg",
+      "leadingZeroTokens": 25,
+      "cubicSegments": 24,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "candy-cane-2.svg",
+      "leadingZeroTokens": 34,
+      "cubicSegments": 16,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "candy-round-1.svg",
+      "leadingZeroTokens": 25,
+      "cubicSegments": 16,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "canva.svg",
+      "leadingZeroTokens": 277,
+      "cubicSegments": 79,
+      "smoothableCubics": 12,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "capsule-1.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 8,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "car-2.svg",
+      "leadingZeroTokens": 40,
+      "cubicSegments": 26,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 1,
+      "lever1RecoveredPaths": 1,
+      "lever1RecoverableBytes": 258
+    },
+    {
+      "file": "car-4.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 20,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 1,
+      "lever1RecoveredPaths": 1,
+      "lever1RecoverableBytes": 283
+    },
+    {
+      "file": "car-6.svg",
+      "leadingZeroTokens": 69,
+      "cubicSegments": 26,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "caravan-1.svg",
+      "leadingZeroTokens": 26,
+      "cubicSegments": 16,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "cart-1.svg",
+      "leadingZeroTokens": 45,
+      "cubicSegments": 20,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "cart-2.svg",
+      "leadingZeroTokens": 32,
+      "cubicSegments": 18,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "cash-app.svg",
+      "leadingZeroTokens": 140,
+      "cubicSegments": 44,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "certificate-badge-1.svg",
+      "leadingZeroTokens": 59,
+      "cubicSegments": 28,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "chat-bubble-2.svg",
+      "leadingZeroTokens": 105,
+      "cubicSegments": 42,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "check-circle-1.svg",
+      "leadingZeroTokens": 20,
+      "cubicSegments": 13,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "check-square-2.svg",
+      "leadingZeroTokens": 46,
+      "cubicSegments": 13,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "check.svg",
+      "leadingZeroTokens": 20,
+      "cubicSegments": 5,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "chevron-down-circle.svg",
+      "leadingZeroTokens": 20,
+      "cubicSegments": 13,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "chevron-down.svg",
+      "leadingZeroTokens": 20,
+      "cubicSegments": 5,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "chevron-left-circle.svg",
+      "leadingZeroTokens": 20,
+      "cubicSegments": 13,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "chevron-left.svg",
+      "leadingZeroTokens": 20,
+      "cubicSegments": 5,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "chevron-right-circle.svg",
+      "leadingZeroTokens": 20,
+      "cubicSegments": 13,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "chevron-up-circle.svg",
+      "leadingZeroTokens": 20,
+      "cubicSegments": 13,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "chevron-up.svg",
+      "leadingZeroTokens": 20,
+      "cubicSegments": 5,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "chrome.svg",
+      "leadingZeroTokens": 44,
+      "cubicSegments": 22,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "chromecast.svg",
+      "leadingZeroTokens": 2,
+      "cubicSegments": 9,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "cisco.svg",
+      "leadingZeroTokens": 700,
+      "cubicSegments": 156,
+      "smoothableCubics": 44,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "claude.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 1,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 1,
+      "lever1RecoveredPaths": 1,
+      "lever1RecoverableBytes": 895
+    },
+    {
+      "file": "clickup.svg",
+      "leadingZeroTokens": 1,
+      "cubicSegments": 4,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "clipboard.svg",
+      "leadingZeroTokens": 26,
+      "cubicSegments": 16,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "cloud-2.svg",
+      "leadingZeroTokens": 11,
+      "cubicSegments": 14,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "cloud-bolt-1.svg",
+      "leadingZeroTokens": 81,
+      "cubicSegments": 28,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "cloud-bolt-2.svg",
+      "leadingZeroTokens": 89,
+      "cubicSegments": 29,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "cloud-check-circle.svg",
+      "leadingZeroTokens": 44,
+      "cubicSegments": 30,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "cloud-download.svg",
+      "leadingZeroTokens": 59,
+      "cubicSegments": 23,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "cloud-iot-2.svg",
+      "leadingZeroTokens": 83,
+      "cubicSegments": 42,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "cloud-rain.svg",
+      "leadingZeroTokens": 88,
+      "cubicSegments": 30,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "cloud-refresh-clockwise.svg",
+      "leadingZeroTokens": 132,
+      "cubicSegments": 45,
+      "smoothableCubics": 9,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "cloud-sun.svg",
+      "leadingZeroTokens": 74,
+      "cubicSegments": 43,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "cloud-upload.svg",
+      "leadingZeroTokens": 59,
+      "cubicSegments": 23,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "cloudflare.svg",
+      "leadingZeroTokens": 313,
+      "cubicSegments": 69,
+      "smoothableCubics": 15,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "code-1.svg",
+      "leadingZeroTokens": 63,
+      "cubicSegments": 14,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "code-s.svg",
+      "leadingZeroTokens": 87,
+      "cubicSegments": 24,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "codepen.svg",
+      "leadingZeroTokens": 22,
+      "cubicSegments": 7,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "coffee-cup-2.svg",
+      "leadingZeroTokens": 81,
+      "cubicSegments": 28,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "coinbase.svg",
+      "leadingZeroTokens": 259,
+      "cubicSegments": 63,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "colour-palette-3.svg",
+      "leadingZeroTokens": 71,
+      "cubicSegments": 33,
+      "smoothableCubics": 9,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "comment-1-share.svg",
+      "leadingZeroTokens": 60,
+      "cubicSegments": 23,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "comment-1-text.svg",
+      "leadingZeroTokens": 58,
+      "cubicSegments": 20,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "comment-1.svg",
+      "leadingZeroTokens": 23,
+      "cubicSegments": 12,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "compass-drafting-2.svg",
+      "leadingZeroTokens": 98,
+      "cubicSegments": 28,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "connectdevelop.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 48,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 1,
+      "lever1RecoveredPaths": 1,
+      "lever1RecoverableBytes": 1692
+    },
+    {
+      "file": "copilot.svg",
+      "leadingZeroTokens": 59,
+      "cubicSegments": 32,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "coral.svg",
+      "leadingZeroTokens": 312,
+      "cubicSegments": 100,
+      "smoothableCubics": 24,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "cpanel.svg",
+      "leadingZeroTokens": 166,
+      "cubicSegments": 40,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "crane-4.svg",
+      "leadingZeroTokens": 81,
+      "cubicSegments": 28,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "creative-commons.svg",
+      "leadingZeroTokens": 28,
+      "cubicSegments": 24,
+      "smoothableCubics": 10,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "credit-card-multiple.svg",
+      "leadingZeroTokens": 24,
+      "cubicSegments": 12,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "crop-2.svg",
+      "leadingZeroTokens": 28,
+      "cubicSegments": 11,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "crown-3.svg",
+      "leadingZeroTokens": 36,
+      "cubicSegments": 12,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "css3.svg",
+      "leadingZeroTokens": 59,
+      "cubicSegments": 20,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "dashboard-square-1.svg",
+      "leadingZeroTokens": 76,
+      "cubicSegments": 32,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "database-2.svg",
+      "leadingZeroTokens": 130,
+      "cubicSegments": 54,
+      "smoothableCubics": 13,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "deno.svg",
+      "leadingZeroTokens": 248,
+      "cubicSegments": 64,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "dev.svg",
+      "leadingZeroTokens": 32,
+      "cubicSegments": 13,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "dialogflow.svg",
+      "leadingZeroTokens": 22,
+      "cubicSegments": 8,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "diamonds-1.svg",
+      "leadingZeroTokens": 25,
+      "cubicSegments": 8,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "diamonds-2.svg",
+      "leadingZeroTokens": 37,
+      "cubicSegments": 10,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "digitalocean.svg",
+      "leadingZeroTokens": 2,
+      "cubicSegments": 6,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "diners-club.svg",
+      "leadingZeroTokens": 1427,
+      "cubicSegments": 404,
+      "smoothableCubics": 71,
+      "pathsRejectedAtMaximum": 2,
+      "lever1RecoveredPaths": 2,
+      "lever1RecoverableBytes": 890
+    },
+    {
+      "file": "direction-ltr.svg",
+      "leadingZeroTokens": 69,
+      "cubicSegments": 18,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "direction-rtl.svg",
+      "leadingZeroTokens": 69,
+      "cubicSegments": 18,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "discord-chat.svg",
+      "leadingZeroTokens": 17,
+      "cubicSegments": 36,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 1,
+      "lever1RecoveredPaths": 1,
+      "lever1RecoverableBytes": 610
+    },
+    {
+      "file": "discord.svg",
+      "leadingZeroTokens": 40,
+      "cubicSegments": 24,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "discover.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 65,
+      "smoothableCubics": 10,
+      "pathsRejectedAtMaximum": 1,
+      "lever1RecoveredPaths": 1,
+      "lever1RecoverableBytes": 1544
+    },
+    {
+      "file": "docker.svg",
+      "leadingZeroTokens": 22,
+      "cubicSegments": 9,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "dollar-circle.svg",
+      "leadingZeroTokens": 78,
+      "cubicSegments": 28,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "dollar.svg",
+      "leadingZeroTokens": 59,
+      "cubicSegments": 20,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "double-quotes-end-1.svg",
+      "leadingZeroTokens": 76,
+      "cubicSegments": 34,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "download-1.svg",
+      "leadingZeroTokens": 58,
+      "cubicSegments": 16,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "download-circle-1.svg",
+      "leadingZeroTokens": 33,
+      "cubicSegments": 16,
+      "smoothableCubics": 10,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "dribbble-symbol.svg",
+      "leadingZeroTokens": 54,
+      "cubicSegments": 31,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "dribbble.svg",
+      "leadingZeroTokens": 355,
+      "cubicSegments": 100,
+      "smoothableCubics": 14,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "drizzle.svg",
+      "leadingZeroTokens": 67,
+      "cubicSegments": 16,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "dropbox.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "drupal.svg",
+      "leadingZeroTokens": 163,
+      "cubicSegments": 58,
+      "smoothableCubics": 9,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "dumbbell-1.svg",
+      "leadingZeroTokens": 52,
+      "cubicSegments": 16,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "edge.svg",
+      "leadingZeroTokens": 3,
+      "cubicSegments": 10,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "emoji-expressionless-flat-eyes.svg",
+      "leadingZeroTokens": 50,
+      "cubicSegments": 20,
+      "smoothableCubics": 11,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "emoji-expressionless.svg",
+      "leadingZeroTokens": 32,
+      "cubicSegments": 20,
+      "smoothableCubics": 14,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "emoji-grin.svg",
+      "leadingZeroTokens": 34,
+      "cubicSegments": 24,
+      "smoothableCubics": 10,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "emoji-sad.svg",
+      "leadingZeroTokens": 35,
+      "cubicSegments": 24,
+      "smoothableCubics": 11,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "emoji-smile-side.svg",
+      "leadingZeroTokens": 30,
+      "cubicSegments": 22,
+      "smoothableCubics": 10,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "emoji-smile-sunglass.svg",
+      "leadingZeroTokens": 41,
+      "cubicSegments": 22,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "emoji-smile-tongue.svg",
+      "leadingZeroTokens": 120,
+      "cubicSegments": 41,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "emoji-smile.svg",
+      "leadingZeroTokens": 33,
+      "cubicSegments": 24,
+      "smoothableCubics": 13,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "enter-down.svg",
+      "leadingZeroTokens": 59,
+      "cubicSegments": 18,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "enter.svg",
+      "leadingZeroTokens": 59,
+      "cubicSegments": 18,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "envato.svg",
+      "leadingZeroTokens": 71,
+      "cubicSegments": 18,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "envelope-1.svg",
+      "leadingZeroTokens": 35,
+      "cubicSegments": 14,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "eraser-1.svg",
+      "leadingZeroTokens": 53,
+      "cubicSegments": 14,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "ethereum-logo.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "euro.svg",
+      "leadingZeroTokens": 78,
+      "cubicSegments": 24,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "exit-up.svg",
+      "leadingZeroTokens": 53,
+      "cubicSegments": 18,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "exit.svg",
+      "leadingZeroTokens": 59,
+      "cubicSegments": 18,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "expand-arrow-1.svg",
+      "leadingZeroTokens": 102,
+      "cubicSegments": 24,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "expand-square-4.svg",
+      "leadingZeroTokens": 90,
+      "cubicSegments": 24,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "expressjs.svg",
+      "leadingZeroTokens": 28,
+      "cubicSegments": 13,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "eye.svg",
+      "leadingZeroTokens": 14,
+      "cubicSegments": 20,
+      "smoothableCubics": 9,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "facebook-messenger.svg",
+      "leadingZeroTokens": 43,
+      "cubicSegments": 14,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "facebook-rounded.svg",
+      "leadingZeroTokens": 10,
+      "cubicSegments": 8,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "facebook-square.svg",
+      "leadingZeroTokens": 8,
+      "cubicSegments": 6,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "facebook.svg",
+      "leadingZeroTokens": 9,
+      "cubicSegments": 10,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "facetime.svg",
+      "leadingZeroTokens": 11,
+      "cubicSegments": 8,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "figma.svg",
+      "leadingZeroTokens": 10,
+      "cubicSegments": 25,
+      "smoothableCubics": 9,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "file-format-zip.svg",
+      "leadingZeroTokens": 143,
+      "cubicSegments": 59,
+      "smoothableCubics": 12,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "file-multiple.svg",
+      "leadingZeroTokens": 31,
+      "cubicSegments": 16,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "file-pencil.svg",
+      "leadingZeroTokens": 63,
+      "cubicSegments": 16,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "file-plus-circle.svg",
+      "leadingZeroTokens": 67,
+      "cubicSegments": 26,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "file-question.svg",
+      "leadingZeroTokens": 91,
+      "cubicSegments": 28,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "file-xmark.svg",
+      "leadingZeroTokens": 52,
+      "cubicSegments": 16,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "firebase.svg",
+      "leadingZeroTokens": 9,
+      "cubicSegments": 4,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "firefox.svg",
+      "leadingZeroTokens": 172,
+      "cubicSegments": 64,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "firework-rocket-4.svg",
+      "leadingZeroTokens": 68,
+      "cubicSegments": 22,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "fitbit.svg",
+      "leadingZeroTokens": 88,
+      "cubicSegments": 52,
+      "smoothableCubics": 13,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "flag-1.svg",
+      "leadingZeroTokens": 33,
+      "cubicSegments": 10,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "flag-2.svg",
+      "leadingZeroTokens": 43,
+      "cubicSegments": 14,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "flickr.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 8,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "floppy-disk-1.svg",
+      "leadingZeroTokens": 52,
+      "cubicSegments": 18,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "flower-2.svg",
+      "leadingZeroTokens": 288,
+      "cubicSegments": 102,
+      "smoothableCubics": 12,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "flutter.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "folder-1.svg",
+      "leadingZeroTokens": 27,
+      "cubicSegments": 12,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "ford.svg",
+      "leadingZeroTokens": 437,
+      "cubicSegments": 118,
+      "smoothableCubics": 22,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "framer.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "funnel-1.svg",
+      "leadingZeroTokens": 54,
+      "cubicSegments": 16,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "gallery.svg",
+      "leadingZeroTokens": 50,
+      "cubicSegments": 19,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "game-pad-modern-1.svg",
+      "leadingZeroTokens": 142,
+      "cubicSegments": 34,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "gatsby.svg",
+      "leadingZeroTokens": 2,
+      "cubicSegments": 11,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "gauge-1.svg",
+      "leadingZeroTokens": 234,
+      "cubicSegments": 68,
+      "smoothableCubics": 18,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "gear-1.svg",
+      "leadingZeroTokens": 100,
+      "cubicSegments": 44,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "gears-3.svg",
+      "leadingZeroTokens": 165,
+      "cubicSegments": 63,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "gemini.svg",
+      "leadingZeroTokens": 4,
+      "cubicSegments": 4,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "git.svg",
+      "leadingZeroTokens": 57,
+      "cubicSegments": 18,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "github.svg",
+      "leadingZeroTokens": 46,
+      "cubicSegments": 25,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "glass-juice-1.svg",
+      "leadingZeroTokens": 46,
+      "cubicSegments": 13,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "globe-1.svg",
+      "leadingZeroTokens": 176,
+      "cubicSegments": 70,
+      "smoothableCubics": 18,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "globe-stand.svg",
+      "leadingZeroTokens": 48,
+      "cubicSegments": 23,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "go.svg",
+      "leadingZeroTokens": 156,
+      "cubicSegments": 50,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "goodreads.svg",
+      "leadingZeroTokens": 31,
+      "cubicSegments": 23,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "google-cloud.svg",
+      "leadingZeroTokens": 129,
+      "cubicSegments": 39,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "google-drive.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "google-meet.svg",
+      "leadingZeroTokens": 13,
+      "cubicSegments": 5,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "google-pay.svg",
+      "leadingZeroTokens": 222,
+      "cubicSegments": 54,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "google-wallet.svg",
+      "leadingZeroTokens": 18,
+      "cubicSegments": 16,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "google.svg",
+      "leadingZeroTokens": 3,
+      "cubicSegments": 9,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "graduation-cap-1.svg",
+      "leadingZeroTokens": 100,
+      "cubicSegments": 29,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "grammarly.svg",
+      "leadingZeroTokens": 78,
+      "cubicSegments": 27,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "hacker-news.svg",
+      "leadingZeroTokens": 2,
+      "cubicSegments": 2,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "hammer-1.svg",
+      "leadingZeroTokens": 23,
+      "cubicSegments": 10,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "hammer-2.svg",
+      "leadingZeroTokens": 28,
+      "cubicSegments": 11,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "hand-mic.svg",
+      "leadingZeroTokens": 21,
+      "cubicSegments": 12,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "hand-shake.svg",
+      "leadingZeroTokens": 122,
+      "cubicSegments": 33,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "hand-stop.svg",
+      "leadingZeroTokens": 128,
+      "cubicSegments": 42,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "hand-taking-dollar.svg",
+      "leadingZeroTokens": 106,
+      "cubicSegments": 45,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 1,
+      "lever1RecoveredPaths": 1,
+      "lever1RecoverableBytes": 418
+    },
+    {
+      "file": "hand-taking-leaf-1.svg",
+      "leadingZeroTokens": 160,
+      "cubicSegments": 48,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "hand-taking-user.svg",
+      "leadingZeroTokens": 148,
+      "cubicSegments": 39,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "hashnode.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 8,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "hat-chef-3.svg",
+      "leadingZeroTokens": 49,
+      "cubicSegments": 20,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "headphone-1.svg",
+      "leadingZeroTokens": 55,
+      "cubicSegments": 23,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "heart.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 12,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 1,
+      "lever1RecoveredPaths": 1,
+      "lever1RecoverableBytes": 288
+    },
+    {
+      "file": "helicopter-2.svg",
+      "leadingZeroTokens": 76,
+      "cubicSegments": 24,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "helmet-safety-1.svg",
+      "leadingZeroTokens": 72,
+      "cubicSegments": 22,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "hierarchy-1.svg",
+      "leadingZeroTokens": 174,
+      "cubicSegments": 54,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "highlighter-1.svg",
+      "leadingZeroTokens": 59,
+      "cubicSegments": 16,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "highlighter-2.svg",
+      "leadingZeroTokens": 70,
+      "cubicSegments": 17,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "home-2.svg",
+      "leadingZeroTokens": 47,
+      "cubicSegments": 16,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "hospital-2.svg",
+      "leadingZeroTokens": 72,
+      "cubicSegments": 18,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "hourglass.svg",
+      "leadingZeroTokens": 30,
+      "cubicSegments": 20,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "html5.svg",
+      "leadingZeroTokens": 7,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "ibm.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 8,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 1,
+      "lever1RecoveredPaths": 1,
+      "lever1RecoverableBytes": 1057
+    },
+    {
+      "file": "id-card.svg",
+      "leadingZeroTokens": 79,
+      "cubicSegments": 26,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "imdb.svg",
+      "leadingZeroTokens": 145,
+      "cubicSegments": 41,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "indent.svg",
+      "leadingZeroTokens": 80,
+      "cubicSegments": 31,
+      "smoothableCubics": 12,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "info.svg",
+      "leadingZeroTokens": 46,
+      "cubicSegments": 9,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "injection-1.svg",
+      "leadingZeroTokens": 62,
+      "cubicSegments": 17,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "instagram-logotype.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 199,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 1,
+      "lever1RecoveredPaths": 1,
+      "lever1RecoverableBytes": 3808
+    },
+    {
+      "file": "instagram.svg",
+      "leadingZeroTokens": 276,
+      "cubicSegments": 132,
+      "smoothableCubics": 34,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "intel.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 76,
+      "smoothableCubics": 11,
+      "pathsRejectedAtMaximum": 1,
+      "lever1RecoveredPaths": 1,
+      "lever1RecoverableBytes": 1606
+    },
+    {
+      "file": "ios.svg",
+      "leadingZeroTokens": 75,
+      "cubicSegments": 40,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "island-2.svg",
+      "leadingZeroTokens": 90,
+      "cubicSegments": 47,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "jaguar.svg",
+      "leadingZeroTokens": 655,
+      "cubicSegments": 206,
+      "smoothableCubics": 21,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "jamstack.svg",
+      "leadingZeroTokens": 24,
+      "cubicSegments": 26,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "java.svg",
+      "leadingZeroTokens": 78,
+      "cubicSegments": 37,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "javascript.svg",
+      "leadingZeroTokens": 39,
+      "cubicSegments": 16,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "jcb.svg",
+      "leadingZeroTokens": 74,
+      "cubicSegments": 34,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "joomla.svg",
+      "leadingZeroTokens": 21,
+      "cubicSegments": 31,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "jsfiddle.svg",
+      "leadingZeroTokens": 125,
+      "cubicSegments": 55,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "key-1.svg",
+      "leadingZeroTokens": 25,
+      "cubicSegments": 14,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "keyboard.svg",
+      "leadingZeroTokens": 173,
+      "cubicSegments": 44,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "knife-fork-1.svg",
+      "leadingZeroTokens": 41,
+      "cubicSegments": 21,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "kubernetes.svg",
+      "leadingZeroTokens": 128,
+      "cubicSegments": 205,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 1,
+      "lever1RecoveredPaths": 1,
+      "lever1RecoverableBytes": 3635
+    },
+    {
+      "file": "label-dollar-2.svg",
+      "leadingZeroTokens": 112,
+      "cubicSegments": 34,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "laptop-2.svg",
+      "leadingZeroTokens": 37,
+      "cubicSegments": 12,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "laptop-phone.svg",
+      "leadingZeroTokens": 63,
+      "cubicSegments": 20,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "laravel.svg",
+      "leadingZeroTokens": 84,
+      "cubicSegments": 39,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "layers-1.svg",
+      "leadingZeroTokens": 31,
+      "cubicSegments": 10,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "layout-26.svg",
+      "leadingZeroTokens": 70,
+      "cubicSegments": 24,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "layout-9.svg",
+      "leadingZeroTokens": 20,
+      "cubicSegments": 8,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "leaf-1.svg",
+      "leadingZeroTokens": 15,
+      "cubicSegments": 12,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "leaf-6.svg",
+      "leadingZeroTokens": 98,
+      "cubicSegments": 35,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "lemon-squeezy.svg",
+      "leadingZeroTokens": 40,
+      "cubicSegments": 16,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "life-guard-tube-1.svg",
+      "leadingZeroTokens": 110,
+      "cubicSegments": 40,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "line-dashed.svg",
+      "leadingZeroTokens": 60,
+      "cubicSegments": 12,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "line-dotted.svg",
+      "leadingZeroTokens": 120,
+      "cubicSegments": 24,
+      "smoothableCubics": 10,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "line-height.svg",
+      "leadingZeroTokens": 120,
+      "cubicSegments": 26,
+      "smoothableCubics": 11,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "line.svg",
+      "leadingZeroTokens": 148,
+      "cubicSegments": 38,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "lineicons.svg",
+      "leadingZeroTokens": 101,
+      "cubicSegments": 30,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "link-2-angular-right.svg",
+      "leadingZeroTokens": 70,
+      "cubicSegments": 20,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "linkedin.svg",
+      "leadingZeroTokens": 5,
+      "cubicSegments": 12,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "location-arrow-right.svg",
+      "leadingZeroTokens": 20,
+      "cubicSegments": 8,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "locked-1.svg",
+      "leadingZeroTokens": 20,
+      "cubicSegments": 18,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "locked-2.svg",
+      "leadingZeroTokens": 18,
+      "cubicSegments": 16,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "loom.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 4,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "magento.svg",
+      "leadingZeroTokens": 1,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "magnet.svg",
+      "leadingZeroTokens": 15,
+      "cubicSegments": 16,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "mailchimp.svg",
+      "leadingZeroTokens": 316,
+      "cubicSegments": 98,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "map-marker-1.svg",
+      "leadingZeroTokens": 129,
+      "cubicSegments": 40,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "map-marker-5.svg",
+      "leadingZeroTokens": 12,
+      "cubicSegments": 22,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "map-pin-5.svg",
+      "leadingZeroTokens": 11,
+      "cubicSegments": 10,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "markdown.svg",
+      "leadingZeroTokens": 11,
+      "cubicSegments": 8,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "mastercard.svg",
+      "leadingZeroTokens": 373,
+      "cubicSegments": 98,
+      "smoothableCubics": 12,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "medium-alt.svg",
+      "leadingZeroTokens": 5,
+      "cubicSegments": 12,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "medium.svg",
+      "leadingZeroTokens": 10,
+      "cubicSegments": 16,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "megaphone-1.svg",
+      "leadingZeroTokens": 35,
+      "cubicSegments": 12,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "menu-cheesburger.svg",
+      "leadingZeroTokens": 73,
+      "cubicSegments": 24,
+      "smoothableCubics": 10,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "menu-hamburger-1.svg",
+      "leadingZeroTokens": 55,
+      "cubicSegments": 12,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "menu-meatballs-1.svg",
+      "leadingZeroTokens": 12,
+      "cubicSegments": 12,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "menu-meatballs-2.svg",
+      "leadingZeroTokens": 61,
+      "cubicSegments": 24,
+      "smoothableCubics": 14,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "mercedes.svg",
+      "leadingZeroTokens": 3,
+      "cubicSegments": 11,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "message-2-question.svg",
+      "leadingZeroTokens": 93,
+      "cubicSegments": 27,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "message-2.svg",
+      "leadingZeroTokens": 22,
+      "cubicSegments": 9,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "message-3-text.svg",
+      "leadingZeroTokens": 66,
+      "cubicSegments": 20,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "meta-alt.svg",
+      "leadingZeroTokens": 17,
+      "cubicSegments": 20,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "meta.svg",
+      "leadingZeroTokens": 271,
+      "cubicSegments": 63,
+      "smoothableCubics": 11,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "microphone-1.svg",
+      "leadingZeroTokens": 36,
+      "cubicSegments": 20,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "microscope.svg",
+      "leadingZeroTokens": 72,
+      "cubicSegments": 24,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "microsoft-edge.svg",
+      "leadingZeroTokens": 129,
+      "cubicSegments": 51,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "microsoft-teams.svg",
+      "leadingZeroTokens": 45,
+      "cubicSegments": 25,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "microsoft.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 10,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "minus-circle.svg",
+      "leadingZeroTokens": 20,
+      "cubicSegments": 12,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "minus.svg",
+      "leadingZeroTokens": 20,
+      "cubicSegments": 4,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "mongodb.svg",
+      "leadingZeroTokens": 25,
+      "cubicSegments": 16,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "monitor-code.svg",
+      "leadingZeroTokens": 77,
+      "cubicSegments": 22,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "monitor-mac.svg",
+      "leadingZeroTokens": 25,
+      "cubicSegments": 12,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "monitor.svg",
+      "leadingZeroTokens": 35,
+      "cubicSegments": 12,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "moon-half-right-5.svg",
+      "leadingZeroTokens": 24,
+      "cubicSegments": 16,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "mountains-2.svg",
+      "leadingZeroTokens": 29,
+      "cubicSegments": 12,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "mouse-2.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 10,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "mushroom-1.svg",
+      "leadingZeroTokens": 28,
+      "cubicSegments": 14,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "mushroom-5.svg",
+      "leadingZeroTokens": 68,
+      "cubicSegments": 26,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "music.svg",
+      "leadingZeroTokens": 115,
+      "cubicSegments": 36,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "mysql.svg",
+      "leadingZeroTokens": 199,
+      "cubicSegments": 71,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "nasa.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 403,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 1,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "netflix.svg",
+      "leadingZeroTokens": 49,
+      "cubicSegments": 11,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "netlify.svg",
+      "leadingZeroTokens": 220,
+      "cubicSegments": 110,
+      "smoothableCubics": 21,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "next-step-2.svg",
+      "leadingZeroTokens": 31,
+      "cubicSegments": 9,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "nextjs.svg",
+      "leadingZeroTokens": 82,
+      "cubicSegments": 35,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "nike.svg",
+      "leadingZeroTokens": 1,
+      "cubicSegments": 5,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "nissan.svg",
+      "leadingZeroTokens": 303,
+      "cubicSegments": 101,
+      "smoothableCubics": 10,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "nodejs-alt.svg",
+      "leadingZeroTokens": 407,
+      "cubicSegments": 110,
+      "smoothableCubics": 16,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "nodejs.svg",
+      "leadingZeroTokens": 108,
+      "cubicSegments": 38,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "notebook-1.svg",
+      "leadingZeroTokens": 45,
+      "cubicSegments": 20,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "notion.svg",
+      "leadingZeroTokens": 77,
+      "cubicSegments": 21,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "npm.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "nuxt.svg",
+      "leadingZeroTokens": 73,
+      "cubicSegments": 18,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "nvidia.svg",
+      "leadingZeroTokens": 34,
+      "cubicSegments": 24,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "oculus.svg",
+      "leadingZeroTokens": 274,
+      "cubicSegments": 64,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "open-ai.svg",
+      "leadingZeroTokens": 71,
+      "cubicSegments": 40,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "opera-mini.svg",
+      "leadingZeroTokens": 10,
+      "cubicSegments": 14,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "oracle.svg",
+      "leadingZeroTokens": 12,
+      "cubicSegments": 10,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "outdent.svg",
+      "leadingZeroTokens": 83,
+      "cubicSegments": 31,
+      "smoothableCubics": 11,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "paddle.svg",
+      "leadingZeroTokens": 22,
+      "cubicSegments": 16,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "page-break-1.svg",
+      "leadingZeroTokens": 80,
+      "cubicSegments": 28,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "pagination.svg",
+      "leadingZeroTokens": 96,
+      "cubicSegments": 22,
+      "smoothableCubics": 13,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "paint-bucket.svg",
+      "leadingZeroTokens": 60,
+      "cubicSegments": 18,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "paint-roller-1.svg",
+      "leadingZeroTokens": 50,
+      "cubicSegments": 22,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "paperclip-1.svg",
+      "leadingZeroTokens": 29,
+      "cubicSegments": 20,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "party-flags.svg",
+      "leadingZeroTokens": 82,
+      "cubicSegments": 25,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "party-spray.svg",
+      "leadingZeroTokens": 33,
+      "cubicSegments": 13,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "patreon.svg",
+      "leadingZeroTokens": 1,
+      "cubicSegments": 4,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "pause.svg",
+      "leadingZeroTokens": 35,
+      "cubicSegments": 16,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "payoneer.svg",
+      "leadingZeroTokens": 190,
+      "cubicSegments": 54,
+      "smoothableCubics": 18,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "paypal.svg",
+      "leadingZeroTokens": 56,
+      "cubicSegments": 17,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "pen-to-square.svg",
+      "leadingZeroTokens": 44,
+      "cubicSegments": 14,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "pencil-1.svg",
+      "leadingZeroTokens": 33,
+      "cubicSegments": 12,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "pepsi.svg",
+      "leadingZeroTokens": 28,
+      "cubicSegments": 16,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "phone.svg",
+      "leadingZeroTokens": 35,
+      "cubicSegments": 12,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "photos.svg",
+      "leadingZeroTokens": 49,
+      "cubicSegments": 21,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "php.svg",
+      "leadingZeroTokens": 38,
+      "cubicSegments": 22,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "pie-chart-2.svg",
+      "leadingZeroTokens": 5,
+      "cubicSegments": 10,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "pilcrow.svg",
+      "leadingZeroTokens": 30,
+      "cubicSegments": 10,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "pimjo-logo.svg",
+      "leadingZeroTokens": 140,
+      "cubicSegments": 37,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "pimjo-symbol.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 8,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "pinterest.svg",
+      "leadingZeroTokens": 84,
+      "cubicSegments": 36,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "pizza-2.svg",
+      "leadingZeroTokens": 47,
+      "cubicSegments": 22,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "placeholder-dollar.svg",
+      "leadingZeroTokens": 143,
+      "cubicSegments": 43,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "plantscale.svg",
+      "leadingZeroTokens": 4,
+      "cubicSegments": 6,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "play-store.svg",
+      "leadingZeroTokens": 24,
+      "cubicSegments": 10,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "play.svg",
+      "leadingZeroTokens": 9,
+      "cubicSegments": 6,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "playstation.svg",
+      "leadingZeroTokens": 48,
+      "cubicSegments": 17,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "plug-1.svg",
+      "leadingZeroTokens": 40,
+      "cubicSegments": 14,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "plus-circle.svg",
+      "leadingZeroTokens": 40,
+      "cubicSegments": 16,
+      "smoothableCubics": 9,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "plus.svg",
+      "leadingZeroTokens": 40,
+      "cubicSegments": 8,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "pnpm.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "postgresql.svg",
+      "leadingZeroTokens": 713,
+      "cubicSegments": 213,
+      "smoothableCubics": 28,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "postman.svg",
+      "leadingZeroTokens": 2,
+      "cubicSegments": 49,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 1,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "pound.svg",
+      "leadingZeroTokens": 80,
+      "cubicSegments": 23,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "power-button.svg",
+      "leadingZeroTokens": 15,
+      "cubicSegments": 12,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "previous-step-2.svg",
+      "leadingZeroTokens": 31,
+      "cubicSegments": 9,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "printer.svg",
+      "leadingZeroTokens": 65,
+      "cubicSegments": 20,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "prisma.svg",
+      "leadingZeroTokens": 33,
+      "cubicSegments": 7,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "producthunt.svg",
+      "leadingZeroTokens": 3,
+      "cubicSegments": 8,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "proton-mail-logo.svg",
+      "leadingZeroTokens": 109,
+      "cubicSegments": 37,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "proton-mail-symbol.svg",
+      "leadingZeroTokens": 35,
+      "cubicSegments": 14,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "python.svg",
+      "leadingZeroTokens": 48,
+      "cubicSegments": 24,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "question-mark-circle.svg",
+      "leadingZeroTokens": 72,
+      "cubicSegments": 26,
+      "smoothableCubics": 14,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "question-mark.svg",
+      "leadingZeroTokens": 52,
+      "cubicSegments": 18,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "quora.svg",
+      "leadingZeroTokens": 120,
+      "cubicSegments": 45,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "radis.svg",
+      "leadingZeroTokens": 242,
+      "cubicSegments": 75,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "react.svg",
+      "leadingZeroTokens": 292,
+      "cubicSegments": 102,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "reddit.svg",
+      "leadingZeroTokens": 341,
+      "cubicSegments": 82,
+      "smoothableCubics": 18,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "refresh-circle-1-clockwise.svg",
+      "leadingZeroTokens": 90,
+      "cubicSegments": 32,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "refresh-dollar-1.svg",
+      "leadingZeroTokens": 70,
+      "cubicSegments": 52,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 1,
+      "lever1RecoveredPaths": 1,
+      "lever1RecoverableBytes": 443
+    },
+    {
+      "file": "refresh-user-1.svg",
+      "leadingZeroTokens": 100,
+      "cubicSegments": 42,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "remix-js.svg",
+      "leadingZeroTokens": 13,
+      "cubicSegments": 10,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "road-1.svg",
+      "leadingZeroTokens": 71,
+      "cubicSegments": 20,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "rocket-5.svg",
+      "leadingZeroTokens": 175,
+      "cubicSegments": 62,
+      "smoothableCubics": 11,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "route-1.svg",
+      "leadingZeroTokens": 147,
+      "cubicSegments": 60,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "rss-right.svg",
+      "leadingZeroTokens": 69,
+      "cubicSegments": 22,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "ruler-1.svg",
+      "leadingZeroTokens": 80,
+      "cubicSegments": 22,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "ruler-pen.svg",
+      "leadingZeroTokens": 73,
+      "cubicSegments": 26,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "rupee.svg",
+      "leadingZeroTokens": 54,
+      "cubicSegments": 16,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "safari.svg",
+      "leadingZeroTokens": 356,
+      "cubicSegments": 60,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "sanity.svg",
+      "leadingZeroTokens": 70,
+      "cubicSegments": 17,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "school-bench-1.svg",
+      "leadingZeroTokens": 55,
+      "cubicSegments": 15,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "school-bench-2.svg",
+      "leadingZeroTokens": 60,
+      "cubicSegments": 15,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "scissors-1-vertical.svg",
+      "leadingZeroTokens": 37,
+      "cubicSegments": 22,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "scoter.svg",
+      "leadingZeroTokens": 76,
+      "cubicSegments": 32,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "scroll-down-2.svg",
+      "leadingZeroTokens": 60,
+      "cubicSegments": 21,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "search-1.svg",
+      "leadingZeroTokens": 9,
+      "cubicSegments": 11,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "search-2.svg",
+      "leadingZeroTokens": 29,
+      "cubicSegments": 17,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "search-minus.svg",
+      "leadingZeroTokens": 29,
+      "cubicSegments": 15,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "search-plus.svg",
+      "leadingZeroTokens": 49,
+      "cubicSegments": 19,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "search-text.svg",
+      "leadingZeroTokens": 44,
+      "cubicSegments": 19,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "select-cursor-1.svg",
+      "leadingZeroTokens": 181,
+      "cubicSegments": 42,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "seo-monitor.svg",
+      "leadingZeroTokens": 173,
+      "cubicSegments": 52,
+      "smoothableCubics": 9,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "service-bell-1.svg",
+      "leadingZeroTokens": 22,
+      "cubicSegments": 12,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "share-1-circle.svg",
+      "leadingZeroTokens": 68,
+      "cubicSegments": 26,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "share-1.svg",
+      "leadingZeroTokens": 48,
+      "cubicSegments": 15,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "share-2.svg",
+      "leadingZeroTokens": 69,
+      "cubicSegments": 18,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "shield-2-check.svg",
+      "leadingZeroTokens": 52,
+      "cubicSegments": 17,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "shield-2.svg",
+      "leadingZeroTokens": 25,
+      "cubicSegments": 12,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "shield-dollar.svg",
+      "leadingZeroTokens": 131,
+      "cubicSegments": 42,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "shift-left.svg",
+      "leadingZeroTokens": 57,
+      "cubicSegments": 12,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "shift-right.svg",
+      "leadingZeroTokens": 57,
+      "cubicSegments": 12,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "ship-1.svg",
+      "leadingZeroTokens": 102,
+      "cubicSegments": 40,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "shirt-1.svg",
+      "leadingZeroTokens": 55,
+      "cubicSegments": 24,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "shopify.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 38,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 1,
+      "lever1RecoveredPaths": 1,
+      "lever1RecoverableBytes": 818
+    },
+    {
+      "file": "shovel.svg",
+      "leadingZeroTokens": 38,
+      "cubicSegments": 15,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "shuffle.svg",
+      "leadingZeroTokens": 79,
+      "cubicSegments": 22,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "sign-post-left.svg",
+      "leadingZeroTokens": 44,
+      "cubicSegments": 14,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "signal-app.svg",
+      "leadingZeroTokens": 137,
+      "cubicSegments": 48,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "signs-post-2.svg",
+      "leadingZeroTokens": 68,
+      "cubicSegments": 17,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "sketch.svg",
+      "leadingZeroTokens": 4,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "skype.svg",
+      "leadingZeroTokens": 142,
+      "cubicSegments": 51,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "slack.svg",
+      "leadingZeroTokens": 7,
+      "cubicSegments": 29,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "slice-2.svg",
+      "leadingZeroTokens": 16,
+      "cubicSegments": 8,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "sliders-horizontal-square-2.svg",
+      "leadingZeroTokens": 96,
+      "cubicSegments": 24,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "slideshare.svg",
+      "leadingZeroTokens": 242,
+      "cubicSegments": 77,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "snapchat.svg",
+      "leadingZeroTokens": 313,
+      "cubicSegments": 90,
+      "smoothableCubics": 9,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "sort-alphabetical.svg",
+      "leadingZeroTokens": 117,
+      "cubicSegments": 26,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "sort-high-to-low.svg",
+      "leadingZeroTokens": 110,
+      "cubicSegments": 23,
+      "smoothableCubics": 11,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "soundcloud.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 117,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 1,
+      "lever1RecoveredPaths": 1,
+      "lever1RecoverableBytes": 2958
+    },
+    {
+      "file": "spacex.svg",
+      "leadingZeroTokens": 12,
+      "cubicSegments": 4,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "spellcheck.svg",
+      "leadingZeroTokens": 43,
+      "cubicSegments": 11,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "spinner-2-sacle.svg",
+      "leadingZeroTokens": 82,
+      "cubicSegments": 32,
+      "smoothableCubics": 15,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "spinner-3.svg",
+      "leadingZeroTokens": 20,
+      "cubicSegments": 10,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "sports.svg",
+      "leadingZeroTokens": 55,
+      "cubicSegments": 28,
+      "smoothableCubics": 9,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "spotify-alt.svg",
+      "leadingZeroTokens": 87,
+      "cubicSegments": 34,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "spotify.svg",
+      "leadingZeroTokens": 63,
+      "cubicSegments": 22,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "squarespace.svg",
+      "leadingZeroTokens": 62,
+      "cubicSegments": 26,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "stackoverflow.svg",
+      "leadingZeroTokens": 2,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "stamp.svg",
+      "leadingZeroTokens": 50,
+      "cubicSegments": 13,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "star-fat-half-2.svg",
+      "leadingZeroTokens": 75,
+      "cubicSegments": 15,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "star-fat.svg",
+      "leadingZeroTokens": 68,
+      "cubicSegments": 15,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "star-sharp-disabled.svg",
+      "leadingZeroTokens": 65,
+      "cubicSegments": 17,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "statista.svg",
+      "leadingZeroTokens": 52,
+      "cubicSegments": 20,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "steam.svg",
+      "leadingZeroTokens": 37,
+      "cubicSegments": 29,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "stethoscope-1.svg",
+      "leadingZeroTokens": 32,
+      "cubicSegments": 24,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "stopwatch.svg",
+      "leadingZeroTokens": 49,
+      "cubicSegments": 19,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "storage-hdd-2.svg",
+      "leadingZeroTokens": 54,
+      "cubicSegments": 22,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "strikethrough-1.svg",
+      "leadingZeroTokens": 37,
+      "cubicSegments": 16,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "stripe.svg",
+      "leadingZeroTokens": 123,
+      "cubicSegments": 35,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "stumbleupon.svg",
+      "leadingZeroTokens": 16,
+      "cubicSegments": 13,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "sun-1.svg",
+      "leadingZeroTokens": 135,
+      "cubicSegments": 40,
+      "smoothableCubics": 10,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "supabase.svg",
+      "leadingZeroTokens": 15,
+      "cubicSegments": 6,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "surfboard-2.svg",
+      "leadingZeroTokens": 120,
+      "cubicSegments": 43,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "svelte.svg",
+      "leadingZeroTokens": 247,
+      "cubicSegments": 73,
+      "smoothableCubics": 14,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "swift.svg",
+      "leadingZeroTokens": 105,
+      "cubicSegments": 50,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "tab.svg",
+      "leadingZeroTokens": 18,
+      "cubicSegments": 12,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "tailwindcss.svg",
+      "leadingZeroTokens": 3,
+      "cubicSegments": 12,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "target-user.svg",
+      "leadingZeroTokens": 107,
+      "cubicSegments": 34,
+      "smoothableCubics": 11,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "telegram.svg",
+      "leadingZeroTokens": 20,
+      "cubicSegments": 5,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "telephone-1.svg",
+      "leadingZeroTokens": 54,
+      "cubicSegments": 27,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "telephone-3.svg",
+      "leadingZeroTokens": 83,
+      "cubicSegments": 40,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "tesla.svg",
+      "leadingZeroTokens": 10,
+      "cubicSegments": 12,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "text-format-remove.svg",
+      "leadingZeroTokens": 70,
+      "cubicSegments": 18,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "text-format.svg",
+      "leadingZeroTokens": 72,
+      "cubicSegments": 14,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "text-paragraph.svg",
+      "leadingZeroTokens": 75,
+      "cubicSegments": 16,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "thumbs-down-3.svg",
+      "leadingZeroTokens": 90,
+      "cubicSegments": 31,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "thumbs-up-3.svg",
+      "leadingZeroTokens": 93,
+      "cubicSegments": 31,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "ticket-1.svg",
+      "leadingZeroTokens": 40,
+      "cubicSegments": 20,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "tickets-3.svg",
+      "leadingZeroTokens": 122,
+      "cubicSegments": 32,
+      "smoothableCubics": 12,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "tiktok-alt.svg",
+      "leadingZeroTokens": 67,
+      "cubicSegments": 24,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "tiktok.svg",
+      "leadingZeroTokens": 27,
+      "cubicSegments": 22,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "tower-broadcast-1.svg",
+      "leadingZeroTokens": 97,
+      "cubicSegments": 30,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "toyota.svg",
+      "leadingZeroTokens": 138,
+      "cubicSegments": 80,
+      "smoothableCubics": 21,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "train-1.svg",
+      "leadingZeroTokens": 41,
+      "cubicSegments": 16,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "train-3.svg",
+      "leadingZeroTokens": 53,
+      "cubicSegments": 20,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "trash-3.svg",
+      "leadingZeroTokens": 83,
+      "cubicSegments": 24,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "tree-2.svg",
+      "leadingZeroTokens": 43,
+      "cubicSegments": 17,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "trees-3.svg",
+      "leadingZeroTokens": 111,
+      "cubicSegments": 42,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "trello.svg",
+      "leadingZeroTokens": 17,
+      "cubicSegments": 13,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "trend-down-1.svg",
+      "leadingZeroTokens": 67,
+      "cubicSegments": 16,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "trend-up-1.svg",
+      "leadingZeroTokens": 61,
+      "cubicSegments": 16,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "trophy-1.svg",
+      "leadingZeroTokens": 64,
+      "cubicSegments": 20,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "trowel-1.svg",
+      "leadingZeroTokens": 51,
+      "cubicSegments": 16,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "truck-delivery-1.svg",
+      "leadingZeroTokens": 66,
+      "cubicSegments": 28,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "tumblr.svg",
+      "leadingZeroTokens": 32,
+      "cubicSegments": 13,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "turborepo.svg",
+      "leadingZeroTokens": 2,
+      "cubicSegments": 16,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "twitch.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "twitter-old.svg",
+      "leadingZeroTokens": 33,
+      "cubicSegments": 21,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "typescript.svg",
+      "leadingZeroTokens": 208,
+      "cubicSegments": 45,
+      "smoothableCubics": 14,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "uber-symbol.svg",
+      "leadingZeroTokens": 24,
+      "cubicSegments": 12,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "uber.svg",
+      "leadingZeroTokens": 43,
+      "cubicSegments": 22,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "ubuntu.svg",
+      "leadingZeroTokens": 86,
+      "cubicSegments": 36,
+      "smoothableCubics": 10,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "underline.svg",
+      "leadingZeroTokens": 15,
+      "cubicSegments": 12,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "unlink-2-angular-eft.svg",
+      "leadingZeroTokens": 149,
+      "cubicSegments": 36,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "unlocked-2.svg",
+      "leadingZeroTokens": 29,
+      "cubicSegments": 20,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "unsplash.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "upload-1.svg",
+      "leadingZeroTokens": 57,
+      "cubicSegments": 16,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "upload-circle-1.svg",
+      "leadingZeroTokens": 33,
+      "cubicSegments": 16,
+      "smoothableCubics": 10,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "user-4.svg",
+      "leadingZeroTokens": 23,
+      "cubicSegments": 20,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "user-multiple-4.svg",
+      "leadingZeroTokens": 188,
+      "cubicSegments": 66,
+      "smoothableCubics": 16,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "vector-nodes-6.svg",
+      "leadingZeroTokens": 110,
+      "cubicSegments": 40,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "vector-nodes-7.svg",
+      "leadingZeroTokens": 64,
+      "cubicSegments": 16,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "vercel.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "vimeo.svg",
+      "leadingZeroTokens": 17,
+      "cubicSegments": 17,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "visa.svg",
+      "leadingZeroTokens": 40,
+      "cubicSegments": 14,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "vite.svg",
+      "leadingZeroTokens": 83,
+      "cubicSegments": 21,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "vk.svg",
+      "leadingZeroTokens": 78,
+      "cubicSegments": 27,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "vmware.svg",
+      "leadingZeroTokens": 40,
+      "cubicSegments": 16,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "volkswagen.svg",
+      "leadingZeroTokens": 8,
+      "cubicSegments": 18,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 1,
+      "lever1RecoveredPaths": 1,
+      "lever1RecoverableBytes": 69
+    },
+    {
+      "file": "volume-1.svg",
+      "leadingZeroTokens": 49,
+      "cubicSegments": 22,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "volume-high.svg",
+      "leadingZeroTokens": 60,
+      "cubicSegments": 28,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "volume-low.svg",
+      "leadingZeroTokens": 28,
+      "cubicSegments": 16,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "volume-mute.svg",
+      "leadingZeroTokens": 42,
+      "cubicSegments": 22,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "volume-off.svg",
+      "leadingZeroTokens": 13,
+      "cubicSegments": 10,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "vs-code.svg",
+      "leadingZeroTokens": 98,
+      "cubicSegments": 30,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "vuejs.svg",
+      "leadingZeroTokens": 1,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "wallet-1.svg",
+      "leadingZeroTokens": 15,
+      "cubicSegments": 10,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "watch-beat-1.svg",
+      "leadingZeroTokens": 73,
+      "cubicSegments": 28,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "water-drop-1.svg",
+      "leadingZeroTokens": 39,
+      "cubicSegments": 23,
+      "smoothableCubics": 2,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "webflow.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 2,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 1,
+      "lever1RecoveredPaths": 1,
+      "lever1RecoverableBytes": 90
+    },
+    {
+      "file": "webhooks.svg",
+      "leadingZeroTokens": 115,
+      "cubicSegments": 50,
+      "smoothableCubics": 5,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "wechat.svg",
+      "leadingZeroTokens": 142,
+      "cubicSegments": 45,
+      "smoothableCubics": 7,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "weight-machine-1.svg",
+      "leadingZeroTokens": 40,
+      "cubicSegments": 22,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "whatsapp.svg",
+      "leadingZeroTokens": 86,
+      "cubicSegments": 34,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "wheelbarrow-empty.svg",
+      "leadingZeroTokens": 29,
+      "cubicSegments": 19,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "wheelchair-1.svg",
+      "leadingZeroTokens": 55,
+      "cubicSegments": 26,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "windows.svg",
+      "leadingZeroTokens": 12,
+      "cubicSegments": 14,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "wise.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "wordpress.svg",
+      "leadingZeroTokens": 47,
+      "cubicSegments": 22,
+      "smoothableCubics": 6,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "www-cursor.svg",
+      "leadingZeroTokens": 210,
+      "cubicSegments": 61,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "www.svg",
+      "leadingZeroTokens": 168,
+      "cubicSegments": 57,
+      "smoothableCubics": 8,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "x.svg",
+      "leadingZeroTokens": 0,
+      "cubicSegments": 0,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "xampp.svg",
+      "leadingZeroTokens": 213,
+      "cubicSegments": 90,
+      "smoothableCubics": 13,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "xbox.svg",
+      "leadingZeroTokens": 66,
+      "cubicSegments": 34,
+      "smoothableCubics": 1,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "xmark-circle.svg",
+      "leadingZeroTokens": 32,
+      "cubicSegments": 16,
+      "smoothableCubics": 9,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "xmark.svg",
+      "leadingZeroTokens": 24,
+      "cubicSegments": 8,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "xrp.svg",
+      "leadingZeroTokens": 92,
+      "cubicSegments": 42,
+      "smoothableCubics": 3,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "yahoo.svg",
+      "leadingZeroTokens": 131,
+      "cubicSegments": 34,
+      "smoothableCubics": 11,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "yarn.svg",
+      "leadingZeroTokens": 407,
+      "cubicSegments": 119,
+      "smoothableCubics": 12,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "ycombinator.svg",
+      "leadingZeroTokens": 2,
+      "cubicSegments": 2,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "yen.svg",
+      "leadingZeroTokens": 62,
+      "cubicSegments": 14,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "youtube-kids.svg",
+      "leadingZeroTokens": 72,
+      "cubicSegments": 31,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "youtube-music.svg",
+      "leadingZeroTokens": 8,
+      "cubicSegments": 24,
+      "smoothableCubics": 11,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "youtube.svg",
+      "leadingZeroTokens": 13,
+      "cubicSegments": 12,
+      "smoothableCubics": 4,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "zapier.svg",
+      "leadingZeroTokens": 52,
+      "cubicSegments": 22,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "zero-size.svg",
+      "leadingZeroTokens": 158,
+      "cubicSegments": 52,
+      "smoothableCubics": 10,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    },
+    {
+      "file": "zoom.svg",
+      "leadingZeroTokens": 44,
+      "cubicSegments": 13,
+      "smoothableCubics": 0,
+      "pathsRejectedAtMaximum": 0,
+      "lever1RecoveredPaths": 0,
+      "lever1RecoverableBytes": 0
+    }
+  ]
+}

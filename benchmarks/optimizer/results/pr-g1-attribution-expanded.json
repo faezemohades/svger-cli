@@ -1,0 +1,5313 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-01T17:59:58.329Z",
+    "node": "v24.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "svgoVersion": "4.1.0",
+    "corpus": "assets/svges-expanded",
+    "fixtureCount": 70,
+    "baselineRef": "PR-F maximum (precision 1) vs SVGO 4.1.0 preset-default"
+  },
+  "fixtureManifest": [
+    {
+      "file": "clip-0.svg",
+      "sha256": "2db96f4be0e0367088414952a57755dd820f6d53aca218d9a391639d1c915878",
+      "originalBytes": 277
+    },
+    {
+      "file": "clip-1.svg",
+      "sha256": "f065446ccda3b16cf44cae2e714ab5d219d01add8375bea483812fd1b18837e6",
+      "originalBytes": 277
+    },
+    {
+      "file": "clip-2.svg",
+      "sha256": "83499a55606d43a16349ddebe30f916ff7b12717f198a1739975fe7dc9abd40a",
+      "originalBytes": 277
+    },
+    {
+      "file": "clip-3.svg",
+      "sha256": "9d28321fc9126cbdc1dc860cccedfcc4a4a1eb267af250bb635f9ae6ea1419b2",
+      "originalBytes": 277
+    },
+    {
+      "file": "clip-4.svg",
+      "sha256": "be0d7c03948eb1c174212fd4ee5e9e5f50cd254bc76eb731ee7e6f48266a06f2",
+      "originalBytes": 277
+    },
+    {
+      "file": "designer-export-0.svg",
+      "sha256": "8ba2aa38a095869bf4571b544346cbff83e82687f00f85407fb04c5fee932834",
+      "originalBytes": 357
+    },
+    {
+      "file": "designer-export-1.svg",
+      "sha256": "eed331fb063cad4e70a2a91ad6a94cc8682914032bdf902e681b4bb9adaa1a9d",
+      "originalBytes": 357
+    },
+    {
+      "file": "designer-export-2.svg",
+      "sha256": "49dbe688c7e5cf42f7591a85dc5bb7522ce60bd0df89c1357e7bf94684f2ad47",
+      "originalBytes": 357
+    },
+    {
+      "file": "designer-export-3.svg",
+      "sha256": "3def5202cbe962a7b9575288dbc57cf0b4ec68d79e9816c2ba7a064aac9c8ea4",
+      "originalBytes": 357
+    },
+    {
+      "file": "designer-export-4.svg",
+      "sha256": "1514b62fe0defb280e3ba6fb46a046b40fec38affe9904033b831ff5ee8591a4",
+      "originalBytes": 357
+    },
+    {
+      "file": "designer-export-5.svg",
+      "sha256": "30815b66e2613aaac547db04d7e92d3c1895e9ec2982c718fea3e03ac46dac4a",
+      "originalBytes": 358
+    },
+    {
+      "file": "designer-export-6.svg",
+      "sha256": "6479302e002805f7f44c40362ca2478d850b6e214f3d7619d53b391a0fb310e2",
+      "originalBytes": 358
+    },
+    {
+      "file": "designer-export-7.svg",
+      "sha256": "ff82baa46fcc2a8d91c2ace5bc9fd71eb26279997fe191d7aefe16face83de3c",
+      "originalBytes": 358
+    },
+    {
+      "file": "gradient-linear-0.svg",
+      "sha256": "9d4de0ece0f2fbe1b7c870e08f026feb6eef988c149e1fb13426be8e9474b8ab",
+      "originalBytes": 317
+    },
+    {
+      "file": "gradient-linear-1.svg",
+      "sha256": "f88eb965cc31ed6590a9117f74b7ceb2d8de750452001eafaaf0cc54fdac807d",
+      "originalBytes": 317
+    },
+    {
+      "file": "gradient-linear-2.svg",
+      "sha256": "40bf16930c5d159261ceadcf05da6a7985b812a2a3e0bd97812f38986f48d45c",
+      "originalBytes": 317
+    },
+    {
+      "file": "gradient-linear-3.svg",
+      "sha256": "4d350a368f7a2eef71d363183413e3d38f2e7c2397de24016a75fdbdb48bf3be",
+      "originalBytes": 317
+    },
+    {
+      "file": "gradient-linear-4.svg",
+      "sha256": "57e3bf8ec1b7b698d7ac32bebe4a9338bb5b4a0e6b0587058b85c9234f19054f",
+      "originalBytes": 317
+    },
+    {
+      "file": "gradient-linear-5.svg",
+      "sha256": "d194acd184e5969b5d6a6b8d371518239156887fcb1eee4a29d13dc310eef0a1",
+      "originalBytes": 317
+    },
+    {
+      "file": "gradient-linear-6.svg",
+      "sha256": "217b99cea572d5e0ec1a2a2b7ffb5691cedc1154749216e656a2f25e10abab11",
+      "originalBytes": 317
+    },
+    {
+      "file": "gradient-linear-7.svg",
+      "sha256": "696b1924110b20319b5f9d1ec70f0e84b8d69d36e0a07bb56a055add0b73ef55",
+      "originalBytes": 317
+    },
+    {
+      "file": "gradient-radial-0.svg",
+      "sha256": "acccd31a028254f161c29315a00cfc613fc5aa2b2234f1ba12167ab3cd9eccc9",
+      "originalBytes": 314
+    },
+    {
+      "file": "gradient-radial-1.svg",
+      "sha256": "329e7e1fb11257f585f74dad2e5c17362f8ab64713c3c5171f7d648937c11f62",
+      "originalBytes": 315
+    },
+    {
+      "file": "gradient-radial-2.svg",
+      "sha256": "5d5020a7271aef2449439d3bbe9fa124c59d94b88b82fe756fcfaf002c4da996",
+      "originalBytes": 315
+    },
+    {
+      "file": "gradient-radial-3.svg",
+      "sha256": "cabc3cc5e7a3e77287a23962a46127bf1635219c97db8a019ab6f5a278f1f41d",
+      "originalBytes": 316
+    },
+    {
+      "file": "gradient-radial-4.svg",
+      "sha256": "40f9ae080f54928f37dd390a90735b8c141f9f9270b3efb9ced73c9309c559b9",
+      "originalBytes": 316
+    },
+    {
+      "file": "gradient-radial-5.svg",
+      "sha256": "7ce32d13c43cb0df7630fc9fb0d5efc17e53fc382431ada1268d9641f17eadd4",
+      "originalBytes": 316
+    },
+    {
+      "file": "mask-0.svg",
+      "sha256": "30ea272ef6be728df6b80a8de81caf5a7d492a3a5dcc66b9b18cd7b5406e61a3",
+      "originalBytes": 273
+    },
+    {
+      "file": "mask-1.svg",
+      "sha256": "7f3520121df7df7fbaa3a0b391eb94d28551ceff3fe162fd26ff0fdc86d6c169",
+      "originalBytes": 273
+    },
+    {
+      "file": "mask-2.svg",
+      "sha256": "348ad7e38b41d1aa8b953251955b5d1a2d5e64a4b39550d5c85443a48b441bf8",
+      "originalBytes": 273
+    },
+    {
+      "file": "mask-3.svg",
+      "sha256": "128ff93112fea70355b99faec840f06dbfb8d10b81220cc8b69e4af983478380",
+      "originalBytes": 273
+    },
+    {
+      "file": "mask-4.svg",
+      "sha256": "fc995f36dbee9fbd37c44eec458a3271396f06b77de1eae8ca6abe2384e40a8b",
+      "originalBytes": 273
+    },
+    {
+      "file": "multi-id-0.svg",
+      "sha256": "7fe48d6fee4b0c99150e991ca9078c6f30d07799baf16f5ad8fd133f513e1ea8",
+      "originalBytes": 799
+    },
+    {
+      "file": "multi-id-1.svg",
+      "sha256": "3d224e937e4104d0b253b81bb6050178e1d772af65d786e5ca0da0bf515dfdb5",
+      "originalBytes": 799
+    },
+    {
+      "file": "multi-id-2.svg",
+      "sha256": "7fa8f48d49ecde1469a0fb7902ae996a9af068de8805594fae12dca7b9057899",
+      "originalBytes": 799
+    },
+    {
+      "file": "multi-id-3.svg",
+      "sha256": "8cc7c2e95a91a4cf0dda9bc80589978672532548f88312cb9f8205412dc5af3b",
+      "originalBytes": 799
+    },
+    {
+      "file": "multi-id-4.svg",
+      "sha256": "1a79e7180b7a1cc642745165fa1cbccbcc456dd9be7bae8fe1db95c1a894f971",
+      "originalBytes": 799
+    },
+    {
+      "file": "multi-id-5.svg",
+      "sha256": "ec9d93519ff928789498751667ec3d4626461bf0226fecafd721f43b49814cfb",
+      "originalBytes": 799
+    },
+    {
+      "file": "pattern-0.svg",
+      "sha256": "183a44db0bbb3967bafaf9d9b39d1841263fc674a7c70d698edd3a29e204f596",
+      "originalBytes": 310
+    },
+    {
+      "file": "pattern-1.svg",
+      "sha256": "575f0706478cb32c21b41c2f4aa6234a766759e7f9abff43370510747a689cf4",
+      "originalBytes": 316
+    },
+    {
+      "file": "pattern-2.svg",
+      "sha256": "ce15db343a8fa5522f712db6d9ec990e34ec726713048aa8d053eff359048e8e",
+      "originalBytes": 312
+    },
+    {
+      "file": "pattern-3.svg",
+      "sha256": "24a3a46e8629ca79b1ab43922755b3a3d009708ccb010d4debf74e257f24c156",
+      "originalBytes": 316
+    },
+    {
+      "file": "pattern-4.svg",
+      "sha256": "08fa3cc4843e91196e94195b52da61e4b595fd024a74302a9e1ba2c1a4d3341d",
+      "originalBytes": 312
+    },
+    {
+      "file": "shapes-0.svg",
+      "sha256": "c468c1620b2141e5e55223bc8a1eb2625d69656fed43f4da6667e80114adb1bd",
+      "originalBytes": 301
+    },
+    {
+      "file": "shapes-1.svg",
+      "sha256": "3a6fbb51a6168219e015d8191c1614bb01a3e8c94901c6af0bcf3c2efa1d566d",
+      "originalBytes": 301
+    },
+    {
+      "file": "shapes-2.svg",
+      "sha256": "a5aa9b94aca6cb321300533a768e8934d6e22221e3c2ae026ff72de41c88882a",
+      "originalBytes": 301
+    },
+    {
+      "file": "shapes-3.svg",
+      "sha256": "bd3e8fc31fbc6bd723a5dbd9391bd4b72b0a5138ebb3510f604419d2c6293b62",
+      "originalBytes": 301
+    },
+    {
+      "file": "shapes-4.svg",
+      "sha256": "af9da2e8dbb24281df586c8ce507a7cbbfe943cfac6e72e1c99b557d67d16a43",
+      "originalBytes": 302
+    },
+    {
+      "file": "shapes-5.svg",
+      "sha256": "ceba86b0699aa4bec6f9a1461c363053425f1897162986712e9c0bab43bc4482",
+      "originalBytes": 304
+    },
+    {
+      "file": "stroke-0.svg",
+      "sha256": "6695ed402b24dc1fd3044916addd76b29912f0bad4e5ef72a83ec0c4a36fc2c4",
+      "originalBytes": 217
+    },
+    {
+      "file": "stroke-1.svg",
+      "sha256": "3faffcd10d56bc5e2314df5ba9207cf123dd00d3b181614b00eb9ed0a2192540",
+      "originalBytes": 244
+    },
+    {
+      "file": "stroke-2.svg",
+      "sha256": "a6e51402e01c2cc6f5e19ac107e30029e278a0e79ab44036b2109935ee8cc20d",
+      "originalBytes": 219
+    },
+    {
+      "file": "stroke-3.svg",
+      "sha256": "a1e6c4d123111986838dd86d6ebaefb173013c4ef2b62706dfcecb2a591fdc73",
+      "originalBytes": 243
+    },
+    {
+      "file": "stroke-4.svg",
+      "sha256": "42a06691559ec8e85c08a7c5a51bf00d70a2c7c027574470e03577beae6cb660",
+      "originalBytes": 218
+    },
+    {
+      "file": "stroke-5.svg",
+      "sha256": "590d2d0b63facd57c98f556af5807bef692f15a47ae4f2ba00006c1a701a36aa",
+      "originalBytes": 245
+    },
+    {
+      "file": "stroke-6.svg",
+      "sha256": "f63294c5012f6c1dc09a27d629d161bb82a1c15bc1c2e11e835fe4d2c2e081b9",
+      "originalBytes": 217
+    },
+    {
+      "file": "stroke-7.svg",
+      "sha256": "97451a7cf840e7e14da8af585465dc94addeecedb2007386fa8e2cf3d0ac16bd",
+      "originalBytes": 244
+    },
+    {
+      "file": "stroke-8.svg",
+      "sha256": "95a32d7fe059e0aa376ad1a56b22af2aed768bf30c8b859bcb1f2c0c82785397",
+      "originalBytes": 219
+    },
+    {
+      "file": "text-0.svg",
+      "sha256": "9ff24bcadedb898255345ee1c750dec7b04576ff1deb6ed12c5b951d108e9a1e",
+      "originalBytes": 230
+    },
+    {
+      "file": "text-1.svg",
+      "sha256": "b2bd82157eddffde77a844bd627ba29d17e189af6aa465780be582fc64df9b12",
+      "originalBytes": 230
+    },
+    {
+      "file": "text-2.svg",
+      "sha256": "f303c6c4cdaca77f7fe1bf0cba8b0d454ed8f7fe324eef5f04f245b8a204cc9e",
+      "originalBytes": 230
+    },
+    {
+      "file": "text-3.svg",
+      "sha256": "1544c621e530f37e638dca115a1cdd6c2ff0098369779c13eba69b161ea0fa49",
+      "originalBytes": 230
+    },
+    {
+      "file": "text-4.svg",
+      "sha256": "f17aef2570ea4065a7845b4642788ae7555646a91a6356a618da50ec96cec0df",
+      "originalBytes": 230
+    },
+    {
+      "file": "text-5.svg",
+      "sha256": "7343ae3fe1f000e87215a517eae4a91cbd3f02f46dfe1804e4c8c47f9d466b39",
+      "originalBytes": 230
+    },
+    {
+      "file": "transform-0.svg",
+      "sha256": "2e06546e0e74e3e07f7f7e7d48eb95eb2236a566ca1c0ad63672c52d5350a029",
+      "originalBytes": 207
+    },
+    {
+      "file": "transform-1.svg",
+      "sha256": "53b2d6e8ddcedf906f4fa9a219e9cb06f2aa851e6433e335658d51db3275de94",
+      "originalBytes": 211
+    },
+    {
+      "file": "transform-2.svg",
+      "sha256": "2a2a5213819640c68ff801b87d314e83ca78ae1d0e7693c385a51c421d952fee",
+      "originalBytes": 210
+    },
+    {
+      "file": "transform-3.svg",
+      "sha256": "77ced68cb0f38ed8c4748fe0825a314823ffc044b63537a2ae7f7484a104476a",
+      "originalBytes": 211
+    },
+    {
+      "file": "transform-4.svg",
+      "sha256": "77d6b23e4cfb3f5947b40bbdcfa3d68dd9cbc0732803d5839a757d528e6afd37",
+      "originalBytes": 210
+    },
+    {
+      "file": "transform-5.svg",
+      "sha256": "20f439f749a0db3b9d06d95c409e3195fdcb0010226df202dbfb352f3598e44d",
+      "originalBytes": 213
+    }
+  ],
+  "rows": [
+    {
+      "file": "clip-0.svg",
+      "sha256": "2db96f4be0e0367088414952a57755dd820f6d53aca218d9a391639d1c915878",
+      "originalBytes": 277,
+      "svgerMaxBytes": 277,
+      "svgoDefaultBytes": 255,
+      "absGapBytes": 22,
+      "relGap": 0.08627450980392157,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 26,
+        "svgerNonD": 277,
+        "svgoNonD": 229
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 4.121659999999991,
+        "svgoDefault": 7.80163300000001
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "clip-1.svg",
+      "sha256": "f065446ccda3b16cf44cae2e714ab5d219d01add8375bea483812fd1b18837e6",
+      "originalBytes": 277,
+      "svgerMaxBytes": 277,
+      "svgoDefaultBytes": 255,
+      "absGapBytes": 22,
+      "relGap": 0.08627450980392157,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 26,
+        "svgerNonD": 277,
+        "svgoNonD": 229
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 1.3084410000000162,
+        "svgoDefault": 1.6900459999999953
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "clip-2.svg",
+      "sha256": "83499a55606d43a16349ddebe30f916ff7b12717f198a1739975fe7dc9abd40a",
+      "originalBytes": 277,
+      "svgerMaxBytes": 277,
+      "svgoDefaultBytes": 255,
+      "absGapBytes": 22,
+      "relGap": 0.08627450980392157,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 26,
+        "svgerNonD": 277,
+        "svgoNonD": 229
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.792414000000008,
+        "svgoDefault": 0.9207650000000172
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "clip-3.svg",
+      "sha256": "9d28321fc9126cbdc1dc860cccedfcc4a4a1eb267af250bb635f9ae6ea1419b2",
+      "originalBytes": 277,
+      "svgerMaxBytes": 277,
+      "svgoDefaultBytes": 255,
+      "absGapBytes": 22,
+      "relGap": 0.08627450980392157,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 26,
+        "svgerNonD": 277,
+        "svgoNonD": 229
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 3.7601630000000057,
+        "svgoDefault": 0.690402999999975
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "clip-4.svg",
+      "sha256": "be0d7c03948eb1c174212fd4ee5e9e5f50cd254bc76eb731ee7e6f48266a06f2",
+      "originalBytes": 277,
+      "svgerMaxBytes": 277,
+      "svgoDefaultBytes": 255,
+      "absGapBytes": 22,
+      "relGap": 0.08627450980392157,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 26,
+        "svgerNonD": 277,
+        "svgoNonD": 229
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.5653489999999977,
+        "svgoDefault": 0.6046420000000126
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "designer-export-0.svg",
+      "sha256": "8ba2aa38a095869bf4571b544346cbff83e82687f00f85407fb04c5fee932834",
+      "originalBytes": 357,
+      "svgerMaxBytes": 269,
+      "svgoDefaultBytes": 217,
+      "absGapBytes": 52,
+      "relGap": 0.23963133640552994,
+      "d": {
+        "original": 73,
+        "svgerMax": 16,
+        "svgoDefault": 31,
+        "svgerNonD": 253,
+        "svgoNonD": 186
+      },
+      "pathReasons": {
+        "changed": 1,
+        "unchanged": 0,
+        "dOriginal": 73,
+        "dOptimized": 16,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 1.9515250000000037,
+        "svgoDefault": 4.584356000000014
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "designer-export-1.svg",
+      "sha256": "eed331fb063cad4e70a2a91ad6a94cc8682914032bdf902e681b4bb9adaa1a9d",
+      "originalBytes": 357,
+      "svgerMaxBytes": 272,
+      "svgoDefaultBytes": 232,
+      "absGapBytes": 40,
+      "relGap": 0.1724137931034483,
+      "d": {
+        "original": 73,
+        "svgerMax": 16,
+        "svgoDefault": 31,
+        "svgerNonD": 256,
+        "svgoNonD": 201
+      },
+      "pathReasons": {
+        "changed": 1,
+        "unchanged": 0,
+        "dOriginal": 73,
+        "dOptimized": 16,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.6938499999999976,
+        "svgoDefault": 0.9176589999999862
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "designer-export-2.svg",
+      "sha256": "49dbe688c7e5cf42f7591a85dc5bb7522ce60bd0df89c1357e7bf94684f2ad47",
+      "originalBytes": 357,
+      "svgerMaxBytes": 272,
+      "svgoDefaultBytes": 232,
+      "absGapBytes": 40,
+      "relGap": 0.1724137931034483,
+      "d": {
+        "original": 73,
+        "svgerMax": 16,
+        "svgoDefault": 31,
+        "svgerNonD": 256,
+        "svgoNonD": 201
+      },
+      "pathReasons": {
+        "changed": 1,
+        "unchanged": 0,
+        "dOriginal": 73,
+        "dOptimized": 16,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.562864999999988,
+        "svgoDefault": 0.8154879999999878
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "designer-export-3.svg",
+      "sha256": "3def5202cbe962a7b9575288dbc57cf0b4ec68d79e9816c2ba7a064aac9c8ea4",
+      "originalBytes": 357,
+      "svgerMaxBytes": 272,
+      "svgoDefaultBytes": 232,
+      "absGapBytes": 40,
+      "relGap": 0.1724137931034483,
+      "d": {
+        "original": 73,
+        "svgerMax": 16,
+        "svgoDefault": 31,
+        "svgerNonD": 256,
+        "svgoNonD": 201
+      },
+      "pathReasons": {
+        "changed": 1,
+        "unchanged": 0,
+        "dOriginal": 73,
+        "dOptimized": 16,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.4962200000000223,
+        "svgoDefault": 0.6973660000000166
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "designer-export-4.svg",
+      "sha256": "1514b62fe0defb280e3ba6fb46a046b40fec38affe9904033b831ff5ee8591a4",
+      "originalBytes": 357,
+      "svgerMaxBytes": 272,
+      "svgoDefaultBytes": 232,
+      "absGapBytes": 40,
+      "relGap": 0.1724137931034483,
+      "d": {
+        "original": 73,
+        "svgerMax": 16,
+        "svgoDefault": 31,
+        "svgerNonD": 256,
+        "svgoNonD": 201
+      },
+      "pathReasons": {
+        "changed": 1,
+        "unchanged": 0,
+        "dOriginal": 73,
+        "dOptimized": 16,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.36306999999999334,
+        "svgoDefault": 0.6913340000000119
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "designer-export-5.svg",
+      "sha256": "30815b66e2613aaac547db04d7e92d3c1895e9ec2982c718fea3e03ac46dac4a",
+      "originalBytes": 358,
+      "svgerMaxBytes": 273,
+      "svgoDefaultBytes": 233,
+      "absGapBytes": 40,
+      "relGap": 0.17167381974248927,
+      "d": {
+        "original": 73,
+        "svgerMax": 16,
+        "svgoDefault": 32,
+        "svgerNonD": 257,
+        "svgoNonD": 201
+      },
+      "pathReasons": {
+        "changed": 1,
+        "unchanged": 0,
+        "dOriginal": 73,
+        "dOptimized": 16,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.3720069999999964,
+        "svgoDefault": 0.5636049999999955
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "designer-export-6.svg",
+      "sha256": "6479302e002805f7f44c40362ca2478d850b6e214f3d7619d53b391a0fb310e2",
+      "originalBytes": 358,
+      "svgerMaxBytes": 273,
+      "svgoDefaultBytes": 233,
+      "absGapBytes": 40,
+      "relGap": 0.17167381974248927,
+      "d": {
+        "original": 73,
+        "svgerMax": 16,
+        "svgoDefault": 32,
+        "svgerNonD": 257,
+        "svgoNonD": 201
+      },
+      "pathReasons": {
+        "changed": 1,
+        "unchanged": 0,
+        "dOriginal": 73,
+        "dOptimized": 16,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.4749789999999905,
+        "svgoDefault": 0.513922000000008
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "designer-export-7.svg",
+      "sha256": "ff82baa46fcc2a8d91c2ace5bc9fd71eb26279997fe191d7aefe16face83de3c",
+      "originalBytes": 358,
+      "svgerMaxBytes": 273,
+      "svgoDefaultBytes": 233,
+      "absGapBytes": 40,
+      "relGap": 0.17167381974248927,
+      "d": {
+        "original": 73,
+        "svgerMax": 16,
+        "svgoDefault": 32,
+        "svgerNonD": 257,
+        "svgoNonD": 201
+      },
+      "pathReasons": {
+        "changed": 1,
+        "unchanged": 0,
+        "dOriginal": 73,
+        "dOptimized": 16,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.3540029999999774,
+        "svgoDefault": 0.5015800000000183
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "gradient-linear-0.svg",
+      "sha256": "9d4de0ece0f2fbe1b7c870e08f026feb6eef988c149e1fb13426be8e9474b8ab",
+      "originalBytes": 317,
+      "svgerMaxBytes": 311,
+      "svgoDefaultBytes": 260,
+      "absGapBytes": 51,
+      "relGap": 0.19615384615384615,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 0,
+        "svgerNonD": 311,
+        "svgoNonD": 260
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.31118299999999977,
+        "svgoDefault": 0.341179000000011
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "gradient-linear-1.svg",
+      "sha256": "f88eb965cc31ed6590a9117f74b7ceb2d8de750452001eafaaf0cc54fdac807d",
+      "originalBytes": 317,
+      "svgerMaxBytes": 317,
+      "svgoDefaultBytes": 314,
+      "absGapBytes": 3,
+      "relGap": 0.009554140127388535,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 0,
+        "svgerNonD": 317,
+        "svgoNonD": 314
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.28180799999998385,
+        "svgoDefault": 0.2923370000000034
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "gradient-linear-2.svg",
+      "sha256": "40bf16930c5d159261ceadcf05da6a7985b812a2a3e0bd97812f38986f48d45c",
+      "originalBytes": 317,
+      "svgerMaxBytes": 317,
+      "svgoDefaultBytes": 314,
+      "absGapBytes": 3,
+      "relGap": 0.009554140127388535,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 0,
+        "svgerNonD": 317,
+        "svgoNonD": 314
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.47011100000000283,
+        "svgoDefault": 0.3739500000000078
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "gradient-linear-3.svg",
+      "sha256": "4d350a368f7a2eef71d363183413e3d38f2e7c2397de24016a75fdbdb48bf3be",
+      "originalBytes": 317,
+      "svgerMaxBytes": 317,
+      "svgoDefaultBytes": 314,
+      "absGapBytes": 3,
+      "relGap": 0.009554140127388535,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 0,
+        "svgerNonD": 317,
+        "svgoNonD": 314
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.4520270000000153,
+        "svgoDefault": 0.30589299999999753
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "gradient-linear-4.svg",
+      "sha256": "57e3bf8ec1b7b698d7ac32bebe4a9338bb5b4a0e6b0587058b85c9234f19054f",
+      "originalBytes": 317,
+      "svgerMaxBytes": 317,
+      "svgoDefaultBytes": 314,
+      "absGapBytes": 3,
+      "relGap": 0.009554140127388535,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 0,
+        "svgerNonD": 317,
+        "svgoNonD": 314
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.49270299999997746,
+        "svgoDefault": 0.3276740000000018
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "gradient-linear-5.svg",
+      "sha256": "d194acd184e5969b5d6a6b8d371518239156887fcb1eee4a29d13dc310eef0a1",
+      "originalBytes": 317,
+      "svgerMaxBytes": 317,
+      "svgoDefaultBytes": 314,
+      "absGapBytes": 3,
+      "relGap": 0.009554140127388535,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 0,
+        "svgerNonD": 317,
+        "svgoNonD": 314
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.452998000000008,
+        "svgoDefault": 0.3045500000000061
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "gradient-linear-6.svg",
+      "sha256": "217b99cea572d5e0ec1a2a2b7ffb5691cedc1154749216e656a2f25e10abab11",
+      "originalBytes": 317,
+      "svgerMaxBytes": 317,
+      "svgoDefaultBytes": 314,
+      "absGapBytes": 3,
+      "relGap": 0.009554140127388535,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 0,
+        "svgerNonD": 317,
+        "svgoNonD": 314
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.5101449999999943,
+        "svgoDefault": 0.31025099999999384
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "gradient-linear-7.svg",
+      "sha256": "696b1924110b20319b5f9d1ec70f0e84b8d69d36e0a07bb56a055add0b73ef55",
+      "originalBytes": 317,
+      "svgerMaxBytes": 317,
+      "svgoDefaultBytes": 314,
+      "absGapBytes": 3,
+      "relGap": 0.009554140127388535,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 0,
+        "svgerNonD": 317,
+        "svgoNonD": 314
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.4242450000000133,
+        "svgoDefault": 0.28666699999999423
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "gradient-radial-0.svg",
+      "sha256": "acccd31a028254f161c29315a00cfc613fc5aa2b2234f1ba12167ab3cd9eccc9",
+      "originalBytes": 314,
+      "svgerMaxBytes": 314,
+      "svgoDefaultBytes": 308,
+      "absGapBytes": 6,
+      "relGap": 0.01948051948051948,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 0,
+        "svgerNonD": 314,
+        "svgoNonD": 308
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.4246260000000177,
+        "svgoDefault": 0.3334650000000181
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "gradient-radial-1.svg",
+      "sha256": "329e7e1fb11257f585f74dad2e5c17362f8ab64713c3c5171f7d648937c11f62",
+      "originalBytes": 315,
+      "svgerMaxBytes": 315,
+      "svgoDefaultBytes": 309,
+      "absGapBytes": 6,
+      "relGap": 0.019417475728155338,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 0,
+        "svgerNonD": 315,
+        "svgoNonD": 309
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.5060379999999896,
+        "svgoDefault": 0.2824889999999982
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "gradient-radial-2.svg",
+      "sha256": "5d5020a7271aef2449439d3bbe9fa124c59d94b88b82fe756fcfaf002c4da996",
+      "originalBytes": 315,
+      "svgerMaxBytes": 315,
+      "svgoDefaultBytes": 309,
+      "absGapBytes": 6,
+      "relGap": 0.019417475728155338,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 0,
+        "svgerNonD": 315,
+        "svgoNonD": 309
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.39506000000000085,
+        "svgoDefault": 0.2793630000000178
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "gradient-radial-3.svg",
+      "sha256": "cabc3cc5e7a3e77287a23962a46127bf1635219c97db8a019ab6f5a278f1f41d",
+      "originalBytes": 316,
+      "svgerMaxBytes": 316,
+      "svgoDefaultBytes": 310,
+      "absGapBytes": 6,
+      "relGap": 0.01935483870967742,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 0,
+        "svgerNonD": 316,
+        "svgoNonD": 310
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.36942199999998593,
+        "svgoDefault": 0.2793230000000051
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "gradient-radial-4.svg",
+      "sha256": "40f9ae080f54928f37dd390a90735b8c141f9f9270b3efb9ced73c9309c559b9",
+      "originalBytes": 316,
+      "svgerMaxBytes": 316,
+      "svgoDefaultBytes": 310,
+      "absGapBytes": 6,
+      "relGap": 0.01935483870967742,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 0,
+        "svgerNonD": 316,
+        "svgoNonD": 310
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.38623299999997585,
+        "svgoDefault": 0.2828000000000088
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "gradient-radial-5.svg",
+      "sha256": "7ce32d13c43cb0df7630fc9fb0d5efc17e53fc382431ada1268d9641f17eadd4",
+      "originalBytes": 316,
+      "svgerMaxBytes": 316,
+      "svgoDefaultBytes": 310,
+      "absGapBytes": 6,
+      "relGap": 0.01935483870967742,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 0,
+        "svgerNonD": 316,
+        "svgoNonD": 310
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.3807730000000049,
+        "svgoDefault": 0.2737820000000113
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "mask-0.svg",
+      "sha256": "30ea272ef6be728df6b80a8de81caf5a7d492a3a5dcc66b9b18cd7b5406e61a3",
+      "originalBytes": 273,
+      "svgerMaxBytes": 270,
+      "svgoDefaultBytes": 245,
+      "absGapBytes": 25,
+      "relGap": 0.10204081632653061,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 26,
+        "svgerNonD": 270,
+        "svgoNonD": 219
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.37601400000002627,
+        "svgoDefault": 0.5857170000000167
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "mask-1.svg",
+      "sha256": "7f3520121df7df7fbaa3a0b391eb94d28551ceff3fe162fd26ff0fdc86d6c169",
+      "originalBytes": 273,
+      "svgerMaxBytes": 270,
+      "svgoDefaultBytes": 245,
+      "absGapBytes": 25,
+      "relGap": 0.10204081632653061,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 26,
+        "svgerNonD": 270,
+        "svgoNonD": 219
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.22322800000000598,
+        "svgoDefault": 0.26201000000000363
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "mask-2.svg",
+      "sha256": "348ad7e38b41d1aa8b953251955b5d1a2d5e64a4b39550d5c85443a48b441bf8",
+      "originalBytes": 273,
+      "svgerMaxBytes": 270,
+      "svgoDefaultBytes": 245,
+      "absGapBytes": 25,
+      "relGap": 0.10204081632653061,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 26,
+        "svgerNonD": 270,
+        "svgoNonD": 219
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.20609600000000228,
+        "svgoDefault": 0.2283480000000111
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "mask-3.svg",
+      "sha256": "128ff93112fea70355b99faec840f06dbfb8d10b81220cc8b69e4af983478380",
+      "originalBytes": 273,
+      "svgerMaxBytes": 270,
+      "svgoDefaultBytes": 245,
+      "absGapBytes": 25,
+      "relGap": 0.10204081632653061,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 26,
+        "svgerNonD": 270,
+        "svgoNonD": 219
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.22808700000001636,
+        "svgoDefault": 0.2423740000000123
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "mask-4.svg",
+      "sha256": "fc995f36dbee9fbd37c44eec458a3271396f06b77de1eae8ca6abe2384e40a8b",
+      "originalBytes": 273,
+      "svgerMaxBytes": 270,
+      "svgoDefaultBytes": 245,
+      "absGapBytes": 25,
+      "relGap": 0.10204081632653061,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 26,
+        "svgerNonD": 270,
+        "svgoNonD": 219
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.22315800000001218,
+        "svgoDefault": 0.2098230000000001
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "multi-id-0.svg",
+      "sha256": "7fe48d6fee4b0c99150e991ca9078c6f30d07799baf16f5ad8fd133f513e1ea8",
+      "originalBytes": 799,
+      "svgerMaxBytes": 796,
+      "svgoDefaultBytes": 724,
+      "absGapBytes": 72,
+      "relGap": 0.09944751381215469,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 73,
+        "svgerNonD": 796,
+        "svgoNonD": 651
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.5320269999999994,
+        "svgoDefault": 0.5797359999999969
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "multi-id-1.svg",
+      "sha256": "3d224e937e4104d0b253b81bb6050178e1d772af65d786e5ca0da0bf515dfdb5",
+      "originalBytes": 799,
+      "svgerMaxBytes": 796,
+      "svgoDefaultBytes": 724,
+      "absGapBytes": 72,
+      "relGap": 0.09944751381215469,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 73,
+        "svgerNonD": 796,
+        "svgoNonD": 651
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.4815420000000188,
+        "svgoDefault": 0.4597610000000145
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "multi-id-2.svg",
+      "sha256": "7fa8f48d49ecde1469a0fb7902ae996a9af068de8805594fae12dca7b9057899",
+      "originalBytes": 799,
+      "svgerMaxBytes": 796,
+      "svgoDefaultBytes": 724,
+      "absGapBytes": 72,
+      "relGap": 0.09944751381215469,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 73,
+        "svgerNonD": 796,
+        "svgoNonD": 651
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.5516729999999939,
+        "svgoDefault": 0.6155430000000024
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "multi-id-3.svg",
+      "sha256": "8cc7c2e95a91a4cf0dda9bc80589978672532548f88312cb9f8205412dc5af3b",
+      "originalBytes": 799,
+      "svgerMaxBytes": 796,
+      "svgoDefaultBytes": 724,
+      "absGapBytes": 72,
+      "relGap": 0.09944751381215469,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 73,
+        "svgerNonD": 796,
+        "svgoNonD": 651
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 1.0441050000000018,
+        "svgoDefault": 0.5694770000000062
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "multi-id-4.svg",
+      "sha256": "1a79e7180b7a1cc642745165fa1cbccbcc456dd9be7bae8fe1db95c1a894f971",
+      "originalBytes": 799,
+      "svgerMaxBytes": 796,
+      "svgoDefaultBytes": 724,
+      "absGapBytes": 72,
+      "relGap": 0.09944751381215469,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 73,
+        "svgerNonD": 796,
+        "svgoNonD": 651
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.7989770000000078,
+        "svgoDefault": 0.5632039999999847
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "multi-id-5.svg",
+      "sha256": "ec9d93519ff928789498751667ec3d4626461bf0226fecafd721f43b49814cfb",
+      "originalBytes": 799,
+      "svgerMaxBytes": 796,
+      "svgoDefaultBytes": 724,
+      "absGapBytes": 72,
+      "relGap": 0.09944751381215469,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 73,
+        "svgerNonD": 796,
+        "svgoNonD": 651
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.8239730000000236,
+        "svgoDefault": 0.5915079999999762
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "pattern-0.svg",
+      "sha256": "183a44db0bbb3967bafaf9d9b39d1841263fc674a7c70d698edd3a29e204f596",
+      "originalBytes": 310,
+      "svgerMaxBytes": 310,
+      "svgoDefaultBytes": 297,
+      "absGapBytes": 13,
+      "relGap": 0.04377104377104377,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 24,
+        "svgerNonD": 310,
+        "svgoNonD": 273
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.3573000000000093,
+        "svgoDefault": 0.3258299999999963
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "pattern-1.svg",
+      "sha256": "575f0706478cb32c21b41c2f4aa6234a766759e7f9abff43370510747a689cf4",
+      "originalBytes": 316,
+      "svgerMaxBytes": 316,
+      "svgoDefaultBytes": 303,
+      "absGapBytes": 13,
+      "relGap": 0.0429042904290429,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 24,
+        "svgerNonD": 316,
+        "svgoNonD": 279
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.38519099999999185,
+        "svgoDefault": 0.2719189999999969
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "pattern-2.svg",
+      "sha256": "ce15db343a8fa5522f712db6d9ec990e34ec726713048aa8d053eff359048e8e",
+      "originalBytes": 312,
+      "svgerMaxBytes": 312,
+      "svgoDefaultBytes": 299,
+      "absGapBytes": 13,
+      "relGap": 0.043478260869565216,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 24,
+        "svgerNonD": 312,
+        "svgoNonD": 275
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.3581709999999987,
+        "svgoDefault": 0.280776000000003
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "pattern-3.svg",
+      "sha256": "24a3a46e8629ca79b1ab43922755b3a3d009708ccb010d4debf74e257f24c156",
+      "originalBytes": 316,
+      "svgerMaxBytes": 316,
+      "svgoDefaultBytes": 303,
+      "absGapBytes": 13,
+      "relGap": 0.0429042904290429,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 24,
+        "svgerNonD": 316,
+        "svgoNonD": 279
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.37913999999997827,
+        "svgoDefault": 0.2838119999999833
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "pattern-4.svg",
+      "sha256": "08fa3cc4843e91196e94195b52da61e4b595fd024a74302a9e1ba2c1a4d3341d",
+      "originalBytes": 312,
+      "svgerMaxBytes": 312,
+      "svgoDefaultBytes": 299,
+      "absGapBytes": 13,
+      "relGap": 0.043478260869565216,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 24,
+        "svgerNonD": 312,
+        "svgoNonD": 275
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.36058499999998617,
+        "svgoDefault": 0.29466200000001663
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "shapes-0.svg",
+      "sha256": "c468c1620b2141e5e55223bc8a1eb2625d69656fed43f4da6667e80114adb1bd",
+      "originalBytes": 301,
+      "svgerMaxBytes": 301,
+      "svgoDefaultBytes": 260,
+      "absGapBytes": 41,
+      "relGap": 0.1576923076923077,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 24,
+        "svgerNonD": 301,
+        "svgoNonD": 236
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.38581299999998464,
+        "svgoDefault": 0.41613000000000966
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "shapes-1.svg",
+      "sha256": "3a6fbb51a6168219e015d8191c1614bb01a3e8c94901c6af0bcf3c2efa1d566d",
+      "originalBytes": 301,
+      "svgerMaxBytes": 301,
+      "svgoDefaultBytes": 272,
+      "absGapBytes": 29,
+      "relGap": 0.10661764705882353,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 24,
+        "svgerNonD": 301,
+        "svgoNonD": 248
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.3800019999999904,
+        "svgoDefault": 0.30305699999999547
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "shapes-2.svg",
+      "sha256": "a5aa9b94aca6cb321300533a768e8934d6e22221e3c2ae026ff72de41c88882a",
+      "originalBytes": 301,
+      "svgerMaxBytes": 301,
+      "svgoDefaultBytes": 272,
+      "absGapBytes": 29,
+      "relGap": 0.10661764705882353,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 24,
+        "svgerNonD": 301,
+        "svgoNonD": 248
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.6075079999999957,
+        "svgoDefault": 0.29615499999999884
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "shapes-3.svg",
+      "sha256": "bd3e8fc31fbc6bd723a5dbd9391bd4b72b0a5138ebb3510f604419d2c6293b62",
+      "originalBytes": 301,
+      "svgerMaxBytes": 301,
+      "svgoDefaultBytes": 272,
+      "absGapBytes": 29,
+      "relGap": 0.10661764705882353,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 24,
+        "svgerNonD": 301,
+        "svgoNonD": 248
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.8674450000000036,
+        "svgoDefault": 0.2379760000000033
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "shapes-4.svg",
+      "sha256": "af9da2e8dbb24281df586c8ce507a7cbbfe943cfac6e72e1c99b557d67d16a43",
+      "originalBytes": 302,
+      "svgerMaxBytes": 302,
+      "svgoDefaultBytes": 273,
+      "absGapBytes": 29,
+      "relGap": 0.10622710622710622,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 24,
+        "svgerNonD": 302,
+        "svgoNonD": 249
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.267201,
+        "svgoDefault": 0.46606299999999123
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "shapes-5.svg",
+      "sha256": "ceba86b0699aa4bec6f9a1461c363053425f1897162986712e9c0bab43bc4482",
+      "originalBytes": 304,
+      "svgerMaxBytes": 304,
+      "svgoDefaultBytes": 275,
+      "absGapBytes": 29,
+      "relGap": 0.10545454545454545,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 25,
+        "svgerNonD": 304,
+        "svgoNonD": 250
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.2542660000000012,
+        "svgoDefault": 0.26182000000000016
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "stroke-0.svg",
+      "sha256": "6695ed402b24dc1fd3044916addd76b29912f0bad4e5ef72a83ec0c4a36fc2c4",
+      "originalBytes": 217,
+      "svgerMaxBytes": 169,
+      "svgoDefaultBytes": 148,
+      "absGapBytes": 21,
+      "relGap": 0.14189189189189189,
+      "d": {
+        "original": 23,
+        "svgerMax": 21,
+        "svgoDefault": 21,
+        "svgerNonD": 148,
+        "svgoNonD": 127
+      },
+      "pathReasons": {
+        "changed": 1,
+        "unchanged": 0,
+        "dOriginal": 23,
+        "dOptimized": 21,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.43814100000000167,
+        "svgoDefault": 0.26806299999998373
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "stroke-1.svg",
+      "sha256": "3faffcd10d56bc5e2314df5ba9207cf123dd00d3b181614b00eb9ed0a2192540",
+      "originalBytes": 244,
+      "svgerMaxBytes": 242,
+      "svgoDefaultBytes": 239,
+      "absGapBytes": 3,
+      "relGap": 0.012552301255230125,
+      "d": {
+        "original": 23,
+        "svgerMax": 21,
+        "svgoDefault": 21,
+        "svgerNonD": 221,
+        "svgoNonD": 218
+      },
+      "pathReasons": {
+        "changed": 1,
+        "unchanged": 0,
+        "dOriginal": 23,
+        "dOptimized": 21,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.26936399999999594,
+        "svgoDefault": 0.2008260000000064
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "stroke-2.svg",
+      "sha256": "a6e51402e01c2cc6f5e19ac107e30029e278a0e79ab44036b2109935ee8cc20d",
+      "originalBytes": 219,
+      "svgerMaxBytes": 217,
+      "svgoDefaultBytes": 213,
+      "absGapBytes": 4,
+      "relGap": 0.018779342723004695,
+      "d": {
+        "original": 23,
+        "svgerMax": 21,
+        "svgoDefault": 21,
+        "svgerNonD": 196,
+        "svgoNonD": 192
+      },
+      "pathReasons": {
+        "changed": 1,
+        "unchanged": 0,
+        "dOriginal": 23,
+        "dOptimized": 21,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.20999399999999468,
+        "svgoDefault": 0.1414049999999918
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "stroke-3.svg",
+      "sha256": "a1e6c4d123111986838dd86d6ebaefb173013c4ef2b62706dfcecb2a591fdc73",
+      "originalBytes": 243,
+      "svgerMaxBytes": 195,
+      "svgoDefaultBytes": 192,
+      "absGapBytes": 3,
+      "relGap": 0.015625,
+      "d": {
+        "original": 23,
+        "svgerMax": 21,
+        "svgoDefault": 21,
+        "svgerNonD": 174,
+        "svgoNonD": 171
+      },
+      "pathReasons": {
+        "changed": 1,
+        "unchanged": 0,
+        "dOriginal": 23,
+        "dOptimized": 21,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.2295699999999954,
+        "svgoDefault": 0.13856900000001815
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "stroke-4.svg",
+      "sha256": "42a06691559ec8e85c08a7c5a51bf00d70a2c7c027574470e03577beae6cb660",
+      "originalBytes": 218,
+      "svgerMaxBytes": 216,
+      "svgoDefaultBytes": 212,
+      "absGapBytes": 4,
+      "relGap": 0.018867924528301886,
+      "d": {
+        "original": 23,
+        "svgerMax": 21,
+        "svgoDefault": 21,
+        "svgerNonD": 195,
+        "svgoNonD": 191
+      },
+      "pathReasons": {
+        "changed": 1,
+        "unchanged": 0,
+        "dOriginal": 23,
+        "dOptimized": 21,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.2752059999999972,
+        "svgoDefault": 0.1286010000000033
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "stroke-5.svg",
+      "sha256": "590d2d0b63facd57c98f556af5807bef692f15a47ae4f2ba00006c1a701a36aa",
+      "originalBytes": 245,
+      "svgerMaxBytes": 243,
+      "svgoDefaultBytes": 240,
+      "absGapBytes": 3,
+      "relGap": 0.0125,
+      "d": {
+        "original": 23,
+        "svgerMax": 21,
+        "svgoDefault": 21,
+        "svgerNonD": 222,
+        "svgoNonD": 219
+      },
+      "pathReasons": {
+        "changed": 1,
+        "unchanged": 0,
+        "dOriginal": 23,
+        "dOptimized": 21,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.1816000000000031,
+        "svgoDefault": 0.12825999999998317
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "stroke-6.svg",
+      "sha256": "f63294c5012f6c1dc09a27d629d161bb82a1c15bc1c2e11e835fe4d2c2e081b9",
+      "originalBytes": 217,
+      "svgerMaxBytes": 169,
+      "svgoDefaultBytes": 165,
+      "absGapBytes": 4,
+      "relGap": 0.024242424242424242,
+      "d": {
+        "original": 23,
+        "svgerMax": 21,
+        "svgoDefault": 21,
+        "svgerNonD": 148,
+        "svgoNonD": 144
+      },
+      "pathReasons": {
+        "changed": 1,
+        "unchanged": 0,
+        "dOriginal": 23,
+        "dOptimized": 21,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.18866400000001704,
+        "svgoDefault": 0.1317470000000185
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "stroke-7.svg",
+      "sha256": "97451a7cf840e7e14da8af585465dc94addeecedb2007386fa8e2cf3d0ac16bd",
+      "originalBytes": 244,
+      "svgerMaxBytes": 242,
+      "svgoDefaultBytes": 239,
+      "absGapBytes": 3,
+      "relGap": 0.012552301255230125,
+      "d": {
+        "original": 23,
+        "svgerMax": 21,
+        "svgoDefault": 21,
+        "svgerNonD": 221,
+        "svgoNonD": 218
+      },
+      "pathReasons": {
+        "changed": 1,
+        "unchanged": 0,
+        "dOriginal": 23,
+        "dOptimized": 21,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.18055799999999067,
+        "svgoDefault": 0.14537200000000894
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "stroke-8.svg",
+      "sha256": "95a32d7fe059e0aa376ad1a56b22af2aed768bf30c8b859bcb1f2c0c82785397",
+      "originalBytes": 219,
+      "svgerMaxBytes": 217,
+      "svgoDefaultBytes": 213,
+      "absGapBytes": 4,
+      "relGap": 0.018779342723004695,
+      "d": {
+        "original": 23,
+        "svgerMax": 21,
+        "svgoDefault": 21,
+        "svgerNonD": 196,
+        "svgoNonD": 192
+      },
+      "pathReasons": {
+        "changed": 1,
+        "unchanged": 0,
+        "dOriginal": 23,
+        "dOptimized": 21,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.18835300000000643,
+        "svgoDefault": 0.13781799999998157
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "text-0.svg",
+      "sha256": "9ff24bcadedb898255345ee1c750dec7b04576ff1deb6ed12c5b951d108e9a1e",
+      "originalBytes": 230,
+      "svgerMaxBytes": 230,
+      "svgoDefaultBytes": 210,
+      "absGapBytes": 20,
+      "relGap": 0.09523809523809523,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 13,
+        "svgerNonD": 230,
+        "svgoNonD": 197
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.16655199999999581,
+        "svgoDefault": 0.43012500000000387
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "text-1.svg",
+      "sha256": "b2bd82157eddffde77a844bd627ba29d17e189af6aa465780be582fc64df9b12",
+      "originalBytes": 230,
+      "svgerMaxBytes": 230,
+      "svgoDefaultBytes": 210,
+      "absGapBytes": 20,
+      "relGap": 0.09523809523809523,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 13,
+        "svgerNonD": 230,
+        "svgoNonD": 197
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.1532269999999869,
+        "svgoDefault": 0.2420630000000017
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "text-2.svg",
+      "sha256": "f303c6c4cdaca77f7fe1bf0cba8b0d454ed8f7fe324eef5f04f245b8a204cc9e",
+      "originalBytes": 230,
+      "svgerMaxBytes": 230,
+      "svgoDefaultBytes": 210,
+      "absGapBytes": 20,
+      "relGap": 0.09523809523809523,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 13,
+        "svgerNonD": 230,
+        "svgoNonD": 197
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.15380899999999542,
+        "svgoDefault": 0.21488200000001711
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "text-3.svg",
+      "sha256": "1544c621e530f37e638dca115a1cdd6c2ff0098369779c13eba69b161ea0fa49",
+      "originalBytes": 230,
+      "svgerMaxBytes": 230,
+      "svgoDefaultBytes": 210,
+      "absGapBytes": 20,
+      "relGap": 0.09523809523809523,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 13,
+        "svgerNonD": 230,
+        "svgoNonD": 197
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.1599999999999966,
+        "svgoDefault": 0.22406000000000859
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "text-4.svg",
+      "sha256": "f17aef2570ea4065a7845b4642788ae7555646a91a6356a618da50ec96cec0df",
+      "originalBytes": 230,
+      "svgerMaxBytes": 230,
+      "svgoDefaultBytes": 210,
+      "absGapBytes": 20,
+      "relGap": 0.09523809523809523,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 13,
+        "svgerNonD": 230,
+        "svgoNonD": 197
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.14729600000001142,
+        "svgoDefault": 0.18036800000001563
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "text-5.svg",
+      "sha256": "7343ae3fe1f000e87215a517eae4a91cbd3f02f46dfe1804e4c8c47f9d466b39",
+      "originalBytes": 230,
+      "svgerMaxBytes": 230,
+      "svgoDefaultBytes": 210,
+      "absGapBytes": 20,
+      "relGap": 0.09523809523809523,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 13,
+        "svgerNonD": 230,
+        "svgoNonD": 197
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.15489999999999782,
+        "svgoDefault": 0.1806879999999751
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "transform-0.svg",
+      "sha256": "2e06546e0e74e3e07f7f7e7d48eb95eb2236a566ca1c0ad63672c52d5350a029",
+      "originalBytes": 207,
+      "svgerMaxBytes": 207,
+      "svgoDefaultBytes": 129,
+      "absGapBytes": 78,
+      "relGap": 0.6046511627906976,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 16,
+        "svgerNonD": 207,
+        "svgoNonD": 113
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.12793000000002053,
+        "svgoDefault": 0.7849300000000028
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "transform-1.svg",
+      "sha256": "53b2d6e8ddcedf906f4fa9a219e9cb06f2aa851e6433e335658d51db3275de94",
+      "originalBytes": 211,
+      "svgerMaxBytes": 211,
+      "svgoDefaultBytes": 165,
+      "absGapBytes": 46,
+      "relGap": 0.2787878787878788,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 52,
+        "svgerNonD": 211,
+        "svgoNonD": 113
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.13414099999999962,
+        "svgoDefault": 0.2158239999999978
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "transform-2.svg",
+      "sha256": "2a2a5213819640c68ff801b87d314e83ca78ae1d0e7693c385a51c421d952fee",
+      "originalBytes": 210,
+      "svgerMaxBytes": 210,
+      "svgoDefaultBytes": 162,
+      "absGapBytes": 48,
+      "relGap": 0.2962962962962963,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 49,
+        "svgerNonD": 210,
+        "svgoNonD": 113
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.13335899999998446,
+        "svgoDefault": 0.2450290000000166
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "transform-3.svg",
+      "sha256": "77ced68cb0f38ed8c4748fe0825a314823ffc044b63537a2ae7f7484a104476a",
+      "originalBytes": 211,
+      "svgerMaxBytes": 211,
+      "svgoDefaultBytes": 162,
+      "absGapBytes": 49,
+      "relGap": 0.30246913580246915,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 49,
+        "svgerNonD": 211,
+        "svgoNonD": 113
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.1376070000000027,
+        "svgoDefault": 0.18077900000000113
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "transform-4.svg",
+      "sha256": "77d6b23e4cfb3f5947b40bbdcfa3d68dd9cbc0732803d5839a757d528e6afd37",
+      "originalBytes": 210,
+      "svgerMaxBytes": 210,
+      "svgoDefaultBytes": 164,
+      "absGapBytes": 46,
+      "relGap": 0.2804878048780488,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 51,
+        "svgerNonD": 210,
+        "svgoNonD": 113
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.12561500000001047,
+        "svgoDefault": 0.19330200000001696
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    },
+    {
+      "file": "transform-5.svg",
+      "sha256": "20f439f749a0db3b9d06d95c409e3195fdcb0010226df202dbfb352f3598e44d",
+      "originalBytes": 213,
+      "svgerMaxBytes": 213,
+      "svgoDefaultBytes": 166,
+      "absGapBytes": 47,
+      "relGap": 0.28313253012048195,
+      "d": {
+        "original": 0,
+        "svgerMax": 0,
+        "svgoDefault": 53,
+        "svgerNonD": 213,
+        "svgoNonD": 113
+      },
+      "pathReasons": {
+        "changed": 0,
+        "unchanged": 0,
+        "dOriginal": 0,
+        "dOptimized": 0,
+        "tally": {}
+      },
+      "timingMs": {
+        "svgerMax": 0.12479300000001103,
+        "svgoDefault": 0.16933700000001295
+      },
+      "svgerFail": null,
+      "svgoFail": null
+    }
+  ],
+  "rankings": {
+    "byAbsoluteGapTop50": [
+      {
+        "file": "transform-0.svg",
+        "sha256": "2e06546e0e74e3e07f7f7e7d48eb95eb2236a566ca1c0ad63672c52d5350a029",
+        "originalBytes": 207,
+        "svgerMaxBytes": 207,
+        "svgoDefaultBytes": 129,
+        "absGapBytes": 78,
+        "relGap": 0.6046511627906976,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 16,
+          "svgerNonD": 207,
+          "svgoNonD": 113
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.12793000000002053,
+          "svgoDefault": 0.7849300000000028
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "multi-id-0.svg",
+        "sha256": "7fe48d6fee4b0c99150e991ca9078c6f30d07799baf16f5ad8fd133f513e1ea8",
+        "originalBytes": 799,
+        "svgerMaxBytes": 796,
+        "svgoDefaultBytes": 724,
+        "absGapBytes": 72,
+        "relGap": 0.09944751381215469,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 73,
+          "svgerNonD": 796,
+          "svgoNonD": 651
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.5320269999999994,
+          "svgoDefault": 0.5797359999999969
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "multi-id-1.svg",
+        "sha256": "3d224e937e4104d0b253b81bb6050178e1d772af65d786e5ca0da0bf515dfdb5",
+        "originalBytes": 799,
+        "svgerMaxBytes": 796,
+        "svgoDefaultBytes": 724,
+        "absGapBytes": 72,
+        "relGap": 0.09944751381215469,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 73,
+          "svgerNonD": 796,
+          "svgoNonD": 651
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.4815420000000188,
+          "svgoDefault": 0.4597610000000145
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "multi-id-2.svg",
+        "sha256": "7fa8f48d49ecde1469a0fb7902ae996a9af068de8805594fae12dca7b9057899",
+        "originalBytes": 799,
+        "svgerMaxBytes": 796,
+        "svgoDefaultBytes": 724,
+        "absGapBytes": 72,
+        "relGap": 0.09944751381215469,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 73,
+          "svgerNonD": 796,
+          "svgoNonD": 651
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.5516729999999939,
+          "svgoDefault": 0.6155430000000024
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "multi-id-3.svg",
+        "sha256": "8cc7c2e95a91a4cf0dda9bc80589978672532548f88312cb9f8205412dc5af3b",
+        "originalBytes": 799,
+        "svgerMaxBytes": 796,
+        "svgoDefaultBytes": 724,
+        "absGapBytes": 72,
+        "relGap": 0.09944751381215469,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 73,
+          "svgerNonD": 796,
+          "svgoNonD": 651
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 1.0441050000000018,
+          "svgoDefault": 0.5694770000000062
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "multi-id-4.svg",
+        "sha256": "1a79e7180b7a1cc642745165fa1cbccbcc456dd9be7bae8fe1db95c1a894f971",
+        "originalBytes": 799,
+        "svgerMaxBytes": 796,
+        "svgoDefaultBytes": 724,
+        "absGapBytes": 72,
+        "relGap": 0.09944751381215469,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 73,
+          "svgerNonD": 796,
+          "svgoNonD": 651
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.7989770000000078,
+          "svgoDefault": 0.5632039999999847
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "multi-id-5.svg",
+        "sha256": "ec9d93519ff928789498751667ec3d4626461bf0226fecafd721f43b49814cfb",
+        "originalBytes": 799,
+        "svgerMaxBytes": 796,
+        "svgoDefaultBytes": 724,
+        "absGapBytes": 72,
+        "relGap": 0.09944751381215469,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 73,
+          "svgerNonD": 796,
+          "svgoNonD": 651
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.8239730000000236,
+          "svgoDefault": 0.5915079999999762
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "designer-export-0.svg",
+        "sha256": "8ba2aa38a095869bf4571b544346cbff83e82687f00f85407fb04c5fee932834",
+        "originalBytes": 357,
+        "svgerMaxBytes": 269,
+        "svgoDefaultBytes": 217,
+        "absGapBytes": 52,
+        "relGap": 0.23963133640552994,
+        "d": {
+          "original": 73,
+          "svgerMax": 16,
+          "svgoDefault": 31,
+          "svgerNonD": 253,
+          "svgoNonD": 186
+        },
+        "pathReasons": {
+          "changed": 1,
+          "unchanged": 0,
+          "dOriginal": 73,
+          "dOptimized": 16,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 1.9515250000000037,
+          "svgoDefault": 4.584356000000014
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "gradient-linear-0.svg",
+        "sha256": "9d4de0ece0f2fbe1b7c870e08f026feb6eef988c149e1fb13426be8e9474b8ab",
+        "originalBytes": 317,
+        "svgerMaxBytes": 311,
+        "svgoDefaultBytes": 260,
+        "absGapBytes": 51,
+        "relGap": 0.19615384615384615,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 0,
+          "svgerNonD": 311,
+          "svgoNonD": 260
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.31118299999999977,
+          "svgoDefault": 0.341179000000011
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "transform-3.svg",
+        "sha256": "77ced68cb0f38ed8c4748fe0825a314823ffc044b63537a2ae7f7484a104476a",
+        "originalBytes": 211,
+        "svgerMaxBytes": 211,
+        "svgoDefaultBytes": 162,
+        "absGapBytes": 49,
+        "relGap": 0.30246913580246915,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 49,
+          "svgerNonD": 211,
+          "svgoNonD": 113
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.1376070000000027,
+          "svgoDefault": 0.18077900000000113
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "transform-2.svg",
+        "sha256": "2a2a5213819640c68ff801b87d314e83ca78ae1d0e7693c385a51c421d952fee",
+        "originalBytes": 210,
+        "svgerMaxBytes": 210,
+        "svgoDefaultBytes": 162,
+        "absGapBytes": 48,
+        "relGap": 0.2962962962962963,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 49,
+          "svgerNonD": 210,
+          "svgoNonD": 113
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.13335899999998446,
+          "svgoDefault": 0.2450290000000166
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "transform-5.svg",
+        "sha256": "20f439f749a0db3b9d06d95c409e3195fdcb0010226df202dbfb352f3598e44d",
+        "originalBytes": 213,
+        "svgerMaxBytes": 213,
+        "svgoDefaultBytes": 166,
+        "absGapBytes": 47,
+        "relGap": 0.28313253012048195,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 53,
+          "svgerNonD": 213,
+          "svgoNonD": 113
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.12479300000001103,
+          "svgoDefault": 0.16933700000001295
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "transform-1.svg",
+        "sha256": "53b2d6e8ddcedf906f4fa9a219e9cb06f2aa851e6433e335658d51db3275de94",
+        "originalBytes": 211,
+        "svgerMaxBytes": 211,
+        "svgoDefaultBytes": 165,
+        "absGapBytes": 46,
+        "relGap": 0.2787878787878788,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 52,
+          "svgerNonD": 211,
+          "svgoNonD": 113
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.13414099999999962,
+          "svgoDefault": 0.2158239999999978
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "transform-4.svg",
+        "sha256": "77d6b23e4cfb3f5947b40bbdcfa3d68dd9cbc0732803d5839a757d528e6afd37",
+        "originalBytes": 210,
+        "svgerMaxBytes": 210,
+        "svgoDefaultBytes": 164,
+        "absGapBytes": 46,
+        "relGap": 0.2804878048780488,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 51,
+          "svgerNonD": 210,
+          "svgoNonD": 113
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.12561500000001047,
+          "svgoDefault": 0.19330200000001696
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "shapes-0.svg",
+        "sha256": "c468c1620b2141e5e55223bc8a1eb2625d69656fed43f4da6667e80114adb1bd",
+        "originalBytes": 301,
+        "svgerMaxBytes": 301,
+        "svgoDefaultBytes": 260,
+        "absGapBytes": 41,
+        "relGap": 0.1576923076923077,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 24,
+          "svgerNonD": 301,
+          "svgoNonD": 236
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.38581299999998464,
+          "svgoDefault": 0.41613000000000966
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "designer-export-1.svg",
+        "sha256": "eed331fb063cad4e70a2a91ad6a94cc8682914032bdf902e681b4bb9adaa1a9d",
+        "originalBytes": 357,
+        "svgerMaxBytes": 272,
+        "svgoDefaultBytes": 232,
+        "absGapBytes": 40,
+        "relGap": 0.1724137931034483,
+        "d": {
+          "original": 73,
+          "svgerMax": 16,
+          "svgoDefault": 31,
+          "svgerNonD": 256,
+          "svgoNonD": 201
+        },
+        "pathReasons": {
+          "changed": 1,
+          "unchanged": 0,
+          "dOriginal": 73,
+          "dOptimized": 16,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.6938499999999976,
+          "svgoDefault": 0.9176589999999862
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "designer-export-2.svg",
+        "sha256": "49dbe688c7e5cf42f7591a85dc5bb7522ce60bd0df89c1357e7bf94684f2ad47",
+        "originalBytes": 357,
+        "svgerMaxBytes": 272,
+        "svgoDefaultBytes": 232,
+        "absGapBytes": 40,
+        "relGap": 0.1724137931034483,
+        "d": {
+          "original": 73,
+          "svgerMax": 16,
+          "svgoDefault": 31,
+          "svgerNonD": 256,
+          "svgoNonD": 201
+        },
+        "pathReasons": {
+          "changed": 1,
+          "unchanged": 0,
+          "dOriginal": 73,
+          "dOptimized": 16,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.562864999999988,
+          "svgoDefault": 0.8154879999999878
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "designer-export-3.svg",
+        "sha256": "3def5202cbe962a7b9575288dbc57cf0b4ec68d79e9816c2ba7a064aac9c8ea4",
+        "originalBytes": 357,
+        "svgerMaxBytes": 272,
+        "svgoDefaultBytes": 232,
+        "absGapBytes": 40,
+        "relGap": 0.1724137931034483,
+        "d": {
+          "original": 73,
+          "svgerMax": 16,
+          "svgoDefault": 31,
+          "svgerNonD": 256,
+          "svgoNonD": 201
+        },
+        "pathReasons": {
+          "changed": 1,
+          "unchanged": 0,
+          "dOriginal": 73,
+          "dOptimized": 16,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.4962200000000223,
+          "svgoDefault": 0.6973660000000166
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "designer-export-4.svg",
+        "sha256": "1514b62fe0defb280e3ba6fb46a046b40fec38affe9904033b831ff5ee8591a4",
+        "originalBytes": 357,
+        "svgerMaxBytes": 272,
+        "svgoDefaultBytes": 232,
+        "absGapBytes": 40,
+        "relGap": 0.1724137931034483,
+        "d": {
+          "original": 73,
+          "svgerMax": 16,
+          "svgoDefault": 31,
+          "svgerNonD": 256,
+          "svgoNonD": 201
+        },
+        "pathReasons": {
+          "changed": 1,
+          "unchanged": 0,
+          "dOriginal": 73,
+          "dOptimized": 16,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.36306999999999334,
+          "svgoDefault": 0.6913340000000119
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "designer-export-5.svg",
+        "sha256": "30815b66e2613aaac547db04d7e92d3c1895e9ec2982c718fea3e03ac46dac4a",
+        "originalBytes": 358,
+        "svgerMaxBytes": 273,
+        "svgoDefaultBytes": 233,
+        "absGapBytes": 40,
+        "relGap": 0.17167381974248927,
+        "d": {
+          "original": 73,
+          "svgerMax": 16,
+          "svgoDefault": 32,
+          "svgerNonD": 257,
+          "svgoNonD": 201
+        },
+        "pathReasons": {
+          "changed": 1,
+          "unchanged": 0,
+          "dOriginal": 73,
+          "dOptimized": 16,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.3720069999999964,
+          "svgoDefault": 0.5636049999999955
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "designer-export-6.svg",
+        "sha256": "6479302e002805f7f44c40362ca2478d850b6e214f3d7619d53b391a0fb310e2",
+        "originalBytes": 358,
+        "svgerMaxBytes": 273,
+        "svgoDefaultBytes": 233,
+        "absGapBytes": 40,
+        "relGap": 0.17167381974248927,
+        "d": {
+          "original": 73,
+          "svgerMax": 16,
+          "svgoDefault": 32,
+          "svgerNonD": 257,
+          "svgoNonD": 201
+        },
+        "pathReasons": {
+          "changed": 1,
+          "unchanged": 0,
+          "dOriginal": 73,
+          "dOptimized": 16,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.4749789999999905,
+          "svgoDefault": 0.513922000000008
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "designer-export-7.svg",
+        "sha256": "ff82baa46fcc2a8d91c2ace5bc9fd71eb26279997fe191d7aefe16face83de3c",
+        "originalBytes": 358,
+        "svgerMaxBytes": 273,
+        "svgoDefaultBytes": 233,
+        "absGapBytes": 40,
+        "relGap": 0.17167381974248927,
+        "d": {
+          "original": 73,
+          "svgerMax": 16,
+          "svgoDefault": 32,
+          "svgerNonD": 257,
+          "svgoNonD": 201
+        },
+        "pathReasons": {
+          "changed": 1,
+          "unchanged": 0,
+          "dOriginal": 73,
+          "dOptimized": 16,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.3540029999999774,
+          "svgoDefault": 0.5015800000000183
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "shapes-1.svg",
+        "sha256": "3a6fbb51a6168219e015d8191c1614bb01a3e8c94901c6af0bcf3c2efa1d566d",
+        "originalBytes": 301,
+        "svgerMaxBytes": 301,
+        "svgoDefaultBytes": 272,
+        "absGapBytes": 29,
+        "relGap": 0.10661764705882353,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 24,
+          "svgerNonD": 301,
+          "svgoNonD": 248
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.3800019999999904,
+          "svgoDefault": 0.30305699999999547
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "shapes-2.svg",
+        "sha256": "a5aa9b94aca6cb321300533a768e8934d6e22221e3c2ae026ff72de41c88882a",
+        "originalBytes": 301,
+        "svgerMaxBytes": 301,
+        "svgoDefaultBytes": 272,
+        "absGapBytes": 29,
+        "relGap": 0.10661764705882353,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 24,
+          "svgerNonD": 301,
+          "svgoNonD": 248
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.6075079999999957,
+          "svgoDefault": 0.29615499999999884
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "shapes-3.svg",
+        "sha256": "bd3e8fc31fbc6bd723a5dbd9391bd4b72b0a5138ebb3510f604419d2c6293b62",
+        "originalBytes": 301,
+        "svgerMaxBytes": 301,
+        "svgoDefaultBytes": 272,
+        "absGapBytes": 29,
+        "relGap": 0.10661764705882353,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 24,
+          "svgerNonD": 301,
+          "svgoNonD": 248
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.8674450000000036,
+          "svgoDefault": 0.2379760000000033
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "shapes-4.svg",
+        "sha256": "af9da2e8dbb24281df586c8ce507a7cbbfe943cfac6e72e1c99b557d67d16a43",
+        "originalBytes": 302,
+        "svgerMaxBytes": 302,
+        "svgoDefaultBytes": 273,
+        "absGapBytes": 29,
+        "relGap": 0.10622710622710622,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 24,
+          "svgerNonD": 302,
+          "svgoNonD": 249
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.267201,
+          "svgoDefault": 0.46606299999999123
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "shapes-5.svg",
+        "sha256": "ceba86b0699aa4bec6f9a1461c363053425f1897162986712e9c0bab43bc4482",
+        "originalBytes": 304,
+        "svgerMaxBytes": 304,
+        "svgoDefaultBytes": 275,
+        "absGapBytes": 29,
+        "relGap": 0.10545454545454545,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 25,
+          "svgerNonD": 304,
+          "svgoNonD": 250
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.2542660000000012,
+          "svgoDefault": 0.26182000000000016
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "mask-0.svg",
+        "sha256": "30ea272ef6be728df6b80a8de81caf5a7d492a3a5dcc66b9b18cd7b5406e61a3",
+        "originalBytes": 273,
+        "svgerMaxBytes": 270,
+        "svgoDefaultBytes": 245,
+        "absGapBytes": 25,
+        "relGap": 0.10204081632653061,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 26,
+          "svgerNonD": 270,
+          "svgoNonD": 219
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.37601400000002627,
+          "svgoDefault": 0.5857170000000167
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "mask-1.svg",
+        "sha256": "7f3520121df7df7fbaa3a0b391eb94d28551ceff3fe162fd26ff0fdc86d6c169",
+        "originalBytes": 273,
+        "svgerMaxBytes": 270,
+        "svgoDefaultBytes": 245,
+        "absGapBytes": 25,
+        "relGap": 0.10204081632653061,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 26,
+          "svgerNonD": 270,
+          "svgoNonD": 219
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.22322800000000598,
+          "svgoDefault": 0.26201000000000363
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "mask-2.svg",
+        "sha256": "348ad7e38b41d1aa8b953251955b5d1a2d5e64a4b39550d5c85443a48b441bf8",
+        "originalBytes": 273,
+        "svgerMaxBytes": 270,
+        "svgoDefaultBytes": 245,
+        "absGapBytes": 25,
+        "relGap": 0.10204081632653061,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 26,
+          "svgerNonD": 270,
+          "svgoNonD": 219
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.20609600000000228,
+          "svgoDefault": 0.2283480000000111
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "mask-3.svg",
+        "sha256": "128ff93112fea70355b99faec840f06dbfb8d10b81220cc8b69e4af983478380",
+        "originalBytes": 273,
+        "svgerMaxBytes": 270,
+        "svgoDefaultBytes": 245,
+        "absGapBytes": 25,
+        "relGap": 0.10204081632653061,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 26,
+          "svgerNonD": 270,
+          "svgoNonD": 219
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.22808700000001636,
+          "svgoDefault": 0.2423740000000123
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "mask-4.svg",
+        "sha256": "fc995f36dbee9fbd37c44eec458a3271396f06b77de1eae8ca6abe2384e40a8b",
+        "originalBytes": 273,
+        "svgerMaxBytes": 270,
+        "svgoDefaultBytes": 245,
+        "absGapBytes": 25,
+        "relGap": 0.10204081632653061,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 26,
+          "svgerNonD": 270,
+          "svgoNonD": 219
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.22315800000001218,
+          "svgoDefault": 0.2098230000000001
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "clip-0.svg",
+        "sha256": "2db96f4be0e0367088414952a57755dd820f6d53aca218d9a391639d1c915878",
+        "originalBytes": 277,
+        "svgerMaxBytes": 277,
+        "svgoDefaultBytes": 255,
+        "absGapBytes": 22,
+        "relGap": 0.08627450980392157,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 26,
+          "svgerNonD": 277,
+          "svgoNonD": 229
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 4.121659999999991,
+          "svgoDefault": 7.80163300000001
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "clip-1.svg",
+        "sha256": "f065446ccda3b16cf44cae2e714ab5d219d01add8375bea483812fd1b18837e6",
+        "originalBytes": 277,
+        "svgerMaxBytes": 277,
+        "svgoDefaultBytes": 255,
+        "absGapBytes": 22,
+        "relGap": 0.08627450980392157,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 26,
+          "svgerNonD": 277,
+          "svgoNonD": 229
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 1.3084410000000162,
+          "svgoDefault": 1.6900459999999953
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "clip-2.svg",
+        "sha256": "83499a55606d43a16349ddebe30f916ff7b12717f198a1739975fe7dc9abd40a",
+        "originalBytes": 277,
+        "svgerMaxBytes": 277,
+        "svgoDefaultBytes": 255,
+        "absGapBytes": 22,
+        "relGap": 0.08627450980392157,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 26,
+          "svgerNonD": 277,
+          "svgoNonD": 229
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.792414000000008,
+          "svgoDefault": 0.9207650000000172
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "clip-3.svg",
+        "sha256": "9d28321fc9126cbdc1dc860cccedfcc4a4a1eb267af250bb635f9ae6ea1419b2",
+        "originalBytes": 277,
+        "svgerMaxBytes": 277,
+        "svgoDefaultBytes": 255,
+        "absGapBytes": 22,
+        "relGap": 0.08627450980392157,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 26,
+          "svgerNonD": 277,
+          "svgoNonD": 229
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 3.7601630000000057,
+          "svgoDefault": 0.690402999999975
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "clip-4.svg",
+        "sha256": "be0d7c03948eb1c174212fd4ee5e9e5f50cd254bc76eb731ee7e6f48266a06f2",
+        "originalBytes": 277,
+        "svgerMaxBytes": 277,
+        "svgoDefaultBytes": 255,
+        "absGapBytes": 22,
+        "relGap": 0.08627450980392157,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 26,
+          "svgerNonD": 277,
+          "svgoNonD": 229
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.5653489999999977,
+          "svgoDefault": 0.6046420000000126
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "stroke-0.svg",
+        "sha256": "6695ed402b24dc1fd3044916addd76b29912f0bad4e5ef72a83ec0c4a36fc2c4",
+        "originalBytes": 217,
+        "svgerMaxBytes": 169,
+        "svgoDefaultBytes": 148,
+        "absGapBytes": 21,
+        "relGap": 0.14189189189189189,
+        "d": {
+          "original": 23,
+          "svgerMax": 21,
+          "svgoDefault": 21,
+          "svgerNonD": 148,
+          "svgoNonD": 127
+        },
+        "pathReasons": {
+          "changed": 1,
+          "unchanged": 0,
+          "dOriginal": 23,
+          "dOptimized": 21,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.43814100000000167,
+          "svgoDefault": 0.26806299999998373
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "text-0.svg",
+        "sha256": "9ff24bcadedb898255345ee1c750dec7b04576ff1deb6ed12c5b951d108e9a1e",
+        "originalBytes": 230,
+        "svgerMaxBytes": 230,
+        "svgoDefaultBytes": 210,
+        "absGapBytes": 20,
+        "relGap": 0.09523809523809523,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 13,
+          "svgerNonD": 230,
+          "svgoNonD": 197
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.16655199999999581,
+          "svgoDefault": 0.43012500000000387
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "text-1.svg",
+        "sha256": "b2bd82157eddffde77a844bd627ba29d17e189af6aa465780be582fc64df9b12",
+        "originalBytes": 230,
+        "svgerMaxBytes": 230,
+        "svgoDefaultBytes": 210,
+        "absGapBytes": 20,
+        "relGap": 0.09523809523809523,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 13,
+          "svgerNonD": 230,
+          "svgoNonD": 197
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.1532269999999869,
+          "svgoDefault": 0.2420630000000017
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "text-2.svg",
+        "sha256": "f303c6c4cdaca77f7fe1bf0cba8b0d454ed8f7fe324eef5f04f245b8a204cc9e",
+        "originalBytes": 230,
+        "svgerMaxBytes": 230,
+        "svgoDefaultBytes": 210,
+        "absGapBytes": 20,
+        "relGap": 0.09523809523809523,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 13,
+          "svgerNonD": 230,
+          "svgoNonD": 197
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.15380899999999542,
+          "svgoDefault": 0.21488200000001711
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "text-3.svg",
+        "sha256": "1544c621e530f37e638dca115a1cdd6c2ff0098369779c13eba69b161ea0fa49",
+        "originalBytes": 230,
+        "svgerMaxBytes": 230,
+        "svgoDefaultBytes": 210,
+        "absGapBytes": 20,
+        "relGap": 0.09523809523809523,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 13,
+          "svgerNonD": 230,
+          "svgoNonD": 197
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.1599999999999966,
+          "svgoDefault": 0.22406000000000859
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "text-4.svg",
+        "sha256": "f17aef2570ea4065a7845b4642788ae7555646a91a6356a618da50ec96cec0df",
+        "originalBytes": 230,
+        "svgerMaxBytes": 230,
+        "svgoDefaultBytes": 210,
+        "absGapBytes": 20,
+        "relGap": 0.09523809523809523,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 13,
+          "svgerNonD": 230,
+          "svgoNonD": 197
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.14729600000001142,
+          "svgoDefault": 0.18036800000001563
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "text-5.svg",
+        "sha256": "7343ae3fe1f000e87215a517eae4a91cbd3f02f46dfe1804e4c8c47f9d466b39",
+        "originalBytes": 230,
+        "svgerMaxBytes": 230,
+        "svgoDefaultBytes": 210,
+        "absGapBytes": 20,
+        "relGap": 0.09523809523809523,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 13,
+          "svgerNonD": 230,
+          "svgoNonD": 197
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.15489999999999782,
+          "svgoDefault": 0.1806879999999751
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "pattern-0.svg",
+        "sha256": "183a44db0bbb3967bafaf9d9b39d1841263fc674a7c70d698edd3a29e204f596",
+        "originalBytes": 310,
+        "svgerMaxBytes": 310,
+        "svgoDefaultBytes": 297,
+        "absGapBytes": 13,
+        "relGap": 0.04377104377104377,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 24,
+          "svgerNonD": 310,
+          "svgoNonD": 273
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.3573000000000093,
+          "svgoDefault": 0.3258299999999963
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "pattern-1.svg",
+        "sha256": "575f0706478cb32c21b41c2f4aa6234a766759e7f9abff43370510747a689cf4",
+        "originalBytes": 316,
+        "svgerMaxBytes": 316,
+        "svgoDefaultBytes": 303,
+        "absGapBytes": 13,
+        "relGap": 0.0429042904290429,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 24,
+          "svgerNonD": 316,
+          "svgoNonD": 279
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.38519099999999185,
+          "svgoDefault": 0.2719189999999969
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "pattern-2.svg",
+        "sha256": "ce15db343a8fa5522f712db6d9ec990e34ec726713048aa8d053eff359048e8e",
+        "originalBytes": 312,
+        "svgerMaxBytes": 312,
+        "svgoDefaultBytes": 299,
+        "absGapBytes": 13,
+        "relGap": 0.043478260869565216,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 24,
+          "svgerNonD": 312,
+          "svgoNonD": 275
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.3581709999999987,
+          "svgoDefault": 0.280776000000003
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "pattern-3.svg",
+        "sha256": "24a3a46e8629ca79b1ab43922755b3a3d009708ccb010d4debf74e257f24c156",
+        "originalBytes": 316,
+        "svgerMaxBytes": 316,
+        "svgoDefaultBytes": 303,
+        "absGapBytes": 13,
+        "relGap": 0.0429042904290429,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 24,
+          "svgerNonD": 316,
+          "svgoNonD": 279
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.37913999999997827,
+          "svgoDefault": 0.2838119999999833
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "pattern-4.svg",
+        "sha256": "08fa3cc4843e91196e94195b52da61e4b595fd024a74302a9e1ba2c1a4d3341d",
+        "originalBytes": 312,
+        "svgerMaxBytes": 312,
+        "svgoDefaultBytes": 299,
+        "absGapBytes": 13,
+        "relGap": 0.043478260869565216,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 24,
+          "svgerNonD": 312,
+          "svgoNonD": 275
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.36058499999998617,
+          "svgoDefault": 0.29466200000001663
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "gradient-radial-0.svg",
+        "sha256": "acccd31a028254f161c29315a00cfc613fc5aa2b2234f1ba12167ab3cd9eccc9",
+        "originalBytes": 314,
+        "svgerMaxBytes": 314,
+        "svgoDefaultBytes": 308,
+        "absGapBytes": 6,
+        "relGap": 0.01948051948051948,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 0,
+          "svgerNonD": 314,
+          "svgoNonD": 308
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.4246260000000177,
+          "svgoDefault": 0.3334650000000181
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      }
+    ],
+    "byRelativeGapTop50": [
+      {
+        "file": "transform-0.svg",
+        "sha256": "2e06546e0e74e3e07f7f7e7d48eb95eb2236a566ca1c0ad63672c52d5350a029",
+        "originalBytes": 207,
+        "svgerMaxBytes": 207,
+        "svgoDefaultBytes": 129,
+        "absGapBytes": 78,
+        "relGap": 0.6046511627906976,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 16,
+          "svgerNonD": 207,
+          "svgoNonD": 113
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.12793000000002053,
+          "svgoDefault": 0.7849300000000028
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "transform-3.svg",
+        "sha256": "77ced68cb0f38ed8c4748fe0825a314823ffc044b63537a2ae7f7484a104476a",
+        "originalBytes": 211,
+        "svgerMaxBytes": 211,
+        "svgoDefaultBytes": 162,
+        "absGapBytes": 49,
+        "relGap": 0.30246913580246915,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 49,
+          "svgerNonD": 211,
+          "svgoNonD": 113
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.1376070000000027,
+          "svgoDefault": 0.18077900000000113
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "transform-2.svg",
+        "sha256": "2a2a5213819640c68ff801b87d314e83ca78ae1d0e7693c385a51c421d952fee",
+        "originalBytes": 210,
+        "svgerMaxBytes": 210,
+        "svgoDefaultBytes": 162,
+        "absGapBytes": 48,
+        "relGap": 0.2962962962962963,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 49,
+          "svgerNonD": 210,
+          "svgoNonD": 113
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.13335899999998446,
+          "svgoDefault": 0.2450290000000166
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "transform-5.svg",
+        "sha256": "20f439f749a0db3b9d06d95c409e3195fdcb0010226df202dbfb352f3598e44d",
+        "originalBytes": 213,
+        "svgerMaxBytes": 213,
+        "svgoDefaultBytes": 166,
+        "absGapBytes": 47,
+        "relGap": 0.28313253012048195,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 53,
+          "svgerNonD": 213,
+          "svgoNonD": 113
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.12479300000001103,
+          "svgoDefault": 0.16933700000001295
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "transform-4.svg",
+        "sha256": "77d6b23e4cfb3f5947b40bbdcfa3d68dd9cbc0732803d5839a757d528e6afd37",
+        "originalBytes": 210,
+        "svgerMaxBytes": 210,
+        "svgoDefaultBytes": 164,
+        "absGapBytes": 46,
+        "relGap": 0.2804878048780488,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 51,
+          "svgerNonD": 210,
+          "svgoNonD": 113
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.12561500000001047,
+          "svgoDefault": 0.19330200000001696
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "transform-1.svg",
+        "sha256": "53b2d6e8ddcedf906f4fa9a219e9cb06f2aa851e6433e335658d51db3275de94",
+        "originalBytes": 211,
+        "svgerMaxBytes": 211,
+        "svgoDefaultBytes": 165,
+        "absGapBytes": 46,
+        "relGap": 0.2787878787878788,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 52,
+          "svgerNonD": 211,
+          "svgoNonD": 113
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.13414099999999962,
+          "svgoDefault": 0.2158239999999978
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "designer-export-0.svg",
+        "sha256": "8ba2aa38a095869bf4571b544346cbff83e82687f00f85407fb04c5fee932834",
+        "originalBytes": 357,
+        "svgerMaxBytes": 269,
+        "svgoDefaultBytes": 217,
+        "absGapBytes": 52,
+        "relGap": 0.23963133640552994,
+        "d": {
+          "original": 73,
+          "svgerMax": 16,
+          "svgoDefault": 31,
+          "svgerNonD": 253,
+          "svgoNonD": 186
+        },
+        "pathReasons": {
+          "changed": 1,
+          "unchanged": 0,
+          "dOriginal": 73,
+          "dOptimized": 16,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 1.9515250000000037,
+          "svgoDefault": 4.584356000000014
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "gradient-linear-0.svg",
+        "sha256": "9d4de0ece0f2fbe1b7c870e08f026feb6eef988c149e1fb13426be8e9474b8ab",
+        "originalBytes": 317,
+        "svgerMaxBytes": 311,
+        "svgoDefaultBytes": 260,
+        "absGapBytes": 51,
+        "relGap": 0.19615384615384615,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 0,
+          "svgerNonD": 311,
+          "svgoNonD": 260
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.31118299999999977,
+          "svgoDefault": 0.341179000000011
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "designer-export-1.svg",
+        "sha256": "eed331fb063cad4e70a2a91ad6a94cc8682914032bdf902e681b4bb9adaa1a9d",
+        "originalBytes": 357,
+        "svgerMaxBytes": 272,
+        "svgoDefaultBytes": 232,
+        "absGapBytes": 40,
+        "relGap": 0.1724137931034483,
+        "d": {
+          "original": 73,
+          "svgerMax": 16,
+          "svgoDefault": 31,
+          "svgerNonD": 256,
+          "svgoNonD": 201
+        },
+        "pathReasons": {
+          "changed": 1,
+          "unchanged": 0,
+          "dOriginal": 73,
+          "dOptimized": 16,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.6938499999999976,
+          "svgoDefault": 0.9176589999999862
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "designer-export-2.svg",
+        "sha256": "49dbe688c7e5cf42f7591a85dc5bb7522ce60bd0df89c1357e7bf94684f2ad47",
+        "originalBytes": 357,
+        "svgerMaxBytes": 272,
+        "svgoDefaultBytes": 232,
+        "absGapBytes": 40,
+        "relGap": 0.1724137931034483,
+        "d": {
+          "original": 73,
+          "svgerMax": 16,
+          "svgoDefault": 31,
+          "svgerNonD": 256,
+          "svgoNonD": 201
+        },
+        "pathReasons": {
+          "changed": 1,
+          "unchanged": 0,
+          "dOriginal": 73,
+          "dOptimized": 16,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.562864999999988,
+          "svgoDefault": 0.8154879999999878
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "designer-export-3.svg",
+        "sha256": "3def5202cbe962a7b9575288dbc57cf0b4ec68d79e9816c2ba7a064aac9c8ea4",
+        "originalBytes": 357,
+        "svgerMaxBytes": 272,
+        "svgoDefaultBytes": 232,
+        "absGapBytes": 40,
+        "relGap": 0.1724137931034483,
+        "d": {
+          "original": 73,
+          "svgerMax": 16,
+          "svgoDefault": 31,
+          "svgerNonD": 256,
+          "svgoNonD": 201
+        },
+        "pathReasons": {
+          "changed": 1,
+          "unchanged": 0,
+          "dOriginal": 73,
+          "dOptimized": 16,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.4962200000000223,
+          "svgoDefault": 0.6973660000000166
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "designer-export-4.svg",
+        "sha256": "1514b62fe0defb280e3ba6fb46a046b40fec38affe9904033b831ff5ee8591a4",
+        "originalBytes": 357,
+        "svgerMaxBytes": 272,
+        "svgoDefaultBytes": 232,
+        "absGapBytes": 40,
+        "relGap": 0.1724137931034483,
+        "d": {
+          "original": 73,
+          "svgerMax": 16,
+          "svgoDefault": 31,
+          "svgerNonD": 256,
+          "svgoNonD": 201
+        },
+        "pathReasons": {
+          "changed": 1,
+          "unchanged": 0,
+          "dOriginal": 73,
+          "dOptimized": 16,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.36306999999999334,
+          "svgoDefault": 0.6913340000000119
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "designer-export-5.svg",
+        "sha256": "30815b66e2613aaac547db04d7e92d3c1895e9ec2982c718fea3e03ac46dac4a",
+        "originalBytes": 358,
+        "svgerMaxBytes": 273,
+        "svgoDefaultBytes": 233,
+        "absGapBytes": 40,
+        "relGap": 0.17167381974248927,
+        "d": {
+          "original": 73,
+          "svgerMax": 16,
+          "svgoDefault": 32,
+          "svgerNonD": 257,
+          "svgoNonD": 201
+        },
+        "pathReasons": {
+          "changed": 1,
+          "unchanged": 0,
+          "dOriginal": 73,
+          "dOptimized": 16,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.3720069999999964,
+          "svgoDefault": 0.5636049999999955
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "designer-export-6.svg",
+        "sha256": "6479302e002805f7f44c40362ca2478d850b6e214f3d7619d53b391a0fb310e2",
+        "originalBytes": 358,
+        "svgerMaxBytes": 273,
+        "svgoDefaultBytes": 233,
+        "absGapBytes": 40,
+        "relGap": 0.17167381974248927,
+        "d": {
+          "original": 73,
+          "svgerMax": 16,
+          "svgoDefault": 32,
+          "svgerNonD": 257,
+          "svgoNonD": 201
+        },
+        "pathReasons": {
+          "changed": 1,
+          "unchanged": 0,
+          "dOriginal": 73,
+          "dOptimized": 16,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.4749789999999905,
+          "svgoDefault": 0.513922000000008
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "designer-export-7.svg",
+        "sha256": "ff82baa46fcc2a8d91c2ace5bc9fd71eb26279997fe191d7aefe16face83de3c",
+        "originalBytes": 358,
+        "svgerMaxBytes": 273,
+        "svgoDefaultBytes": 233,
+        "absGapBytes": 40,
+        "relGap": 0.17167381974248927,
+        "d": {
+          "original": 73,
+          "svgerMax": 16,
+          "svgoDefault": 32,
+          "svgerNonD": 257,
+          "svgoNonD": 201
+        },
+        "pathReasons": {
+          "changed": 1,
+          "unchanged": 0,
+          "dOriginal": 73,
+          "dOptimized": 16,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.3540029999999774,
+          "svgoDefault": 0.5015800000000183
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "shapes-0.svg",
+        "sha256": "c468c1620b2141e5e55223bc8a1eb2625d69656fed43f4da6667e80114adb1bd",
+        "originalBytes": 301,
+        "svgerMaxBytes": 301,
+        "svgoDefaultBytes": 260,
+        "absGapBytes": 41,
+        "relGap": 0.1576923076923077,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 24,
+          "svgerNonD": 301,
+          "svgoNonD": 236
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.38581299999998464,
+          "svgoDefault": 0.41613000000000966
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "stroke-0.svg",
+        "sha256": "6695ed402b24dc1fd3044916addd76b29912f0bad4e5ef72a83ec0c4a36fc2c4",
+        "originalBytes": 217,
+        "svgerMaxBytes": 169,
+        "svgoDefaultBytes": 148,
+        "absGapBytes": 21,
+        "relGap": 0.14189189189189189,
+        "d": {
+          "original": 23,
+          "svgerMax": 21,
+          "svgoDefault": 21,
+          "svgerNonD": 148,
+          "svgoNonD": 127
+        },
+        "pathReasons": {
+          "changed": 1,
+          "unchanged": 0,
+          "dOriginal": 23,
+          "dOptimized": 21,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.43814100000000167,
+          "svgoDefault": 0.26806299999998373
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "shapes-1.svg",
+        "sha256": "3a6fbb51a6168219e015d8191c1614bb01a3e8c94901c6af0bcf3c2efa1d566d",
+        "originalBytes": 301,
+        "svgerMaxBytes": 301,
+        "svgoDefaultBytes": 272,
+        "absGapBytes": 29,
+        "relGap": 0.10661764705882353,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 24,
+          "svgerNonD": 301,
+          "svgoNonD": 248
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.3800019999999904,
+          "svgoDefault": 0.30305699999999547
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "shapes-2.svg",
+        "sha256": "a5aa9b94aca6cb321300533a768e8934d6e22221e3c2ae026ff72de41c88882a",
+        "originalBytes": 301,
+        "svgerMaxBytes": 301,
+        "svgoDefaultBytes": 272,
+        "absGapBytes": 29,
+        "relGap": 0.10661764705882353,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 24,
+          "svgerNonD": 301,
+          "svgoNonD": 248
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.6075079999999957,
+          "svgoDefault": 0.29615499999999884
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "shapes-3.svg",
+        "sha256": "bd3e8fc31fbc6bd723a5dbd9391bd4b72b0a5138ebb3510f604419d2c6293b62",
+        "originalBytes": 301,
+        "svgerMaxBytes": 301,
+        "svgoDefaultBytes": 272,
+        "absGapBytes": 29,
+        "relGap": 0.10661764705882353,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 24,
+          "svgerNonD": 301,
+          "svgoNonD": 248
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.8674450000000036,
+          "svgoDefault": 0.2379760000000033
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "shapes-4.svg",
+        "sha256": "af9da2e8dbb24281df586c8ce507a7cbbfe943cfac6e72e1c99b557d67d16a43",
+        "originalBytes": 302,
+        "svgerMaxBytes": 302,
+        "svgoDefaultBytes": 273,
+        "absGapBytes": 29,
+        "relGap": 0.10622710622710622,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 24,
+          "svgerNonD": 302,
+          "svgoNonD": 249
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.267201,
+          "svgoDefault": 0.46606299999999123
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "shapes-5.svg",
+        "sha256": "ceba86b0699aa4bec6f9a1461c363053425f1897162986712e9c0bab43bc4482",
+        "originalBytes": 304,
+        "svgerMaxBytes": 304,
+        "svgoDefaultBytes": 275,
+        "absGapBytes": 29,
+        "relGap": 0.10545454545454545,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 25,
+          "svgerNonD": 304,
+          "svgoNonD": 250
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.2542660000000012,
+          "svgoDefault": 0.26182000000000016
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "mask-0.svg",
+        "sha256": "30ea272ef6be728df6b80a8de81caf5a7d492a3a5dcc66b9b18cd7b5406e61a3",
+        "originalBytes": 273,
+        "svgerMaxBytes": 270,
+        "svgoDefaultBytes": 245,
+        "absGapBytes": 25,
+        "relGap": 0.10204081632653061,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 26,
+          "svgerNonD": 270,
+          "svgoNonD": 219
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.37601400000002627,
+          "svgoDefault": 0.5857170000000167
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "mask-1.svg",
+        "sha256": "7f3520121df7df7fbaa3a0b391eb94d28551ceff3fe162fd26ff0fdc86d6c169",
+        "originalBytes": 273,
+        "svgerMaxBytes": 270,
+        "svgoDefaultBytes": 245,
+        "absGapBytes": 25,
+        "relGap": 0.10204081632653061,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 26,
+          "svgerNonD": 270,
+          "svgoNonD": 219
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.22322800000000598,
+          "svgoDefault": 0.26201000000000363
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "mask-2.svg",
+        "sha256": "348ad7e38b41d1aa8b953251955b5d1a2d5e64a4b39550d5c85443a48b441bf8",
+        "originalBytes": 273,
+        "svgerMaxBytes": 270,
+        "svgoDefaultBytes": 245,
+        "absGapBytes": 25,
+        "relGap": 0.10204081632653061,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 26,
+          "svgerNonD": 270,
+          "svgoNonD": 219
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.20609600000000228,
+          "svgoDefault": 0.2283480000000111
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "mask-3.svg",
+        "sha256": "128ff93112fea70355b99faec840f06dbfb8d10b81220cc8b69e4af983478380",
+        "originalBytes": 273,
+        "svgerMaxBytes": 270,
+        "svgoDefaultBytes": 245,
+        "absGapBytes": 25,
+        "relGap": 0.10204081632653061,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 26,
+          "svgerNonD": 270,
+          "svgoNonD": 219
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.22808700000001636,
+          "svgoDefault": 0.2423740000000123
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "mask-4.svg",
+        "sha256": "fc995f36dbee9fbd37c44eec458a3271396f06b77de1eae8ca6abe2384e40a8b",
+        "originalBytes": 273,
+        "svgerMaxBytes": 270,
+        "svgoDefaultBytes": 245,
+        "absGapBytes": 25,
+        "relGap": 0.10204081632653061,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 26,
+          "svgerNonD": 270,
+          "svgoNonD": 219
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.22315800000001218,
+          "svgoDefault": 0.2098230000000001
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "multi-id-0.svg",
+        "sha256": "7fe48d6fee4b0c99150e991ca9078c6f30d07799baf16f5ad8fd133f513e1ea8",
+        "originalBytes": 799,
+        "svgerMaxBytes": 796,
+        "svgoDefaultBytes": 724,
+        "absGapBytes": 72,
+        "relGap": 0.09944751381215469,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 73,
+          "svgerNonD": 796,
+          "svgoNonD": 651
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.5320269999999994,
+          "svgoDefault": 0.5797359999999969
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "multi-id-1.svg",
+        "sha256": "3d224e937e4104d0b253b81bb6050178e1d772af65d786e5ca0da0bf515dfdb5",
+        "originalBytes": 799,
+        "svgerMaxBytes": 796,
+        "svgoDefaultBytes": 724,
+        "absGapBytes": 72,
+        "relGap": 0.09944751381215469,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 73,
+          "svgerNonD": 796,
+          "svgoNonD": 651
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.4815420000000188,
+          "svgoDefault": 0.4597610000000145
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "multi-id-2.svg",
+        "sha256": "7fa8f48d49ecde1469a0fb7902ae996a9af068de8805594fae12dca7b9057899",
+        "originalBytes": 799,
+        "svgerMaxBytes": 796,
+        "svgoDefaultBytes": 724,
+        "absGapBytes": 72,
+        "relGap": 0.09944751381215469,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 73,
+          "svgerNonD": 796,
+          "svgoNonD": 651
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.5516729999999939,
+          "svgoDefault": 0.6155430000000024
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "multi-id-3.svg",
+        "sha256": "8cc7c2e95a91a4cf0dda9bc80589978672532548f88312cb9f8205412dc5af3b",
+        "originalBytes": 799,
+        "svgerMaxBytes": 796,
+        "svgoDefaultBytes": 724,
+        "absGapBytes": 72,
+        "relGap": 0.09944751381215469,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 73,
+          "svgerNonD": 796,
+          "svgoNonD": 651
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 1.0441050000000018,
+          "svgoDefault": 0.5694770000000062
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "multi-id-4.svg",
+        "sha256": "1a79e7180b7a1cc642745165fa1cbccbcc456dd9be7bae8fe1db95c1a894f971",
+        "originalBytes": 799,
+        "svgerMaxBytes": 796,
+        "svgoDefaultBytes": 724,
+        "absGapBytes": 72,
+        "relGap": 0.09944751381215469,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 73,
+          "svgerNonD": 796,
+          "svgoNonD": 651
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.7989770000000078,
+          "svgoDefault": 0.5632039999999847
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "multi-id-5.svg",
+        "sha256": "ec9d93519ff928789498751667ec3d4626461bf0226fecafd721f43b49814cfb",
+        "originalBytes": 799,
+        "svgerMaxBytes": 796,
+        "svgoDefaultBytes": 724,
+        "absGapBytes": 72,
+        "relGap": 0.09944751381215469,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 73,
+          "svgerNonD": 796,
+          "svgoNonD": 651
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.8239730000000236,
+          "svgoDefault": 0.5915079999999762
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "text-0.svg",
+        "sha256": "9ff24bcadedb898255345ee1c750dec7b04576ff1deb6ed12c5b951d108e9a1e",
+        "originalBytes": 230,
+        "svgerMaxBytes": 230,
+        "svgoDefaultBytes": 210,
+        "absGapBytes": 20,
+        "relGap": 0.09523809523809523,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 13,
+          "svgerNonD": 230,
+          "svgoNonD": 197
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.16655199999999581,
+          "svgoDefault": 0.43012500000000387
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "text-1.svg",
+        "sha256": "b2bd82157eddffde77a844bd627ba29d17e189af6aa465780be582fc64df9b12",
+        "originalBytes": 230,
+        "svgerMaxBytes": 230,
+        "svgoDefaultBytes": 210,
+        "absGapBytes": 20,
+        "relGap": 0.09523809523809523,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 13,
+          "svgerNonD": 230,
+          "svgoNonD": 197
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.1532269999999869,
+          "svgoDefault": 0.2420630000000017
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "text-2.svg",
+        "sha256": "f303c6c4cdaca77f7fe1bf0cba8b0d454ed8f7fe324eef5f04f245b8a204cc9e",
+        "originalBytes": 230,
+        "svgerMaxBytes": 230,
+        "svgoDefaultBytes": 210,
+        "absGapBytes": 20,
+        "relGap": 0.09523809523809523,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 13,
+          "svgerNonD": 230,
+          "svgoNonD": 197
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.15380899999999542,
+          "svgoDefault": 0.21488200000001711
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "text-3.svg",
+        "sha256": "1544c621e530f37e638dca115a1cdd6c2ff0098369779c13eba69b161ea0fa49",
+        "originalBytes": 230,
+        "svgerMaxBytes": 230,
+        "svgoDefaultBytes": 210,
+        "absGapBytes": 20,
+        "relGap": 0.09523809523809523,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 13,
+          "svgerNonD": 230,
+          "svgoNonD": 197
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.1599999999999966,
+          "svgoDefault": 0.22406000000000859
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "text-4.svg",
+        "sha256": "f17aef2570ea4065a7845b4642788ae7555646a91a6356a618da50ec96cec0df",
+        "originalBytes": 230,
+        "svgerMaxBytes": 230,
+        "svgoDefaultBytes": 210,
+        "absGapBytes": 20,
+        "relGap": 0.09523809523809523,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 13,
+          "svgerNonD": 230,
+          "svgoNonD": 197
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.14729600000001142,
+          "svgoDefault": 0.18036800000001563
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "text-5.svg",
+        "sha256": "7343ae3fe1f000e87215a517eae4a91cbd3f02f46dfe1804e4c8c47f9d466b39",
+        "originalBytes": 230,
+        "svgerMaxBytes": 230,
+        "svgoDefaultBytes": 210,
+        "absGapBytes": 20,
+        "relGap": 0.09523809523809523,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 13,
+          "svgerNonD": 230,
+          "svgoNonD": 197
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.15489999999999782,
+          "svgoDefault": 0.1806879999999751
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "clip-0.svg",
+        "sha256": "2db96f4be0e0367088414952a57755dd820f6d53aca218d9a391639d1c915878",
+        "originalBytes": 277,
+        "svgerMaxBytes": 277,
+        "svgoDefaultBytes": 255,
+        "absGapBytes": 22,
+        "relGap": 0.08627450980392157,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 26,
+          "svgerNonD": 277,
+          "svgoNonD": 229
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 4.121659999999991,
+          "svgoDefault": 7.80163300000001
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "clip-1.svg",
+        "sha256": "f065446ccda3b16cf44cae2e714ab5d219d01add8375bea483812fd1b18837e6",
+        "originalBytes": 277,
+        "svgerMaxBytes": 277,
+        "svgoDefaultBytes": 255,
+        "absGapBytes": 22,
+        "relGap": 0.08627450980392157,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 26,
+          "svgerNonD": 277,
+          "svgoNonD": 229
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 1.3084410000000162,
+          "svgoDefault": 1.6900459999999953
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "clip-2.svg",
+        "sha256": "83499a55606d43a16349ddebe30f916ff7b12717f198a1739975fe7dc9abd40a",
+        "originalBytes": 277,
+        "svgerMaxBytes": 277,
+        "svgoDefaultBytes": 255,
+        "absGapBytes": 22,
+        "relGap": 0.08627450980392157,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 26,
+          "svgerNonD": 277,
+          "svgoNonD": 229
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.792414000000008,
+          "svgoDefault": 0.9207650000000172
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "clip-3.svg",
+        "sha256": "9d28321fc9126cbdc1dc860cccedfcc4a4a1eb267af250bb635f9ae6ea1419b2",
+        "originalBytes": 277,
+        "svgerMaxBytes": 277,
+        "svgoDefaultBytes": 255,
+        "absGapBytes": 22,
+        "relGap": 0.08627450980392157,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 26,
+          "svgerNonD": 277,
+          "svgoNonD": 229
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 3.7601630000000057,
+          "svgoDefault": 0.690402999999975
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "clip-4.svg",
+        "sha256": "be0d7c03948eb1c174212fd4ee5e9e5f50cd254bc76eb731ee7e6f48266a06f2",
+        "originalBytes": 277,
+        "svgerMaxBytes": 277,
+        "svgoDefaultBytes": 255,
+        "absGapBytes": 22,
+        "relGap": 0.08627450980392157,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 26,
+          "svgerNonD": 277,
+          "svgoNonD": 229
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.5653489999999977,
+          "svgoDefault": 0.6046420000000126
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "pattern-0.svg",
+        "sha256": "183a44db0bbb3967bafaf9d9b39d1841263fc674a7c70d698edd3a29e204f596",
+        "originalBytes": 310,
+        "svgerMaxBytes": 310,
+        "svgoDefaultBytes": 297,
+        "absGapBytes": 13,
+        "relGap": 0.04377104377104377,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 24,
+          "svgerNonD": 310,
+          "svgoNonD": 273
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.3573000000000093,
+          "svgoDefault": 0.3258299999999963
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "pattern-2.svg",
+        "sha256": "ce15db343a8fa5522f712db6d9ec990e34ec726713048aa8d053eff359048e8e",
+        "originalBytes": 312,
+        "svgerMaxBytes": 312,
+        "svgoDefaultBytes": 299,
+        "absGapBytes": 13,
+        "relGap": 0.043478260869565216,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 24,
+          "svgerNonD": 312,
+          "svgoNonD": 275
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.3581709999999987,
+          "svgoDefault": 0.280776000000003
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "pattern-4.svg",
+        "sha256": "08fa3cc4843e91196e94195b52da61e4b595fd024a74302a9e1ba2c1a4d3341d",
+        "originalBytes": 312,
+        "svgerMaxBytes": 312,
+        "svgoDefaultBytes": 299,
+        "absGapBytes": 13,
+        "relGap": 0.043478260869565216,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 24,
+          "svgerNonD": 312,
+          "svgoNonD": 275
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.36058499999998617,
+          "svgoDefault": 0.29466200000001663
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "pattern-1.svg",
+        "sha256": "575f0706478cb32c21b41c2f4aa6234a766759e7f9abff43370510747a689cf4",
+        "originalBytes": 316,
+        "svgerMaxBytes": 316,
+        "svgoDefaultBytes": 303,
+        "absGapBytes": 13,
+        "relGap": 0.0429042904290429,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 24,
+          "svgerNonD": 316,
+          "svgoNonD": 279
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.38519099999999185,
+          "svgoDefault": 0.2719189999999969
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "pattern-3.svg",
+        "sha256": "24a3a46e8629ca79b1ab43922755b3a3d009708ccb010d4debf74e257f24c156",
+        "originalBytes": 316,
+        "svgerMaxBytes": 316,
+        "svgoDefaultBytes": 303,
+        "absGapBytes": 13,
+        "relGap": 0.0429042904290429,
+        "d": {
+          "original": 0,
+          "svgerMax": 0,
+          "svgoDefault": 24,
+          "svgerNonD": 316,
+          "svgoNonD": 279
+        },
+        "pathReasons": {
+          "changed": 0,
+          "unchanged": 0,
+          "dOriginal": 0,
+          "dOptimized": 0,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.37913999999997827,
+          "svgoDefault": 0.2838119999999833
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      },
+      {
+        "file": "stroke-6.svg",
+        "sha256": "f63294c5012f6c1dc09a27d629d161bb82a1c15bc1c2e11e835fe4d2c2e081b9",
+        "originalBytes": 217,
+        "svgerMaxBytes": 169,
+        "svgoDefaultBytes": 165,
+        "absGapBytes": 4,
+        "relGap": 0.024242424242424242,
+        "d": {
+          "original": 23,
+          "svgerMax": 21,
+          "svgoDefault": 21,
+          "svgerNonD": 148,
+          "svgoNonD": 144
+        },
+        "pathReasons": {
+          "changed": 1,
+          "unchanged": 0,
+          "dOriginal": 23,
+          "dOptimized": 21,
+          "tally": {}
+        },
+        "timingMs": {
+          "svgerMax": 0.18866400000001704,
+          "svgoDefault": 0.1317470000000185
+        },
+        "svgerFail": null,
+        "svgoFail": null
+      }
+    ]
+  },
+  "attribution": {
+    "totalAbsGapBytes": 1841,
+    "dGapBytes": -1434,
+    "nonDGapBytes": 3275,
+    "dGapShare": -0.7789244975556763,
+    "nonDGapShare": 1.7789244975556762,
+    "totalPaths": 17,
+    "changedPaths": 17,
+    "unchangedPaths": 0,
+    "rejectionReasonsAggregate": {}
+  }
+}
