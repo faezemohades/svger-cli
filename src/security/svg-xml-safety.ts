@@ -35,6 +35,15 @@ export interface SVGXMLAttribute {
   name: SVGXMLName;
   value: string;
   sourceSpan: SVGXMLSourceSpan;
+  /**
+   * Exact span of the attribute's *raw* (undecoded) value between its
+   * surrounding quotes, exclusive of the quotes themselves. Enables lossless,
+   * byte-range in-place edits of the raw source (e.g. path `d` rewriting)
+   * without round-tripping through a lossy serializer.
+   */
+  valueSpan?: SVGXMLSourceSpan;
+  /** The quote character used to delimit the value (`"` or `'`). */
+  valueQuote?: '"' | "'";
 }
 
 export interface SVGXMLTextNode {
@@ -119,6 +128,9 @@ interface Attr {
   normalizedValue: string;
   start: number;
   end: number;
+  valueStart: number;
+  valueEnd: number;
+  quote: '"' | "'";
 }
 interface Frame {
   name: string;
@@ -445,6 +457,9 @@ export function scanSVGSecurityBoundary(
         normalizedValue,
         start: attrStart,
         end: valueEnd + 1,
+        valueStart,
+        valueEnd,
+        quote,
       });
       i = valueEnd + 1;
       if (attrs.length > MAX_ATTRIBUTES)
@@ -712,6 +727,8 @@ export function scanSVGSecurityBoundary(
           name: expandedName(attr.name, namespaces, true, attr.start),
           value: attr.normalizedValue,
           sourceSpan: sourceSpan(attr.start, attr.end),
+          valueSpan: sourceSpan(attr.valueStart, attr.valueEnd),
+          valueQuote: attr.quote,
         })),
         children: [],
         startTagSpan: sourceSpan(open, tag.end),

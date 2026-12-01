@@ -55,27 +55,17 @@ const gzip = argv.includes('--gzip');
 // ---------------------------------------------------------------------------
 const distOptimizers = path.join(repoRoot, 'dist', 'optimizers');
 async function loadSvger() {
-  const { OptimizerPipeline } = await import(
-    pathToFileURL(path.join(distOptimizers, 'optimizer-pipeline.js')).href
-  );
-  const { OptLevel, getDefaultOptConfig } = await import(
+  const { OptLevel } = await import(
     pathToFileURL(path.join(distOptimizers, 'types.js')).href
   );
-  const { basicCleaningStage } = await import(
-    pathToFileURL(path.join(distOptimizers, 'basic-cleaner.js')).href
+  // Use the SAME authoritative wiring as the production `SVGProcessor`
+  // (A3 consolidation). No locally-replicated stage list here — if the
+  // benchmark re-created the stage list it could silently drift from what
+  // actually ships. `createProductionOptimizer` is the single source of truth.
+  const { createProductionOptimizer } = await import(
+    pathToFileURL(path.join(distOptimizers, 'production-optimizer.js')).href
   );
-  const { numericStage } = await import(
-    pathToFileURL(path.join(distOptimizers, 'advanced-stages.js')).href
-  );
-  // Mirror the production `SVGProcessor.createOptimizer` wiring exactly.
-  function createOptimizer(level) {
-    const o = new OptimizerPipeline(getDefaultOptConfig(level));
-    if (level !== OptLevel.NONE) o.registerStage('basic-cleaning', basicCleaningStage);
-    if ([OptLevel.BALANCED, OptLevel.AGGRESSIVE, OptLevel.MAXIMUM].includes(level))
-      o.registerStage('numeric', numericStage);
-    return o;
-  }
-  return { createOptimizer, OptLevel };
+  return { createOptimizer: createProductionOptimizer, OptLevel };
 }
 
 async function loadSvgo() {
@@ -275,7 +265,7 @@ async function main() {
       svgoVersion,
       svgoModulePath,
       svgerWiring:
-        'basic + numeric stages only (mirrors SVGProcessor.createOptimizer)',
+        'createProductionOptimizer (basic + numeric + safe-path @ aggressive/maximum) — same wiring as SVGProcessor',
       gzipMeasured: gzip,
     },
     summary,
