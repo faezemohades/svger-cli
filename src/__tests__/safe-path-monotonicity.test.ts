@@ -607,3 +607,189 @@ describe('PR-G2B: near-collinear, drift, extremes and idempotence', () => {
     }
   });
 });
+
+describe('PR-G2B Defect 2: vertex-consuming markers preserve every vertex', () => {
+  const NS = 'xmlns="http://www.w3.org/2000/svg"';
+
+  // Extract the `d` attribute value of the first `<path>` in an SVG string.
+  const firstPathD = (svg: string): string => {
+    const m = svg.match(/<path[^>]*\sd="([^"]*)"/);
+    if (!m) throw new Error(`no path d in: ${svg}`);
+    return m[1];
+  };
+
+  // Ordered traversal of a `d` string as vertices, INCLUDING the `M` start and
+  // any explicit closing vertex before `Z`. Unlike `monotoneSignature`, this
+  // does **not** collapse the closing line: a marker can render on the explicit
+  // vertex before `Z`, so its presence must be observable.
+  const vertices = (d: string): Array<[number, number]> => {
+    const out: Array<[number, number]> = [];
+    let x = 0;
+    let y = 0;
+    let sx = 0;
+    let sy = 0;
+    for (const s of toAbsoluteSegments(parse(d))) {
+      const v = s.values;
+      switch (s.type) {
+        case 'M':
+          x = sx = v[0];
+          y = sy = v[1];
+          out.push([x, y]);
+          break;
+        case 'L':
+          x = v[0];
+          y = v[1];
+          out.push([x, y]);
+          break;
+        case 'H':
+          x = v[0];
+          out.push([x, y]);
+          break;
+        case 'V':
+          y = v[0];
+          out.push([x, y]);
+          break;
+        case 'C':
+        case 'S':
+          x = v[4];
+          y = v[5];
+          out.push([x, y]);
+          break;
+        case 'Q':
+        case 'T':
+          x = v[2];
+          y = v[3];
+          out.push([x, y]);
+          break;
+        case 'A':
+          x = v[5];
+          y = v[6];
+          out.push([x, y]);
+          break;
+        case 'Z':
+          x = sx;
+          y = sy;
+          break;
+      }
+    }
+    return out;
+  };
+
+  // A monotone ascending run that the *non-marker* optimizer legitimately
+  // coalesces to its endpoint. With a marker it must keep each vertex.
+  const ASCENDING = 'M0 0H5H10H15H20';
+
+  it('keeps every vertex of a marker-mid path (no coalescing)', () => {
+    const d = ASCENDING;
+    const res = optimizePathData(d, { precision: 2, preserveVertices: true });
+    // Geometry is unchanged (same vertices), and every intermediate x survives.
+    expect(vertices(res.data)).toEqual(vertices(d));
+    // If anything changed, it must be a strict reduction that still keeps all
+    // four endpoint/intermediate vertices (5, 10, 15, 20 all present).
+    const xs = vertices(res.data).map(p => p[0]);
+    expect(xs).toEqual([0, 5, 10, 15, 20]);
+  });
+
+  it('still lets a non-marker path coalesce the same run', () => {
+    const res = optimizePathData(ASCENDING, { precision: 2 });
+    expect(res.changed).toBe(true);
+    // Coalesced to a single line to the endpoint.
+    expect(vertices(res.data)).toEqual([
+      [0, 0],
+      [20, 0],
+    ]);
+  });
+
+  it('preserveVertices still applies representation-only savings', () => {
+    // Absolute → relative re-spelling shrinks an `L` run even without
+    // coalescing, so a marker path is not forced to be byte-identical.
+    const d = 'M0 0 L5 0 L10 0 L15 0';
+    const res = optimizePathData(d, { precision: 2, preserveVertices: true });
+    expect(vertices(res.data)).toEqual(vertices(d));
+    expect(res.data.length).toBeLessThan(d.length);
+  });
+
+  it('keeps an explicit closing vertex before Z on a marker path', () => {
+    // `M0 0H5H10H0` returns to the start; the final vertex (0,0) is a marker
+    // anchor that a monotone coalesce could otherwise fold away.
+    const d = 'M0 0H5H10H0';
+    const res = optimizePathData(d, { precision: 2, preserveVertices: true });
+    expect(vertices(res.data)).toEqual(vertices(d));
+  });
+
+  it('detects marker-start / marker-mid / marker-end presentation attributes', () => {
+    const paths = [
+      `<path marker-start="url(#a)" d="${ASCENDING}"/>`,
+      `<path marker-mid="url(#a)" d="${ASCENDING}"/>`,
+      `<path marker-end="url(#a)" d="${ASCENDING}"/>`,
+    ];
+    for (const path of paths) {
+      const svg = `<svg ${NS} viewBox="0 0 40 40">${path}</svg>`;
+      const res = optimizePathsInSVG(svg, { precision: 2 });
+      // The `ASCENDING` run is coalesced for a plain path, so a change here
+      // must be representation-only: every vertex (incl. intermediates) kept.
+      expect(res.changed).toBe(true);
+      expect(vertices(firstPathD(res.svg))).toEqual(vertices(ASCENDING));
+    }
+  });
+
+  it('detects a marker set through inline style', () => {
+    const svg =
+      `<svg ${NS} viewBox="0 0 40 40">` +
+      `<path style="stroke:#000;marker-mid:url(#a)" d="${ASCENDING}"/>` +
+      `</svg>`;
+    const res = optimizePathsInSVG(svg, { precision: 2 });
+    expect(res.changed).toBe(true);
+    expect(vertices(firstPathD(res.svg))).toEqual(vertices(ASCENDING));
+  });
+
+  it('treats every path as marker-bearing when the document defines a <marker>', () => {
+    // The path carries no marker attribute, but a `<marker>`/`<style>` in the
+    // document could assign one via the cascade, so vertices are preserved.
+    const svg =
+      `<svg ${NS} viewBox="0 0 40 40">` +
+      `<defs><marker id="a" markerWidth="4" markerHeight="4"><circle r="2"/></marker></defs>` +
+      `<path class="m" d="${ASCENDING}"/>` +
+      `</svg>`;
+    const res = optimizePathsInSVG(svg, { precision: 2 });
+    expect(res.changed).toBe(true);
+    expect(vertices(firstPathD(res.svg))).toEqual(vertices(ASCENDING));
+  });
+
+  it('does not leak marker preservation to plain documents', () => {
+    // A document with no marker attribute, <marker> or <style> coalesces the
+    // ascending run exactly as the non-marker optimizer always has (behaviour
+    // for non-marker documents is unchanged).
+    const svg =
+      `<svg ${NS} viewBox="0 0 40 40">` +
+      `<path d="M0 0 H 5 H 10 H 20"/>` +
+      `</svg>`;
+    const res = optimizePathsInSVG(svg, { precision: 2 });
+    expect(res.changed).toBe(true);
+    expect(res.svg).toContain('d="M0 0H20"');
+  });
+
+  it('ignores marker="none" (does not over-preserve)', () => {
+    const svg =
+      `<svg ${NS} viewBox="0 0 40 40">` +
+      `<path marker-mid="none" d="M0 0 H 5 H 10 H 20"/>` +
+      `</svg>`;
+    const res = optimizePathsInSVG(svg, { precision: 2 });
+    expect(res.changed).toBe(true);
+    expect(res.svg).toContain('d="M0 0H20"');
+  });
+
+  it('can be disabled for callers that opt out', () => {
+    const svg =
+      `<svg ${NS} viewBox="0 0 40 40">` +
+      `<path marker-mid="url(#a)" d="M0 0 H 5 H 10 H 20"/>` +
+      `</svg>`;
+    const res = optimizePathsInSVG(svg, {
+      precision: 2,
+      preserveMarkerVertices: false,
+    });
+    // With preservation off, the monotone run coalesces like a plain path.
+    expect(res.changed).toBe(true);
+    expect(res.svg).toContain('d="M0 0H20"');
+  });
+});

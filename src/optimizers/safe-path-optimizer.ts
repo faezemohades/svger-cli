@@ -1482,6 +1482,20 @@ export interface OptimizePathOptions {
    * gate. Use this for lossless (default-safe) optimization levels.
    */
   preservePrecision?: boolean;
+  /**
+   * When true, never remove a vertex fed to the path's rendering context
+   * (PR-G2B Defect 2). A `marker-mid`/`marker-start`/`marker-end` reference
+   * paints at *every vertex of the path*, so merging interior vertices of a
+   * monotone run changes what is drawn even though the path geometry is
+   * unchanged — the common gate cannot see it. When set, the vertex-removing
+   * coalescing pass is skipped; representation-only rewrites (abs↔rel,
+   * separator compaction, leading-zero elision) still apply, so a marker path
+   * still shrinks without losing any marker position.
+   *
+   * The gate keeps coalescing both sides identically, so the source and the
+   * (un-coalesced) candidate still compare equal.
+   */
+  preserveVertices?: boolean;
 }
 
 /**
@@ -1541,7 +1555,12 @@ export function optimizePathData(
   const candidates: string[] = [];
   // Derive every candidate from the same (geometry-preserving) simplified
   // segment stream so absolute/relative/hybrid forms index-pair correctly.
-  const simplified = simplifySegments(toAbsoluteSegments(original));
+  // When `preserveVertices` is set (marker-bearing path), the coalescing pass is
+  // skipped so no interior vertex — and therefore no marker position — is lost.
+  const simplified = simplifySegments(
+    toAbsoluteSegments(original),
+    options.preserveVertices ?? false
+  );
 
   // Round each *absolute* coordinate to `precision` up front, then build the
   // relative candidate from those already-rounded absolute positions. This keeps
@@ -1670,8 +1689,18 @@ function roundSegmentCoordinates(
  * this is deliberate — a near-zero but nonzero delta is *not* axis-aligned and
  * must be kept to preserve geometry. (Coordinate *rounding* happens later at
  * serialization and is separately gated.)
+ *
+ * `preserveVertices` (PR-G2B Defect 2) disables the vertex-removing **Pass 3**
+ * monotone coalescing. Passes 1 and 2 never remove a *positional* vertex (they
+ * only drop exactly-collinear no-ops and the implied closing line that `Z`
+ * redraws at the same point), so a marker at every vertex is preserved by
+ * disabling Pass 3 alone. The shape stays identical; only collinear interior
+ * vertices of a straight run are kept rather than merged.
  */
-function simplifySegments(segments: AbsSegment[]): AbsSegment[] {
+function simplifySegments(
+  segments: AbsSegment[],
+  preserveVertices = false
+): AbsSegment[] {
   // Pass 1: axis-alignment + zero-length removal (needs current point tracking).
   const pass1: Array<AbsSegment | { type: 'DROP' }> = [];
   let x = 0;
@@ -1820,6 +1849,14 @@ function simplifySegments(segments: AbsSegment[]): AbsSegment[] {
   // element of a same-axis run except its last (the historical behaviour) would
   // silently erase a reversal or overshoot (`H10H5` → `H5`, PR-G2B). A reversal
   // is therefore always kept as an explicit vertex (the run is split there).
+  //
+  // When `preserveVertices` is set (a marker-bearing path, PR-G2B Defect 2) the
+  // coalescing is skipped entirely: every interior collinear vertex of a
+  // straight run is a marker anchor (`marker-mid`), so merging it would move a
+  // painted marker. Passes 1 and 2 keep the same *positions*, so returning
+  // `pass2` preserves every vertex while still allowing the representation-only
+  // savings downstream (abs↔rel, separators, leading-zero elision).
+  if (preserveVertices) return pass2;
   const pass3: AbsSegment[] = [];
   // Running absolute pen position (x, y). Updated as we consume pass2 in order.
   let cx = 0;

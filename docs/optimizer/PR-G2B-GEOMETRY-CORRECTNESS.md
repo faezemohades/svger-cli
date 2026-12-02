@@ -36,13 +36,40 @@ Three root causes were removed:
    erase a vertex inside a sub-tolerance excursion and let a `p → p ± ε` pair
    relocate the pen onto a different vertex ("extremum absorption").
 
-### Defect 2 — vertex-consuming markers (tracked separately)
+### Defect 2 — vertex-consuming markers drop marker positions (fixed)
 
-A `marker-mid`/`marker-start`/`marker-end` renders at every vertex, including an
-explicit closing vertex. A monotone coalesce legitimately removes intermediate
-vertices, which would drop their markers. This is **not** addressed by the
-monotonicity gate (markers are a presentation concern); it is tracked as the
-remaining follow-up for this PR and is out of scope for the geometry hotfix.
+A `marker-mid`/`marker-start`/`marker-end` paints at **every vertex** of the path,
+including an explicit closing vertex. A monotone coalesce legitimately removes
+interior vertices, which would also drop the markers anchored to them — a
+rendered-output change the geometry gate cannot see (markers are a presentation
+concern, not part of the drawn path outline).
+
+Fix: when a path carries (or may inherit, see below) a vertex-consuming marker,
+its `d` is optimized with **`preserveVertices: true`**, which disables the
+vertex-removing Pass-3 monotone coalescing in `simplifySegments`. Representation-
+only rewrites still apply (abs↔rel, separator compaction, leading-zero elision),
+so a marker path still shrinks without moving any marker; only collinear interior
+vertices of a straight run are kept rather than merged. Passes 1–2 never remove a
+*positional* vertex (they drop only exact no-ops and the implied closing line that
+`Z` redraws at the same point), so every anchor is preserved. The equivalence gate
+still coalesces both sides identically, so the source and the un-coalesced
+candidate compare equal.
+
+Marker detection (`safe-path-stage.ts`), conservative by design because the
+optimizer's common gate cannot reason about presentation:
+
+- **Per path**: recognition of any non-`none` `marker-start`/`marker-mid`/
+  `marker-end` presentation attribute **or** inline `style` declaration;
+- **Per document**: if the document contains any `<marker>` or `<style>` element,
+  every `<path>` is treated as marker-bearing (inheritance through the CSS cascade
+  is intentionally not resolved — over-preserving only keeps vertices, never
+  changes geometry).
+
+`marker-*="none"` is not treated as a marker. The behaviour is on by default
+(`preserveMarkerVertices: true`) and can be disabled by callers. Real-renderer
+check (sharp): a `marker-mid` path over a monotone run shrinks (abs→rel) with
+**0 pixel** difference versus the input; with preservation forced off it
+coalesces to one segment and the four interior markers vanish (576 px diff).
 
 ## 2. What "geometry-safe" now means (invariant)
 
@@ -78,7 +105,7 @@ pre-fix build.
 
 ## 4. Correctness evidence
 
-`src/__tests__/safe-path-monotonicity.test.ts` — 29 tests, run at every
+`src/__tests__/safe-path-monotonicity.test.ts` — 39 tests, run at every
 optimization level and against both surfaces (`optimizePathData` and the exported
 gate `pathsEquivalent` with hand-built invalid candidates so candidate generation
 cannot mask a gate regression):
@@ -94,9 +121,14 @@ cannot mask a gate regression):
 - a small reversal nested in a long ascending run is preserved;
 - sub-tolerance back-and-forth runs are rejected at the excursion scale;
 - 150 randomized direction-change paths preserve every reversal;
-- idempotence (re-optimizing output is a fixed point).
+- idempotence (re-optimizing output is a fixed point);
+- **Defect 2 (markers)**: a marker-bearing monotone run keeps every vertex
+  (intermediate and explicit-closing) while a plain path still coalesces it;
+  marker detection via attribute / inline style / document-level `<marker>`/
+  `<style>`; `marker="none"` not over-preserved; and the opt-out path coalesces
+  normally.
 
-Full Jest suite: **439 / 439 pass**. `tsc --noEmit`: clean. The two touched
+Full Jest suite: **449 / 449 pass**. `tsc --noEmit`: clean. The two touched
 files are lint-clean (prettier-autofixed).
 
 ## 5. Real-renderer visual qualification
@@ -137,5 +169,7 @@ unchanged (~285 ms for the corpus at maximum).
 ## 7. Out of scope (explicitly)
 
 - precision fallback / C→S shorthand (separate PRs);
-- marker-mid/start/end vertex preservation (Defect 2, separate follow-up);
+- full CSS-cascade resolution for markers (inheritance through `<style>` rules
+  and `class`/element selectors is intentionally not resolved; Defect 2 treats
+  any path as marker-bearing when the document defines a `<marker>` or `<style>`);
 - SEC-INC-001 remains an independent publication blocker.
