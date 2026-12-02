@@ -832,10 +832,12 @@ function runSlop(tolerance: number): number {
  *      least `tolerance` long, so a vertex closer than the budget to a
  *      neighbour is kept (its measured deviation could otherwise exceed the
  *      budget although each step looks in-budget on its own).
- *   3. **Off-line excursion ≤ budget.** When a step is non-strictly monotone
- *      (one leg no longer than the other) `p` must lie within
- *      `RUN_DEVIATION_FACTOR · tolerance` of the run line. A strictly monotone
- *      step is collinear by construction.
+ *   3. **Off-line excursion ≤ budget.** `p` must lie within
+ *      `RUN_DEVIATION_FACTOR · tolerance` of the run line, *regardless* of the
+ *      leg lengths. Monotonicity is measured along the movement axis only and
+ *      says nothing about the cross axis, so a strictly monotone vertex can
+ *      still drift perpendicular to the run. (Removing the vertex must never
+ *      move the drawn shape by more than the budget.)
  */
 function vertexRemovable(
   prev: [number, number],
@@ -852,31 +854,40 @@ function vertexRemovable(
   if (!(2 * dOut >= dIn)) return false;
   if (!(dIn > 0 === dOut > 0)) return false;
   if (Math.min(Math.abs(dIn), Math.abs(dOut)) < tol) return false;
-  const strict = Math.abs(dOut) !== Math.abs(dIn);
-  if (!strict && Math.abs(p[cross] - prev[cross]) > cap) return false;
+  // Perpendicular offset of the removed vertex `p` from the run line. The run
+  // is axis-aligned, so `prev`/`next` share the cross-axis coordinate and the
+  // offset is simply `|p[cross] − prev[cross]|`. This must hold for *every*
+  // removable vertex. The earlier code only checked it when the two legs were
+  // equal length ("strict ⇒ collinear by construction"), but unequal legs along
+  // the movement axis say nothing about the cross axis: a point can be strictly
+  // monotone in x while drifting 0.15 in y, and dropping it then moved the drawn
+  // shape 0.15 within a 0.1 budget (PR-G2B.1 §3, reproduced by fuzzing). A truly
+  // collinear vertex has offset 0, so the check never rejects a legitimate merge.
+  if (Math.abs(p[cross] - prev[cross]) > cap) return false;
   return true;
 }
 
 /**
- * Cumulative off-line drift of a merged run measured from an anchor at offset 0.
- * Rejecting a run whose running total exceeds `tolerance` forbids long chains
- * of individually in-budget deviations (thousands of ±1e-6 back-and-forth
- * steps, or the gate's `skipRunReconciles` allowing two near-collinear pieces)
- * from accumulating into a visible shift.
+ * Per-step contribution of a single point to a merged run's cumulative off-line
+ * drift: the absolute perpendicular (cross-axis) offset of `p` from the run line
+ * (`lineCoord` is the run's cross-axis coordinate).
+ *
+ * The gate bounds the *cumulative* drift of all kept interior vertices of a span
+ * by `tolerance`, which forbids long chains of individually in-budget deviations
+ * (thousands of ±1e-6 back-and-forth steps, or the gate's `skipRunReconciles`
+ * allowing two near-collinear pieces) from accumulating into a visible shift.
+ * `coalesceLines` keeps a running sum of this term per span so the budget test is
+ * O(1) per candidate step instead of re-summing the whole span (O(n²) per run,
+ * PR-G2B.1 §6). The sum is identical to summing this over `span[1..]` because
+ * every point is added exactly once when it joins the span.
  */
-function runDriftWithinBudget(
+function driftStep(
   axis: 0 | 1,
   lineCoord: number,
-  kept: Array<[number, number]>,
-  tolerance: number
-): boolean {
+  p: [number, number]
+): number {
   const cross: 0 | 1 = axis === 0 ? 1 : 0;
-  let cumulative = 0;
-  for (const p of kept) {
-    cumulative += Math.abs(p[cross] - lineCoord);
-    if (cumulative > tolerance) return false;
-  }
-  return true;
+  return Math.abs(p[cross] - lineCoord);
 }
 
 /**
@@ -930,6 +941,14 @@ function coalesceLines(ops: ResolvedOp[], tolerance: number): ResolvedOp[] {
   /** Points of the current span, anchored at its pen position (index 0). */
   let span: Array<[number, number]> = [];
   let axis: 0 | 1 | -1 = -1;
+  /**
+   * Running cumulative perpendicular drift of the current span's interior
+   * vertices (`span[1..]`) from the run line, maintained incrementally so the
+   * per-candidate budget test is O(1) rather than re-summing `span.slice(1)`
+   * every step (PR-G2B.1 §6). It is re-seeded whenever `span` is (re)started,
+   * because the anchor (`span[0]`) and therefore the run line change then.
+   */
+  let spanDrift = 0;
 
   /**
    * Emit a completed span. A single-op span is re-emitted element-wise (so the
@@ -971,6 +990,7 @@ function coalesceLines(ops: ResolvedOp[], tolerance: number): ResolvedOp[] {
       span = [];
       spanOps = [];
       axis = -1;
+      spanDrift = 0;
       out.push(op);
       continue;
     }
@@ -985,6 +1005,11 @@ function coalesceLines(ops: ResolvedOp[], tolerance: number): ResolvedOp[] {
           : Math.abs(e[0] - s[0]) <= tol
             ? 1
             : -1;
+      // Seed the drift accumulator with this span's only interior point so far
+      // (`e`): `span.slice(1)` == `[e]`. The run line is anchored at `span[0]`,
+      // so the term is `|e[cross] - span0[cross]|`.
+      const seedCross: 0 | 1 = axis === 0 ? 1 : 0;
+      spanDrift = Math.abs(e[seedCross] - span[0][seedCross]);
       continue;
     }
     const last = span[span.length - 1];
@@ -997,18 +1022,27 @@ function coalesceLines(ops: ResolvedOp[], tolerance: number): ResolvedOp[] {
     const crossLine = axis === -1 ? 0 : span[0][axis === 0 ? 1 : 0];
     const joinsRun =
       axis !== -1 && Math.abs(e[axis === 0 ? 1 : 0] - crossLine) <= tol;
+    // Cumulative-drift budget (PR-G2B): the running sum of the *perpendicular*
+    // (cross-axis) offset of every kept interior vertex from the run line must
+    // stay within `tolerance`, which forbids individually in-budget deviations
+    // from accumulating into a visible shift across a long run. Two corrections
+    // over the historical PR-G2B code, retained here:
+    //   1. it measures the run line's *cross-axis* coordinate, not the
+    //      movement-axis start (a wrong-axis read silently passed every term);
+    //   2. it counts every interior vertex — `span[1..]` including the one being
+    //      considered — not `span.slice(2)`, which skipped the first.
+    // `spanDrift` is the incrementally-maintained sum over the span's current
+    // interior vertices; adding the candidate `e`'s term gives the sum over
+    // `span[1..] ∪ {e}` in O(1) (PR-G2B.1 §6, replacing an O(n²) re-sum).
+    const stepDrift = axis === -1 ? 0 : driftStep(axis as 0 | 1, crossLine, e);
     const keepGoing =
       joinsRun &&
       vertexRemovable(prev, last, e, axis as 0 | 1, tolerance) &&
-      runDriftWithinBudget(
-        axis as 0 | 1,
-        span[0][axis as 0 | 1],
-        span.slice(2),
-        tolerance
-      );
+      spanDrift + stepDrift <= tolerance;
     if (keepGoing) {
       span.push(e);
       spanOps.push(op);
+      spanDrift += stepDrift;
       continue;
     }
     // A reversal (the step into `last` and the step out of `last` point in
@@ -1021,6 +1055,7 @@ function coalesceLines(ops: ResolvedOp[], tolerance: number): ResolvedOp[] {
       span = [[e[0], e[1]]];
       spanOps = [];
       axis = -1;
+      spanDrift = 0; // fresh span has no interior vertices yet
       continue;
     }
     // Non-combinable continuation (e.g. run ended): commit and restart at the
@@ -1034,6 +1069,9 @@ function coalesceLines(ops: ResolvedOp[], tolerance: number): ResolvedOp[] {
         : Math.abs(e[0] - last[0]) <= tol
           ? 1
           : -1;
+    // Re-seed the drift accumulator for the new span: its interior is just `e`.
+    const restartCross: 0 | 1 = axis === 0 ? 1 : 0;
+    spanDrift = Math.abs(e[restartCross] - span[0][restartCross]);
   }
   emitSpan();
   return out;
@@ -1690,12 +1728,19 @@ function roundSegmentCoordinates(
  * must be kept to preserve geometry. (Coordinate *rounding* happens later at
  * serialization and is separately gated.)
  *
- * `preserveVertices` (PR-G2B Defect 2) disables the vertex-removing **Pass 3**
- * monotone coalescing. Passes 1 and 2 never remove a *positional* vertex (they
- * only drop exactly-collinear no-ops and the implied closing line that `Z`
- * redraws at the same point), so a marker at every vertex is preserved by
- * disabling Pass 3 alone. The shape stays identical; only collinear interior
- * vertices of a straight run are kept rather than merged.
+ * `preserveVertices` (PR-G2B Defect 2, PR-G2B.1 §2) makes the whole pass a
+ * geometry-and-vertex identity:
+ *
+ *   - **Pass 3** monotone coalescing is skipped (marker-mid anchors);
+ *   - **Pass 1** zero-length segments are kept, not dropped; and
+ *   - **Pass 2** the implied closing line before `Z` is kept, not dropped.
+ *
+ * Passes 1 and 2 are legitimate *geometry* simplifications (the drawn stroke is
+ * unchanged), but each removes a vertex a marker can anchor to — an exact
+ * zero-length step and the repeated closing point respectively. A marker path
+ * must keep every such vertex. Candidate re-encoding (axis-alignment in Pass 1,
+ * abs↔rel, separators, leading-zero elision) still applies, so a marker path
+ * still shrinks.
  */
 function simplifySegments(
   segments: AbsSegment[],
@@ -1730,8 +1775,9 @@ function simplifySegments(
     if (seg.type === 'L') {
       const nx = seg.values[0];
       const ny = seg.values[1];
-      if (nx === x && ny === y && !isLastBeforeZ) {
-        // Zero-length line: drop.
+      if (nx === x && ny === y && !isLastBeforeZ && !preserveVertices) {
+        // Zero-length line: drop. (Skipped when every vertex must be kept —
+        // a marker can anchor at this repeated point.)
         pass1.push({ type: 'DROP' });
         continue;
       }
@@ -1749,7 +1795,7 @@ function simplifySegments(
 
     if (seg.type === 'H') {
       const nx = seg.values[0];
-      if (nx === x && !isLastBeforeZ) {
+      if (nx === x && !isLastBeforeZ && !preserveVertices) {
         pass1.push({ type: 'DROP' });
         continue;
       }
@@ -1760,7 +1806,7 @@ function simplifySegments(
 
     if (seg.type === 'V') {
       const ny = seg.values[0];
-      if (ny === y && !isLastBeforeZ) {
+      if (ny === y && !isLastBeforeZ && !preserveVertices) {
         pass1.push({ type: 'DROP' });
         continue;
       }
@@ -1802,14 +1848,17 @@ function simplifySegments(
 
     if (nextIsZ) {
       // Would this straight segment return us to the subpath start? If so, Z's
-      // implied close-line reproduces it exactly — drop it.
+      // implied close-line reproduces it exactly — drop it. But when every
+      // vertex must be kept (`preserveVertices`), the explicit vertex is a
+      // marker anchor (the repeated closing point marker-mid/end paints at), so
+      // keep it.
       let endpoint: [number, number] | null = null;
       if (seg.type === 'L') endpoint = [seg.values[0], seg.values[1]];
       else if (seg.type === 'H') endpoint = [seg.values[0], py];
       else if (seg.type === 'V') endpoint = [px, seg.values[0]];
       if (endpoint && endpoint[0] === psx && endpoint[1] === psy) {
         // Drop: Z will draw the closing line.
-        continue;
+        if (!preserveVertices) continue;
       }
     }
 
@@ -1853,9 +1902,10 @@ function simplifySegments(
   // When `preserveVertices` is set (a marker-bearing path, PR-G2B Defect 2) the
   // coalescing is skipped entirely: every interior collinear vertex of a
   // straight run is a marker anchor (`marker-mid`), so merging it would move a
-  // painted marker. Passes 1 and 2 keep the same *positions*, so returning
-  // `pass2` preserves every vertex while still allowing the representation-only
-  // savings downstream (abs↔rel, separators, leading-zero elision).
+  // painted marker. Passes 1 and 2 have already been told to keep their
+  // vertices (see their guards), so `pass2` here is vertex-exact; only
+  // representation-only savings remain downstream (abs↔rel, separators,
+  // leading-zero elision), which a marker path still benefits from.
   if (preserveVertices) return pass2;
   const pass3: AbsSegment[] = [];
   // Running absolute pen position (x, y). Updated as we consume pass2 in order.
