@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<defs><pattern id="p3" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#ffd"/><circle cx="3.5" cy="3.5" r="1.9" fill="#d44"/></pattern></defs><rect width="64" height="64" fill="url(#p3)"/>
+</svg>
