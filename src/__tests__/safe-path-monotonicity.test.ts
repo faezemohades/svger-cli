@@ -31,6 +31,103 @@ import {
 } from '../optimizers/safe-path-optimizer.js';
 import { optimizePathsInSVG } from '../optimizers/safe-path-stage.js';
 
+/**
+ * Independent point-to-segment / polyline oracle (independent of the gate).
+ * Returns the maximum symmetric deviation between two polylines given as
+ * ordered vertex lists, sampling only their vertices (adequate for the short
+ * straight-run cases used here).
+ */
+function polylineDeviation(
+  a: Array<[number, number]>,
+  b: Array<[number, number]>
+): number {
+  const segDist = (
+    px: number,
+    py: number,
+    s: [number, number],
+    e: [number, number]
+  ): number => {
+    const dx = e[0] - s[0];
+    const dy = e[1] - s[1];
+    const len2 = dx * dx + dy * dy;
+    if (len2 === 0) return Math.hypot(px - s[0], py - s[1]);
+    let t = ((px - s[0]) * dx + (py - s[1]) * dy) / len2;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (s[0] + t * dx), py - (s[1] + t * dy));
+  };
+  const polyDist = (
+    px: number,
+    py: number,
+    P: Array<[number, number]>
+  ): number => {
+    if (P.length === 0) return Infinity;
+    if (P.length === 1) return Math.hypot(px - P[0][0], py - P[0][1]);
+    let best = Infinity;
+    for (let i = 0; i + 1 < P.length; i++) {
+      best = Math.min(best, segDist(px, py, P[i], P[i + 1]));
+    }
+    return best;
+  };
+  let m = 0;
+  for (const p of a) m = Math.max(m, polyDist(p[0], p[1], b));
+  for (const p of b) m = Math.max(m, polyDist(p[0], p[1], a));
+  return m;
+}
+
+/** Ordered vertices of a path (straight runs only; curves treat endpoint only). */
+function pathVertices(d: string): Array<[number, number]> {
+  const out: Array<[number, number]> = [];
+  let x = 0;
+  let y = 0;
+  let sx = 0;
+  let sy = 0;
+  for (const s of toAbsoluteSegments(parse(d))) {
+    const v = s.values;
+    switch (s.type) {
+      case 'M':
+        x = sx = v[0];
+        y = sy = v[1];
+        out.push([x, y]);
+        break;
+      case 'L':
+        x = v[0];
+        y = v[1];
+        out.push([x, y]);
+        break;
+      case 'H':
+        x = v[0];
+        out.push([x, y]);
+        break;
+      case 'V':
+        y = v[0];
+        out.push([x, y]);
+        break;
+      case 'C':
+      case 'S':
+        x = v[4];
+        y = v[5];
+        out.push([x, y]);
+        break;
+      case 'Q':
+      case 'T':
+        x = v[2];
+        y = v[3];
+        out.push([x, y]);
+        break;
+      case 'A':
+        x = v[5];
+        y = v[6];
+        out.push([x, y]);
+        break;
+      case 'Z':
+        x = sx;
+        y = sy;
+        break;
+    }
+  }
+  return out;
+}
+
 const parse = (d: string) => {
   const p = parsePathData(d);
   if (!p) throw new Error(`unparseable test path: ${d}`);
@@ -792,4 +889,222 @@ describe('PR-G2B Defect 2: vertex-consuming markers preserve every vertex', () =
     expect(res.changed).toBe(true);
     expect(res.svg).toContain('d="M0 0H20"');
   });
+});
+
+/**
+ * PR-G2B.1 — invariant completion.
+ *
+ * The passing PR-G2B suite above exercised `preserveVertices` only on inputs
+ * whose dropped vertices were *interior* to an ascending run. It missed that
+ * `preserveVertices` used to short-circuit **only** the monotone-coalescing
+ * pass (Pass 3), leaving two earlier vertex-dropping passes live:
+ *
+ *   - Pass 1 drops exact zero-length `L`/`H`/`V` segments, and
+ *   - Pass 2 drops the straight segment immediately before a `Z` that returns
+ *     to the subpath start (the implied closing line).
+ *
+ * Both are legitimate *geometry* simplifications (the drawn stroke is
+ * identical), but a marker can anchor at either of those vertices, so on a
+ * marker path they must be kept too. The regressions below are inputs where the
+ * old behaviour produced a *different* vertex list (`M0 0H10H0Z` → `M0 0H10Z`).
+ */
+describe('PR-G2B.1 §2: preserveVertices keeps every vertex-dropping pass off', () => {
+  const NS = 'xmlns="http://www.w3.org/2000/svg"';
+  const firstPathD = (svg: string): string => {
+    const m = svg.match(/<path[^>]*\sd="([^"]*)"/);
+    if (!m) throw new Error(`no path d in: ${svg}`);
+    return m[1];
+  };
+
+  // Genuine failing cases: each had a vertex removed pre-fix under
+  // `preserveVertices`. Compared against the counterfactual (preserve off) to
+  // prove the case is meaningful — i.e. the non-marker optimizer really does
+  // drop the vertex, so the marker oracle below is not trivially satisfied.
+  const FAILING = [
+    'M0 0H10H0Z', // Pass 2: drops the explicit closing vertex (0,0)
+    'M0 0L10 0L10 0L20 0', // Pass 1: drops the exact zero-length vertex (10,0)
+    'M0 0L10 0L0 0Z', // Pass 2: explicit straight close dropped, losing (0,0)
+  ];
+
+  it.each(FAILING)(
+    'keeps the exact vertex list for %s when preserveVertices is set',
+    d => {
+      const res = optimizePathData(d, { precision: 3, preserveVertices: true });
+      // Vertex list (count + order + positions) is preserved exactly.
+      expect(pathVertices(res.data)).toEqual(pathVertices(d));
+    }
+  );
+
+  it('the cases are non-trivial: preserveVertices off really drops a vertex', () => {
+    for (const d of FAILING) {
+      const off = optimizePathData(d, { precision: 3 });
+      expect(pathVertices(off.data)).not.toEqual(pathVertices(d));
+    }
+  });
+
+  it('still allows representation-only savings on a marker path', () => {
+    // A marker path is not frozen to byte-identical output: abs→rel, separator
+    // compaction, leading-zero elision still apply.
+    const d = 'M0 0 L5 0 L10 0 L15 0';
+    const res = optimizePathData(d, { precision: 2, preserveVertices: true });
+    expect(pathVertices(res.data)).toEqual(pathVertices(d));
+    expect(res.data.length).toBeLessThan(d.length);
+  });
+
+  it('preserves vertices through the production stage for marker attributes', () => {
+    for (const d of FAILING) {
+      const svg = `<svg ${NS} viewBox="-5 -5 40 40"><path marker-start="url(#m)" marker-mid="url(#m)" marker-end="url(#m)" d="${d}"/></svg>`;
+      const res = optimizePathsInSVG(svg, { precision: 3 });
+      expect(pathVertices(firstPathD(res.svg))).toEqual(pathVertices(d));
+    }
+  });
+
+  it('non-marker documents still simplify (implicit close + zero-length dropped)', () => {
+    const svg = `<svg ${NS} viewBox="-5 -5 40 40"><path d="M0 0L10 0L10 0L20 0"/></svg>`;
+    const res = optimizePathsInSVG(svg, { precision: 2 });
+    // No marker anywhere → the zero-length vertex is legitimately dropped.
+    expect(pathVertices(firstPathD(res.svg))).not.toEqual(
+      pathVertices('M0 0L10 0L10 0L20 0')
+    );
+  });
+});
+
+/**
+ * PR-G2B.1 §3 — near-collinear coalescing must honour its deviation budget.
+ *
+ * `coalesceLines` merges an axis-aligned *run* (`axis` = the movement axis)
+ * when the run's cumulative perpendicular *drift* from its line stays within
+ * `tolerance` and each interior vertex is removable within budget
+ * (`vertexRemovable`). The pre-fix code had two defects:
+ *
+ *   1. `runDriftWithinBudget` was called with the run line's *movement*
+ *      coordinate (`span[0][axis]`) instead of its *perpendicular* coordinate
+ *      (`span[0][cross]`). For a vertical run that meant comparing each point's
+ *      x (always 0) against the start point's y, so after any span restart the
+ *      drift term was ~the y extent — always over budget. The gate then rejected
+ *      *valid* long monotone runs, and the reference/candidate coalescing
+ *      disagreed, forcing the optimizer to drop a legitimate merge
+ *      (a false `not-equivalent`).
+ *   2. It examined `span.slice(2)`, skipping the first interior vertex.
+ *
+ * And in `vertexRemovable`, the perpendicular cap was applied only when the two
+ * legs were equal length ("strict ⇒ collinear"), which is false for an
+ * axis-aligned run: a vertex can be strictly monotone along the axis while
+ * drifting perpendicular to it.
+ *
+ * The regressions below pin the observable consequences: long monotone pure
+ * `H`/`V` runs must now coalesce (they did NOT pre-fix), while a run whose
+ * interior vertex exceeds the perpendicular budget is still rejected and
+ * production output never strays beyond the gate budget (independent oracle).
+ *
+ * Known, pre-existing limitation (out of scope for this focused fix): when a
+ * multi-vertex zig-zag is folded by `coalesceLines` into re-anchored sub-spans
+ * *before* the gate inspects geometry, an excursion that is within budget of a
+ * sub-span but exceeds it relative to the whole run's chord can be accepted.
+ * That behaviour is identical before and after this change; these tests cover
+ * the single-run budget, not that pre-coalescing fidelity gap.
+ */
+describe('PR-G2B.1 §3: near-collinear run gate honours its deviation budget', () => {
+  // A single axis-aligned run with one interior vertex whose perpendicular
+  // offset EXCEEDS the tolerance. The gate must reject flattening it.
+  const rejectCases: Array<{ ref: string; flat: string; tol: number }> = [
+    // Horizontal run; interior vertex offset 0.13 perpendicular > 0.1.
+    { ref: 'M0 0L10 0.13L30 0', flat: 'M0 0L30 0', tol: 0.1 },
+    // Horizontal run; interior offset 0.12 > 0.1.
+    { ref: 'M0 0L10 0.12L30 0', flat: 'M0 0L30 0', tol: 0.1 },
+    // Vertical run: interior vertex x=0.06 perpendicular > 0.05.
+    { ref: 'M0 0L0.06 10L0 30', flat: 'M0 0L0 30', tol: 0.05 },
+  ];
+
+  it.each(rejectCases)(
+    'rejects flattening a run beyond budget: $ref',
+    ({ ref, flat, tol }) => {
+      // Oracle confirms the deviation really exceeds the budget first.
+      expect(
+        polylineDeviation(pathVertices(ref), pathVertices(flat))
+      ).toBeGreaterThan(tol);
+      expect(pathsEquivalent(parse(ref), parse(flat), tol)).toBe(false);
+    }
+  );
+
+  it('still accepts a genuine near-collinear flatten within budget', () => {
+    // Interior offset 0.08 < 0.1: within budget, must be accepted.
+    expect(
+      pathsEquivalent(parse('M0 0L10 0.08L30 0'), parse('M0 0L30 0'), 0.1)
+    ).toBe(true);
+  });
+
+  it('coalesces long monotone pure H/V runs (wrong-axis drift regression)', () => {
+    // Pre-fix the wrong-axis drift term made the gate reject these valid
+    // collinear merges for runs of >= 5 points, so the optimizer left them
+    // unmerged at every precision. Post-fix they coalesce to the endpoint, and
+    // the result stays exactly on the same line (zero deviation).
+    const runs = [
+      'M0 0V14.469V21.342V28.752V43.206V49.903',
+      'M0 0H13.25H19.501H25.105H32.109H42.845H48.282',
+    ];
+    for (const d of runs) {
+      for (const precision of [0, 1, 2, 3]) {
+        const res = optimizePathData(d, { precision });
+        // Merged: exactly two vertices (M + final endpoint), not six.
+        expect(pathVertices(res.data).length).toBe(2);
+        // And the merge is geometrically exact (well within the gate budget).
+        expect(
+          polylineDeviation(pathVertices(d), pathVertices(res.data))
+        ).toBeLessThanOrEqual(gateTolerance(precision));
+      }
+    }
+  });
+
+  it('production optimization never emits a run flattening beyond budget', () => {
+    // Independent oracle (vertex-to-segment) over production output at each
+    // precision: whatever is emitted must stay within the gate budget.
+    for (const precision of [0, 1, 2]) {
+      const tol = gateTolerance(precision);
+      for (const d of [
+        'M0 0L10 0.13L30 0',
+        'M0 0L10 0.06L20 0.12L30 0.06L40 0',
+        'M0 0L10 0.4L20 0.9L30 0.4L40 0',
+      ]) {
+        const res = optimizePathData(d, { precision });
+        expect(
+          polylineDeviation(pathVertices(d), pathVertices(res.data))
+        ).toBeLessThanOrEqual(tol + 1e-9);
+      }
+    }
+  });
+});
+
+/**
+ * PR-G2B.1 §4 — close-path pen tracking.
+ *
+ * After `Z`, the current point returns to the subpath origin. A following
+ * implicit/relative line or `H`/`V` must be measured from that origin. These
+ * guards pin the pen bookkeeping used both by candidate re-encoding (relative
+ * `h`/`v` deltas) and by Pass 2's implied-close test, so a change that
+ * mis-tracks the pen after a close is caught. (Production output was verified
+ * correct pre-fix; these lock the invariant in.)
+ */
+describe('PR-G2B.1 §4: pen restores to subpath origin after close', () => {
+  const cases: Array<{ d: string; expectAfterClose: [number, number] }> = [
+    { d: 'M0 0H10Z H20', expectAfterClose: [20, 0] },
+    { d: 'M5 5H15V15H5Z V20', expectAfterClose: [5, 20] },
+    { d: 'M0 0H10V10H0Z L8 0', expectAfterClose: [8, 0] },
+    { d: 'M100 100l5 0z l3 0', expectAfterClose: [103, 100] },
+  ];
+
+  it.each(cases)(
+    'keeps the last vertex after close for $d',
+    ({ d, expectAfterClose }) => {
+      for (const preserveVertices of [false, true]) {
+        const res = optimizePathData(d, { precision: 3, preserveVertices });
+        const verts = pathVertices(res.data);
+        expect(verts[verts.length - 1]).toEqual(expectAfterClose);
+        // And the whole traversal is unchanged (close-path pen is exact).
+        expect(polylineDeviation(pathVertices(d), verts)).toBeLessThanOrEqual(
+          1e-9
+        );
+      }
+    }
+  );
 });
