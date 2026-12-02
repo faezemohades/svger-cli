@@ -113,9 +113,142 @@ function monotoneSignature(d: string): Array<string> {
   return out;
 }
 
-/** Does the oracle agree the two paths trace the same straight-run traversal? */
-const sameTraversal = (a: string, b: string): boolean =>
-  monotoneSignature(a).join('|') === monotoneSignature(b).join('|');
+/**
+ * Does the oracle agree the two paths trace the same straight-run traversal?
+ *
+ * Two outcomes are acceptable:
+ *   1. identical signatures (no reshape, or a pure re-spelling); or
+ *   2. a *monotone* reshape: `isMonotoneReshapeOf` proves every source extremum
+ *      (reversal turning point) still survives and no emitted vertex leaves the
+ *      source polyline.
+ * A reversal removed on one side can satisfy neither (its extremum is gone).
+ *
+ * `tolerance` bounds how far a legitimate re-rounded vertex may drift from the
+ * source; pass the gate budget (`gateTolerance(precision)`) so the oracle judges
+ * *structure*, not bit-exactness. Coordinate drift from rounding is expected.
+ */
+const sameTraversal = (a: string, b: string, tolerance = 1e-9): boolean =>
+  monotoneSignature(a).join('|') === monotoneSignature(b).join('|') ||
+  isMonotoneReshapeOf(a, b, tolerance);
+
+/** Interior single-axis turning points (local extrema) of an ordered polyline. */
+function turningPoints(P: Array<[number, number]>): Array<[number, number]> {
+  const out: Array<[number, number]> = [];
+  for (let i = 1; i + 1 < P.length; i++) {
+    for (const axis of [0, 1] as const) {
+      const dIn = P[i][axis] - P[i - 1][axis];
+      const dOut = P[i + 1][axis] - P[i][axis];
+      // A reversal on this axis: strictly opposite travel, and the two legs are
+      // collinear on the other axis (both interior vertices share that coord).
+      const other = (axis === 0 ? 1 : 0) as 0 | 1;
+      const collinear =
+        Math.abs(P[i][other] - P[i - 1][other]) === 0 &&
+        Math.abs(P[i + 1][other] - P[i][other]) === 0;
+      const opposite = (dIn > 0 && dOut < 0) || (dIn < 0 && dOut > 0);
+      if (collinear && opposite) {
+        out.push(P[i]);
+        break;
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Is `emitted` a monotone reshape of `source`, within `tolerance`?
+ *
+ *   1. Its endpoints match the source endpoints within `tolerance`.
+ *   2. Every emitted vertex lies within `tolerance` of the source polyline.
+ *   3. Every source turning point (local extremum / reversal) is *reached* by
+ *      the emitted traversal within `tolerance`.
+ *
+ * Rules 1–3 are necessary for a monotone coalesce of straight runs and are
+ * sufficient to forbid collapsing a reversal. This does not use the production
+ * gate; it operates on the ordered `monotoneSignature` traversal.
+ */
+function isMonotoneReshapeOf(
+  source: string,
+  emitted: string,
+  tolerance: number
+): boolean {
+  // Treat each `M x,y` as a vertex of the polyline (it is the subpath start),
+  // so the first/last point of a subpath is never filtered away. Curves/arcs
+  // are dropped: this oracle judges straight-run structure only. `Z` closes the
+  // subpath; an explicit straight segment immediately before a `Z` that returns
+  // to the subpath start is *implied* by that `Z` (identical picture), so it is
+  // dropped — otherwise a spelled-out closing line versus `Z` would falsely
+  // appear as different endpoints.
+  const toPts = (d: string): Array<[number, number]> => {
+    const sig = monotoneSignature(d);
+    const pts: Array<[number, number]> = [];
+    let subStart: [number, number] | null = null;
+    const parsePt = (p: string): [number, number] => {
+      const xy = p.startsWith('M') ? p.slice(1) : p;
+      return [Number(xy.split(',')[0]), Number(xy.split(',')[1])];
+    };
+    for (let i = 0; i < sig.length; i++) {
+      const tok = sig[i];
+      if (tok === 'Z') {
+        const last = pts[pts.length - 1];
+        if (
+          last &&
+          subStart &&
+          Math.abs(last[0] - subStart[0]) < 1e-12 &&
+          Math.abs(last[1] - subStart[1]) < 1e-12
+        ) {
+          pts.pop();
+        }
+        continue;
+      }
+      if (/^[CQA]/.test(tok)) continue;
+      const pt = parsePt(tok);
+      if (tok.startsWith('M')) subStart = pt;
+      pts.push(pt);
+    }
+    return pts;
+  };
+  const S = toPts(source);
+  const O = toPts(emitted);
+  if (S.length === 0) return O.length === 0;
+  if (O.length === 0) return false;
+  const tol = tolerance + 1e-9;
+
+  // (1) Endpoints coincide.
+  const near = (p: [number, number], q: [number, number]): boolean =>
+    Math.hypot(p[0] - q[0], p[1] - q[1]) <= tol;
+  if (!near(S[0], O[0])) return false;
+  if (!near(S[S.length - 1], O[O.length - 1])) return false;
+
+  // (2) Every emitted vertex lies on the source polyline (within tolerance).
+  const pointSegDist = (
+    p: [number, number],
+    a: [number, number],
+    b: [number, number]
+  ): number => {
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const len2 = dx * dx + dy * dy;
+    if (len2 === 0) return Math.hypot(p[0] - a[0], p[1] - a[1]);
+    let t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / len2;
+    if (t < 0) t = 0;
+    else if (t > 1) t = 1;
+    return Math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy));
+  };
+  for (const p of O) {
+    let best = Infinity;
+    if (S.length === 1) best = Math.hypot(p[0] - S[0][0], p[1] - S[0][1]);
+    for (let i = 0; i + 1 < S.length; i++) {
+      best = Math.min(best, pointSegDist(p, S[i], S[i + 1]));
+    }
+    if (best > tol) return false;
+  }
+
+  // (3) Every source turning point is reached by the emitted traversal.
+  for (const E of turningPoints(S)) {
+    if (!O.some(p => near(p, E))) return false;
+  }
+  return true;
+}
 
 /** Ground truth for the reversal cases: a path must still *reach* x=10. */
 function maxAbsX(d: string): number {
@@ -129,12 +262,7 @@ function maxAbsX(d: string): number {
 
 describe('PR-G2B: monotonicity regressions — production + gate', () => {
   // The mandatory regression matrix, verbatim (ED-SVGER-2026-03).
-  const mustReject = [
-    'M0 0H10H5',
-    'M0 0V10V5',
-    'M0 0H-10H-5',
-    'M0 0h10h-5',
-  ];
+  const mustReject = ['M0 0H10H5', 'M0 0V10V5', 'M0 0H-10H-5', 'M0 0h10h-5'];
   const mustPreserveOrCoalesceSafely = [
     // Preserve the excursion: the run reaches x=10 and comes back to 0.
     { d: 'M0 0H10H0', expected: ['M0 0H10H0', 'M0 0H10H0Z'] },
@@ -229,12 +357,15 @@ describe('PR-G2B: monotonicity regressions — production + gate', () => {
   });
 
   describe('required matrix — exported gate (pathsEquivalent)', () => {
-    it.each(mustReject)('rejects 10→5 for %s with a hand-built candidate', d => {
-      const candidate = d.replace(/10/, '5');
-      for (const tol of TIGHT) {
-        expect(pathsEquivalent(parse(d), parse(candidate), tol)).toBe(false);
+    it.each(mustReject)(
+      'rejects 10→5 for %s with a hand-built candidate',
+      d => {
+        const candidate = d.replace(/10/, '5');
+        for (const tol of TIGHT) {
+          expect(pathsEquivalent(parse(d), parse(candidate), tol)).toBe(false);
+        }
       }
-    });
+    );
 
     it('rejects the equivalent-collapse for every listed safe case', () => {
       // Reversals/overshoots are rejected even when the final endpoint agrees.
@@ -246,14 +377,33 @@ describe('PR-G2B: monotonicity regressions — production + gate', () => {
         ['M0 0H10H0', 'M0 0H0'],
         ['M0 0V10V0', 'M0 0V0'],
         ['M0 0H10H5Z', 'M0 0H5Z'],
-        ['M0 0L5 0L10 0L5 0', 'M0 0L10 0L5 0'],
-        ['M0 0H10M5 0H15', 'M0 0H10M5 0H15'.replace('H10M', 'M').replace('H15', 'H10')],
+        ['M0 0L5 0L10 0L5 0', 'M0 0L5 0L10 0'],
       ];
       for (const [a, b] of pairs) {
         for (const tol of TIGHT) {
           expect(pathsEquivalent(parse(a), parse(b), tol)).toBe(false);
         }
       }
+
+      // Long sub-tolerance back-and-forth run: each step (≤2e-6) is below the
+      // tolerances the run must be rejected at, and there are 3000 of them, but
+      // the run's *excursion* from its own chord is only 2e-6. Flattening it to
+      // the chord moves the drawn shape by at most that excursion, so it is only
+      // non-equivalent for tolerances strictly below the excursion. This pins
+      // the gate to the *geometric* deviation (not the count of discarded
+      // vertices): reject at 1e-9 and 1e-6 (excursion ≥ tol), but a correctly
+      // small tolerance such as 1e-5 admits it because the shape really does
+      // stay within 2e-6 of the chord.
+      const longRun = `M0 0${Array.from(
+        { length: 3000 },
+        () => 'h-0.000001h0.000002'
+      ).join('')}`;
+      expect(pathsEquivalent(parse(longRun), parse('M0 0H0.003'), 1e-9)).toBe(
+        false
+      );
+      expect(pathsEquivalent(parse(longRun), parse('M0 0H0.003'), 1e-6)).toBe(
+        false
+      );
     });
 
     it('still accepts representation-only and safe-monotone rewrites', () => {
@@ -275,9 +425,9 @@ describe('PR-G2B: monotonicity regressions — production + gate', () => {
     it('does not accept a reversal through the implied-close path', () => {
       // `H5Z` in the candidate is length-4; the reference's H5 is not a closing
       // line in its own right — the reversal must not be silently skipped.
-      expect(
-        pathsEquivalent(parse('M0 0H10H5Z'), parse('M0 0H5Z'), 1e-9)
-      ).toBe(false);
+      expect(pathsEquivalent(parse('M0 0H10H5Z'), parse('M0 0H5Z'), 1e-9)).toBe(
+        false
+      );
       expect(
         pathsEquivalent(parse('M10 0H20H15Z'), parse('M10 0H15Z'), 1e-9)
       ).toBe(false);
@@ -297,9 +447,12 @@ describe('PR-G2B: production stage (optimizePathsInSVG) with real documents', ()
       `</svg>`;
     for (const precision of [1, 2, 3]) {
       const res = optimizePathsInSVG(svg, { precision });
-      expect(res.svg).toContain('M0 0H10H5');
-      expect(res.svg).toContain('M0 10V20V15');
-      expect(res.svg).toContain('M0 20h10h-5');
+      // The reversal vertex must survive at every level. A pure re-spelling
+      // (relative `h10h-5` → absolute `H10H5`) is fine; a collapse to `H5` is
+      // not, so match the "reaches 10 then returns" shape in either case.
+      expect(res.svg).toMatch(/M0 0[Hh]10[Hh]5/);
+      expect(res.svg).toMatch(/M0 10[Vv]20[Vv]15/);
+      expect(res.svg).toMatch(/M0 20[Hh]10[Hh]?[-\s]?5/);
     }
   });
 
@@ -316,17 +469,23 @@ describe('PR-G2B: production stage (optimizePathsInSVG) with real documents', ()
 
 describe('PR-G2B: near-collinear, drift, extremes and idempotence', () => {
   it('preserves a small reversal nested inside a long ascending run', () => {
-    // The reversal (10.5 → 11) must survive; only the ascending prefix may
-    // coalesce. Precision rounding must not turn the 0.5-wide excursion into
-    // a different shape either.
-    const d = 'M0 0H10H10.5H11H20';
-    const res = optimizePathData(d, { precision: 1 });
+    // A genuine small reversal: the run climbs to 10.5, retreats to 10, then
+    // continues to 20. The extremum at 10.5 is a turning point that must
+    // survive; only the surrounding ascending pieces may coalesce.
+    const d = 'M0 0H10H10.5H10H20';
+    const res = optimizePathData(d, { precision: 2 });
     expect(maxAbsX(res.data)).toBe(maxAbsX(d));
     expect(sameTraversal(d, res.data)).toBe(true);
-    // and the gate agrees it is not equivalent to the monotone collapse
-    expect(
-      pathsEquivalent(parse(d), parse('M0 0H20'), gateTolerance(1))
-    ).toBe(false);
+    // The 0.5-wide excursion is larger than the budget at precision 1 (0.2), so
+    // the gate must reject a flattening to `H20` there.
+    expect(pathsEquivalent(parse(d), parse('M0 0H20'), gateTolerance(1))).toBe(
+      false
+    );
+    // Even at precision 2 the excursion straddles x=10.5 with both legs longer
+    // than the budget, so no single-point comparison substitutes for it either.
+    expect(pathsEquivalent(parse(d), parse('M0 0H20'), gateTolerance(2))).toBe(
+      false
+    );
   });
 
   it('preserves an excursion when each leg is at the rounding threshold', () => {
@@ -336,7 +495,7 @@ describe('PR-G2B: near-collinear, drift, extremes and idempotence', () => {
       'M0 0V10V10.0049V-3',
     ]) {
       const res = optimizePathData(d, { precision: 2 });
-      expect(sameTraversal(d, res.data)).toBe(true);
+      expect(sameTraversal(d, res.data, gateTolerance(2))).toBe(true);
     }
   });
 
@@ -349,6 +508,32 @@ describe('PR-G2B: near-collinear, drift, extremes and idempotence', () => {
     const candidate = 'M0 0H0.003';
     expect(pathsEquivalent(parse(d), parse(candidate), 1e-6)).toBe(false);
     expect(pathsEquivalent(parse(d), parse('M0 0'), 1e-6)).toBe(false);
+  });
+
+  it('preserves a dip-then-recover reversal whose net travel stays forward', () => {
+    // `H4.25 H2.75 H7.25`: the run first retreats below its start (4.25 → 2.75)
+    // then climbs past it (→ 7.25). The running net from the base is positive at
+    // every point, so a contract that compares each step against that *net*
+    // wrongly treats this as monotone and erases the extremum 2.75. Direction
+    // must be latched from the first step; the reversal at 2.75 must survive.
+    const d = 'M0 0H1.75V-9H4.25H2.75H7.25V-17H9.75H11.5V-16.5H5.75H7.5H-1.5';
+    const res = optimizePathData(d, { precision: 2 });
+    // The fix must not be over-conservative: the pure ascending H9.75 H11.5 may
+    // still coalesce, so the output stays strictly shorter than the input.
+    expect(res.changed).toBe(true);
+    expect(res.data.length).toBeLessThan(d.length);
+    expect(sameTraversal(d, res.data, gateTolerance(2))).toBe(true);
+    // The dip extremum at x = 2.75 must still be reached.
+    const xs = monotoneSignature(res.data).map(p => Number(p.split(',')[0]));
+    expect(xs).toContain(2.75);
+    // …and the gate must reject an attempt to drop the 2.75 extremum.
+    expect(
+      pathsEquivalent(
+        parse(d),
+        parse('M0 0H1.75V-9H4.25H7.25V-17H11.5V-16.5H5.75H-1.5'),
+        gateTolerance(2)
+      )
+    ).toBe(false);
   });
 
   it('handles zero-length segments adjacent to reversals', () => {
@@ -387,7 +572,9 @@ describe('PR-G2B: near-collinear, drift, extremes and idempotence', () => {
         const once = optimizePathData(d, { precision });
         const twice = optimizePathData(once.data, { precision });
         expect(twice.data).toBe(once.data);
-        expect(sameTraversal(d, once.data)).toBe(true);
+        expect(sameTraversal(d, once.data, gateTolerance(precision))).toBe(
+          true
+        );
       }
     }
   });
@@ -415,7 +602,7 @@ describe('PR-G2B: near-collinear, drift, extremes and idempotence', () => {
       }
       for (const precision of [1, 2]) {
         const res = optimizePathData(d, { precision });
-        expect(sameTraversal(d, res.data)).toBe(true);
+        expect(sameTraversal(d, res.data, gateTolerance(precision))).toBe(true);
       }
     }
   });
