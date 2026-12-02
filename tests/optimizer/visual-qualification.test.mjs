@@ -29,12 +29,37 @@
  * suite (0.5% aggressive, 2.0% maximum); we do NOT loosen it here.
  */
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '../..');
+
+// Where to persist a machine-readable report. Defaults to the artifacts
+// directory already uploaded by the visual-regression workflow
+// (test-output/**), so a run always leaves a JSON record even when every
+// comparison passes and no PNG diff images are produced. Override with
+// VISUAL_REPORT_PATH; set to "off" to disable.
+const reportPath =
+  process.env.VISUAL_REPORT_PATH === 'off'
+    ? null
+    : process.env.VISUAL_REPORT_PATH ||
+      path.join(repoRoot, 'test-output/visual-diff-results/visual-qualification.json');
+
+function writeReport(report) {
+  if (!reportPath) return;
+  try {
+    mkdirSync(path.dirname(reportPath), { recursive: true });
+    writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
+    console.log(`PASS  visual-qualification: report written to ${reportPath}`);
+  } catch (error) {
+    // Report persistence must never mask the functional result.
+    console.error(
+      `WARN  visual-qualification: could not write report (${error?.message ?? error}).`
+    );
+  }
+}
 
 const { compareVisually } = await import(
   path.join(repoRoot, 'dist/utils/visual-diff.js')
@@ -170,8 +195,12 @@ const allFixtures = [...corpus, ...adversarial];
 let compared = 0;
 let maxSeen = { pct: 0, label: '' };
 const failures = [];
+// Per-fixture worst mismatch (across levels × viewports), for the JSON report.
+const perFixture = [];
 
 for (const fx of allFixtures) {
+  let fxWorst = 0;
+  let fxLabel = '';
   for (const level of LEVELS) {
     svgProcessor.setOptimizationLevel(level);
     // eslint-disable-next-line no-await-in-loop
@@ -186,6 +215,10 @@ for (const fx of allFixtures) {
       if (r.mismatchPercent > maxSeen.pct) {
         maxSeen = { pct: r.mismatchPercent, label: `${fx.name} ${level} ${vp.name}` };
       }
+      if (r.mismatchPercent > fxWorst) {
+        fxWorst = r.mismatchPercent;
+        fxLabel = `${level} ${vp.name}`;
+      }
       if (!r.passed) {
         failures.push(
           `${fx.name} [${level} ${vp.name}]: ${r.mismatchPercent.toFixed(4)}% > ${levelTolerance[level]}%`
@@ -193,7 +226,30 @@ for (const fx of allFixtures) {
       }
     }
   }
+  perFixture.push({
+    name: fx.name,
+    worstMismatchPercent: Number(fxWorst.toFixed(6)),
+    worstAt: fxLabel,
+  });
 }
+
+const report = {
+  suite: 'optimizer-visual-qualification',
+  generatedAt: new Date().toISOString(),
+  renderer: 'sharp',
+  fixtures: allFixtures.length,
+  levels: LEVELS.map(String),
+  viewports: VIEWPORTS.map(v => v.name),
+  comparisons: compared,
+  perLevelBudgetPercent: {
+    [OptLevel.AGGRESSIVE]: levelTolerance[OptLevel.AGGRESSIVE],
+    [OptLevel.MAXIMUM]: levelTolerance[OptLevel.MAXIMUM],
+  },
+  worstMismatchPercent: Number(maxSeen.pct.toFixed(6)),
+  worstAt: maxSeen.label,
+  failures,
+  perFixture,
+};
 
 console.log(
   `PASS  visual-qualification: ${compared} comparisons across ${allFixtures.length} fixtures × ${LEVELS.length} levels × ${VIEWPORTS.length} viewports.`
@@ -203,6 +259,7 @@ console.log(
 );
 
 if (failures.length > 0) {
+  writeReport({ ...report, result: 'FAIL' });
   for (const f of failures.slice(0, 30)) console.error(`FAIL  ${f}`);
   console.error(
     `FAIL  visual-qualification: ${failures.length} comparison(s) exceeded the per-level budget.`
@@ -211,4 +268,5 @@ if (failures.length > 0) {
 }
 
 assert.ok(compared > 0, 'no comparisons were performed');
+writeReport({ ...report, result: 'PASS' });
 console.log('PASS  visual-qualification suite passed.');

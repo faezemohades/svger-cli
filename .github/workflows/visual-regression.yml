@@ -110,6 +110,7 @@ jobs:
           path: |
             test-output/visual-diffs/
             test-output/**/*.png
+            test-output/visual-diff-results/*.json
           retention-days: 30
           if-no-files-found: warn
 
