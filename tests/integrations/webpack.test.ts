@@ -72,7 +72,7 @@ describe('Webpack Plugin Integration', () => {
   });
 
   it('should process SVG files on buildStart', async () => {
-    const plugin = new SvgerWebpackPlugin({
+    new SvgerWebpackPlugin({
       source: sourceDir,
       output: outputDir,
       framework: 'react',
@@ -115,6 +115,8 @@ describe('Webpack Plugin Integration', () => {
       generateIndex: true,
     });
 
+    expect(plugin).toBeInstanceOf(SvgerWebpackPlugin);
+
     // Manually trigger processing
     const mockCompiler = {
       hooks: {
@@ -141,9 +143,8 @@ describe('Webpack Plugin Integration', () => {
     // Allow time for file generation
     await new Promise(resolve => setTimeout(resolve, 100));
 
-    const indexPath = path.join(outputDir, 'index.ts');
-    // Note: Actual file generation happens in the plugin, this is a structure test
-    expect(plugin).toBeDefined();
+    // Note: Actual file generation happens in the plugin, this is a structure test.
+    expect(await FileSystem.exists(outputDir)).toBe(true);
   });
 
   it('should support different frameworks', () => {
@@ -184,5 +185,3 @@ describe('Webpack Loader', () => {
     expect(typeof svgerLoader).toBe('function');
   });
 });
-
-

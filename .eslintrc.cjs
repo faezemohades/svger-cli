@@ -31,7 +31,32 @@ module.exports = {
     es2022: true,
     jest: true,
   },
-  ignorePatterns: ['dist/', 'node_modules/', '*.js', 'coverage/', 'docs/'],
+  ignorePatterns: [
+    'dist/',
+    'dist-tests/',
+    'node_modules/',
+    '*.js',
+    'coverage/',
+    'docs/',
+    // Generated test/e2e/config artifacts (products of `npm run build`/test,
+    // never authored source). Mirror the repo's testPathIgnorePatterns so a
+    // repo-wide `eslint .` sees the same scope CI's `lint:budget`/`lint` gate
+    // uses (src only) instead of flagging build outputs.
+    'test-output/',
+    'test-config-output/',
+    'test-e2e-complete/',
+    '**/test-output/',
+    '**/test-config-output/',
+    '**/test-e2e-complete/',
+    // Sealed Phase-0 baselines and experimental scaffolds are frozen evidence,
+    // not maintained TypeScript.
+    'baselines/',
+    'experiments/',
+    // Golden framework-generation fixtures: regression *data* captured from an
+    // accepted revision and compared byte-for-byte (see
+    // src/__tests__/g1-generation-compatibility.test.ts). Must not be reformatted.
+    'tests/__fixtures__/',
+  ],
   overrides: [
     {
       files: ['**/*.test.ts', '**/*.test.tsx'],
