@@ -498,3 +498,367 @@ describe('safe-path-optimizer: Euclidean geometry budget (PR-F)', () => {
     expect(hausdorff(d, res.data)).toBeLessThanOrEqual(budget + 1e-6);
   });
 });
+
+describe('safe-path-optimizer: leading-zero elision (PR-G2A)', () => {
+  // "0.5" -> ".5", "-0.5" -> "-.5" is an exact, lossless textual rewrite. These
+  // tests prove it (a) round-trips to the identical float64 values, (b) never
+  // changes geometry, (c) is idempotent, and (d) never breaks SVG tokenization
+  // — including the arc-flag adjacency hazard where a flag `1` must not glue to
+  // an elided `.5` (which would read as the number `1.5`).
+
+  // Sample a `d` string into a dense polyline by flattening every straight
+  // segment and approximating curves; used only to measure geometric deviation.
+  function flatten(d: string): Array<[number, number]> {
+    const cmds = parsePathData(d);
+    if (!cmds) throw new Error('flatten: unparseable ' + d);
+    const pts: Array<[number, number]> = [];
+    let x = 0;
+    let y = 0;
+    let subX = 0;
+    let subY = 0;
+    for (const cmd of cmds) {
+      const upper = cmd.type.toUpperCase();
+      const rel = cmd.type !== upper;
+      for (const g of cmd.groups) {
+        switch (upper) {
+          case 'M':
+          case 'L': {
+            const nx = rel ? x + g[0] : g[0];
+            const ny = rel ? y + g[1] : g[1];
+            pts.push([nx, ny]);
+            x = nx;
+            y = ny;
+            if (upper === 'M') {
+              subX = x;
+              subY = y;
+            }
+            break;
+          }
+          case 'H': {
+            const nx = rel ? x + g[0] : g[0];
+            pts.push([nx, y]);
+            x = nx;
+            break;
+          }
+          case 'V': {
+            const ny = rel ? y + g[0] : g[0];
+            pts.push([x, ny]);
+            y = ny;
+            break;
+          }
+          case 'A': {
+            const nx = rel ? x + g[5] : g[5];
+            const ny = rel ? y + g[6] : g[6];
+            pts.push([nx, ny]);
+            x = nx;
+            y = ny;
+            break;
+          }
+          case 'Z': {
+            pts.push([subX, subY]);
+            x = subX;
+            y = subY;
+            break;
+          }
+          default: {
+            // C/S/Q/T: sample the curve to approximate its extent.
+            const N = 16;
+            let x1: number;
+            let y1: number;
+            let x2: number;
+            let y2: number;
+            let ex: number;
+            let ey: number;
+            if (upper === 'C') {
+              x1 = rel ? x + g[0] : g[0];
+              y1 = rel ? y + g[1] : g[1];
+              x2 = rel ? x + g[2] : g[2];
+              y2 = rel ? y + g[3] : g[3];
+              ex = rel ? x + g[4] : g[4];
+              ey = rel ? y + g[5] : g[5];
+              for (let t = 1; t <= N; t++) {
+                const u = t / N;
+                const a = (1 - u) ** 3;
+                const b = 3 * (1 - u) ** 2 * u;
+                const c = 3 * (1 - u) * u * u;
+                const d = u ** 3;
+                pts.push([
+                  a * x + b * x1 + c * x2 + d * ex,
+                  a * y + b * y1 + c * y2 + d * ey,
+                ]);
+              }
+            } else if (upper === 'Q') {
+              x1 = rel ? x + g[0] : g[0];
+              y1 = rel ? y + g[1] : g[1];
+              ex = rel ? x + g[2] : g[2];
+              ey = rel ? y + g[3] : g[3];
+              for (let t = 1; t <= N; t++) {
+                const u = t / N;
+                const a = (1 - u) ** 2;
+                const b = 2 * (1 - u) * u;
+                const c = u * u;
+                pts.push([a * x + b * x1 + c * ex, a * y + b * y1 + c * ey]);
+              }
+            } else {
+              // S/T shorthand: fall back to endpoint only.
+              ex = rel ? x + g[g.length - 2] : g[g.length - 2];
+              ey = rel ? y + g[g.length - 1] : g[g.length - 1];
+              pts.push([ex, ey]);
+            }
+            x = ex;
+            y = ey;
+            break;
+          }
+        }
+      }
+    }
+    return pts;
+  }
+
+  function pointSegDist(
+    px: number,
+    py: number,
+    a: [number, number],
+    b: [number, number]
+  ): number {
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const len2 = dx * dx + dy * dy;
+    if (len2 === 0) return Math.hypot(px - a[0], py - a[1]);
+    let t = ((px - a[0]) * dx + (py - a[1]) * dy) / len2;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (a[0] + t * dx), py - (a[1] + t * dy));
+  }
+
+  function directed(
+    pa: Array<[number, number]>,
+    pb: Array<[number, number]>
+  ): number {
+    let worst = 0;
+    for (const p of pa) {
+      let best = Infinity;
+      for (let i = 0; i + 1 < pb.length; i++) {
+        best = Math.min(best, pointSegDist(p[0], p[1], pb[i], pb[i + 1]));
+      }
+      if (pb.length === 1) best = Math.hypot(p[0] - pb[0][0], p[1] - pb[0][1]);
+      worst = Math.max(worst, best);
+    }
+    return worst;
+  }
+
+  function hausdorff(a: string, b: string): number {
+    const pa = flatten(a);
+    const pb = flatten(b);
+    return Math.max(directed(pa, pb), directed(pb, pa));
+  }
+
+  it('formats exact leading-zero elisions in the serializer', () => {
+    // Every one of these must round-trip to the same parsed values.
+    const cases: Array<[Array<{ type: any; groups: number[][] }>, number]> = [
+      [[{ type: 'M', groups: [[0.5, 0.5]] }], 3],
+      [[{ type: 'M', groups: [[-0.5, 0.25]] }], 3],
+      [[{ type: 'M', groups: [[0.125, -0.125]] }], 3],
+    ];
+    for (const [cmds, precision] of cases) {
+      const s = serializePathData(cmds, precision);
+      expect(s).not.toContain('0.');
+      expect(s).not.toContain('-0.');
+      const parsed = parsePathData(s);
+      expect(parsed).not.toBeNull();
+      const vals = parsed!.flatMap(c => c.groups.flat());
+      const expected = cmds.flatMap(c => c.groups.flat());
+      expect(vals).toEqual(expected);
+    }
+  });
+
+  it('does NOT elide integer zeros, canonical -0, or whole numbers', () => {
+    const cmds = [
+      { type: 'M' as const, groups: [[0, 10]] },
+      { type: 'L' as const, groups: [[100, -5]] },
+    ];
+    const s = serializePathData(cmds, 3);
+    // Leading integer zero in `0` and `10`/`100` must be preserved; only a
+    // `0` *immediately before a decimal point* is elided.
+    expect(s).toMatch(/^M0 10/);
+    expect(s).toContain('100');
+    expect(s).toContain('-5');
+    // No stray `-.`/`.` elision for pure integers.
+    expect(s).not.toContain('.');
+  });
+
+  it('preserves canonical negative-zero as 0 (never -0 or -.0)', () => {
+    const s = serializePathData([{ type: 'M', groups: [[-0, -0.0]] }], 3);
+    expect(s).toBe('M0 0');
+  });
+
+  it('is idempotent: re-serializing the optimized path is a fixed point', () => {
+    const corpus = [
+      'M0.5 0.5L0.25 0.75L-0.5-0.5',
+      'M0 0L1.5.5L0.5 0.25',
+      'M0 0C0.5 0.5 0.75 0.25 1 1',
+    ];
+    for (const d of corpus) {
+      const once = optimizePathData(d, { precision: 3 });
+      const twice = optimizePathData(once.data, { precision: 3 });
+      expect(twice.data).toBe(once.data);
+    }
+  });
+
+  it('is safe across adjacency of consecutive decimals (1.5.5 == 1.5,.5)', () => {
+    // A pair of coordinates `1.5` and `0.5` must serialize as `1.5.5` and parse
+    // back to [1.5, 0.5] — never fused into a single token.
+    const s = serializePathData(
+      [
+        { type: 'M', groups: [[0, 0]] },
+        { type: 'L', groups: [[1.5, 0.5]] },
+      ],
+      3
+    );
+    expect(s).toBe('M0 0L1.5.5');
+    expect(parsePathData(s)![1].groups[0]).toEqual([1.5, 0.5]);
+  });
+
+  it('never fuses an arc flag with a following elided endpoint', () => {
+    // largeArc=1, sweep=1, endpoint (0.5, 0.5). The sweep flag `1` must be
+    // separated from `.5`; otherwise "1.5" would be one number.
+    const variants = [
+      { type: 'A' as const, groups: [[5, 5, 0, 1, 1, 0.5, 0.5]] },
+      { type: 'a' as const, groups: [[5, 5, 0, 0, 1, -0.5, -0.5]] },
+      { type: 'A' as const, groups: [[0.5, 0.5, 0, 1, 0, 0.5, 0.5]] },
+    ];
+    for (const arc of variants) {
+      const s = serializePathData([{ type: 'M', groups: [[0, 0]] }, arc], 3);
+      const parsed = parsePathData(s);
+      expect(parsed).not.toBeNull();
+      const roundTripped = parsed![1];
+      expect(roundTripped.type.toLowerCase()).toBe(arc.type.toLowerCase());
+      expect(roundTripped.groups[0]).toEqual(arc.groups[0]);
+    }
+  });
+
+  it('does not fuse a rotation into an arc flag or an arc flag into a flag', () => {
+    // rotation 0, largeArc 1, sweep 1 — three single-digit tokens in a row.
+    const s = serializePathData(
+      [
+        { type: 'M', groups: [[0, 0]] },
+        { type: 'A', groups: [[2, 2, 0, 1, 1, 3, 4]] },
+      ],
+      3
+    );
+    expect(parsePathData(s)![1].groups[0]).toEqual([2, 2, 0, 1, 1, 3, 4]);
+  });
+
+  it('handles absolute and relative arcs with fractional endpoints', () => {
+    const corpus = [
+      'M0 0A5 5 0 0 1 0.5 0.5',
+      'M0 0a5 5 0 0 1 0.5 0.5',
+      'M0.5 0.5A1.5 1.5 30 1 1 2.5 2.5',
+      'M0 0A0.5 0.5 0 0 1 0.25 0.25',
+    ];
+    for (const d of corpus) {
+      for (const precision of [1, 2, 3]) {
+        const budget = 2 * 0.5 * Math.pow(10, -precision) + 1e-9;
+        const res = optimizePathData(d, { precision, tolerance: budget });
+        // Must always reparse.
+        expect(parsePathData(res.data)).not.toBeNull();
+        if (res.changed) {
+          expect(hausdorff(d, res.data)).toBeLessThanOrEqual(budget + 1e-6);
+        }
+      }
+    }
+  });
+
+  it('handles very small and very large magnitudes without elision mistakes', () => {
+    // Very small fraction (elided) vs very large integer (never elided).
+    const corpus = [
+      'M0.0001 0.0002L1234.5678 9876.5432',
+      'M-0.0001 -0.0002L-1234.5678 -9876.5432',
+      'M0.5 1000000L0.25 2000000',
+    ];
+    for (const d of corpus) {
+      const res = optimizePathData(d, { precision: 4 });
+      expect(parsePathData(res.data)).not.toBeNull();
+      if (res.changed) {
+        expect(hausdorff(d, res.data)).toBeLessThanOrEqual(2 * 0.5e-4 + 1e-6);
+      }
+    }
+  });
+
+  it('float round-trip: every elided token parses to the identical value', () => {
+    const values = [
+      0.1, 0.25, 0.5, 0.75, 0.125, 0.0625, -0.1, -0.25, -0.5, -0.75, -0.125,
+    ];
+    for (const v of values) {
+      const s = serializePathData([{ type: 'M', groups: [[v, v]] }], 5);
+      const parsed = parsePathData(s)!;
+      expect(parsed[0].groups[0][0]).toBe(v);
+      expect(parsed[0].groups[0][1]).toBe(v);
+    }
+  });
+
+  it('never emits a bare "." or "-." token with no digits', () => {
+    // Values that round to 0 at the given precision must emit "0", never "".
+    const s = serializePathData(
+      [{ type: 'M', groups: [[0.0001, -0.0001]] }],
+      0
+    );
+    expect(s).toBe('M0 0');
+    expect(s).not.toMatch(/[^0-9]\.[^0-9]/);
+  });
+
+  it('property: elision never changes geometry (randomized streams)', () => {
+    // Deterministic PRNG so the test is reproducible.
+    let seed = 0x9e3779b9;
+    const rand = (): number => {
+      seed ^= seed << 13;
+      seed ^= seed >>> 17;
+      seed ^= seed << 5;
+      seed >>>= 0;
+      return seed / 0xffffffff;
+    };
+    const rnd = (): number => Math.round((rand() * 2 - 1) * 100) / 100;
+    for (let iter = 0; iter < 60; iter++) {
+      const pts: string[] = [`M${rnd()} ${rnd()}`];
+      const len = 1 + Math.floor(rand() * 8);
+      for (let i = 0; i < len; i++) {
+        const kind = Math.floor(rand() * 4);
+        if (kind === 0) pts.push(`L${rnd()} ${rnd()}`);
+        else if (kind === 1) pts.push(`l${rnd()} ${rnd()}`);
+        else if (kind === 2) pts.push(`H${rnd()}`);
+        else pts.push(`v${rnd()}`);
+      }
+      const d = pts.join('');
+      const parsed = parsePathData(d);
+      expect(parsed).not.toBeNull();
+      // Elision-only guarantee: serialize→reparse must preserve every value
+      // exactly. (This deliberately uses `serializePathData`/`parsePathData`
+      // directly — not `optimizePathData` — so the property isolates the
+      // leading-zero rewrite from the separate geometry-preserving
+      // simplification pass.)
+      const s = serializePathData(parsed!, 2);
+      const reparsed = parsePathData(s);
+      expect(reparsed).not.toBeNull();
+      expect(hausdorff(d, s)).toBeLessThanOrEqual(
+        0.5 * Math.pow(10, -2) + 1e-6
+      );
+      // And the serialized stream is idempotent (round-trips to itself).
+      expect(serializePathData(reparsed!, 2)).toBe(s);
+    }
+  });
+
+  it('only elides when a decimal point follows a zero integer part', () => {
+    // Direct serializer check: adjacent numbers `10.5` and `0.5` after a
+    // leading token must not corrupt one another.
+    const s = serializePathData(
+      [
+        { type: 'M', groups: [[10.5, 0.5]] },
+        { type: 'L', groups: [[0.5, 10.5]] },
+      ],
+      2
+    );
+    expect(s).toBe('M10.5.5L.5 10.5');
+    const parsed = parsePathData(s)!;
+    expect(parsed[0].groups[0]).toEqual([10.5, 0.5]);
+    expect(parsed[1].groups[0]).toEqual([0.5, 10.5]);
+  });
+});

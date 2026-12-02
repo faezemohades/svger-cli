@@ -388,10 +388,35 @@ function expandExponential(value: number): string {
 // ---------------------------------------------------------------------------
 
 /**
+ * Drop a redundant leading zero from a single, already-formatted SVG number
+ * token: `0.5` → `.5` and `-0.5` → `-.5`.
+ *
+ * This is an exact, lossless textual rewrite — the emitted token still parses
+ * (per SVG 1.1 §8.3.1 number grammar) to the *identical* float64 value, so it
+ * can never alter geometry. It only applies to a plain `0`/`-0` integer part
+ * immediately followed by a decimal point; it never touches:
+ *   - integers (`0`, `10`, `-5`),
+ *   - exponents (never produced by `formatNumber`, which emits plain decimal),
+ *   - canonical `-0` (already normalised to `0` by `formatNumber`),
+ *   - any token already starting with `.` or `-.`.
+ *
+ * Callers must pass the output of `formatNumber`, never a raw/exponent form.
+ */
+function elideLeadingZero(token: string): string {
+  if (token.length >= 3 && token.startsWith('0.')) return token.slice(1);
+  if (token.length >= 4 && token.startsWith('-0.')) return '-' + token.slice(2);
+  return token;
+}
+
+/**
  * Serialize parsed commands back to a `d` string, choosing the tightest legal
  * separators. Two adjacent numbers may omit the separator when the next token
  * begins with a `-` (unambiguous) or when the previous token ends with a digit
  * and the next begins with `.` (e.g. `1.5.5` == 1.5, 0.5).
+ *
+ * Every emitted number token has its redundant leading zero elided
+ * (`elideLeadingZero`), which is an exact textual rewrite and never changes a
+ * parsed value or the token's separability.
  */
 export function serializePathData(
   commands: SafePathCommand[],
@@ -400,22 +425,40 @@ export function serializePathData(
   const out: string[] = [];
   for (const cmd of commands) {
     out.push(cmd.type);
-    let prevNumberEndsInDigit = false;
+    // Arc flags occupy parameter positions 3 and 4 of a 7-parameter arc group.
+    // An arc flag is a *single* `0`/`1` character, so the token following a
+    // flag must always be explicitly separated: gluing an elided `.5` after a
+    // `1` flag would read as `1.5` (one number) instead of flag `1` + `.5`.
+    const isArc = ARITY[cmd.type] === 7;
+    // Whether the previous token ended a number that already contained a
+    // decimal point. Only then may a following token that begins with `.` be
+    // glued without a separator: `1.5.5` re-tokenizes as `1.5`, `.5` because
+    // the first number's fractional part is terminated by the next `.`. An
+    // *integer* previous token must NOT glue an elided `.5`: `1` + `.5` would
+    // read as the single number `1.5` (and `-1` + `.53` as `-1.53`).
+    let prevTokenHadDecimal = false;
+    // Whether the previously emitted number was an arc flag (needs a forced
+    // separator before the next token).
+    let prevWasArcFlag = false;
     let firstInCommand = true;
     for (const group of cmd.groups) {
       for (let k = 0; k < group.length; k++) {
-        const numStr = formatNumber(group[k], precision);
+        const numStr = elideLeadingZero(formatNumber(group[k], precision));
+        const thisIsArcFlag = isArc && (k === 3 || k === 4);
         if (firstInCommand && k === 0) {
           out.push(numStr);
         } else {
-          const needsSep = !(
-            numStr.startsWith('-') ||
-            (prevNumberEndsInDigit && numStr.startsWith('.'))
-          );
+          const needsSep =
+            prevWasArcFlag ||
+            !(
+              numStr.startsWith('-') ||
+              (prevTokenHadDecimal && numStr.startsWith('.'))
+            );
           if (needsSep) out.push(' ');
           out.push(numStr);
         }
-        prevNumberEndsInDigit = /[0-9]$/.test(numStr);
+        prevTokenHadDecimal = numStr.indexOf('.') >= 0;
+        prevWasArcFlag = thisIsArcFlag;
         firstInCommand = false;
       }
     }
