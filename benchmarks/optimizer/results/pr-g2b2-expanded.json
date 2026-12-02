@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-02T12:13:15.973Z",
+    "generatedAt": "2026-12-02T12:39:12.681Z",
     "node": "v24.13.1",
     "platform": "linux",
     "arch": "x64",
@@ -13,8 +13,8 @@
     "brotliMeasured": true,
     "timingMeasured": true,
     "safePathReasonsRecorded": true,
-    "peakRssBytes": 152379392,
-    "rssNowBytes": 146579456
+    "peakRssBytes": 153202688,
+    "rssNowBytes": 151851008
   },
   "summary": {
     "svger_basic": {
@@ -36,11 +36,11 @@
         "p95": 223
       },
       "ms": {
-        "total": 6.243848000000001,
-        "median": 0.05889,
-        "p90": 0.099755,
-        "p95": 0.147087,
-        "max": 1.099541
+        "total": 5.168211,
+        "median": 0.055611,
+        "p90": 0.092856,
+        "p95": 0.097346,
+        "max": 1.072151
       }
     },
     "svger_balanced": {
@@ -62,11 +62,11 @@
         "p95": 223
       },
       "ms": {
-        "total": 4.965476000000001,
-        "median": 0.060523,
-        "p90": 0.115655,
-        "p95": 0.143008,
-        "max": 0.290094
+        "total": 6.232193,
+        "median": 0.058485999999999996,
+        "p90": 0.113786,
+        "p95": 0.149735,
+        "max": 1.364308
       }
     },
     "svger_aggressive": {
@@ -88,11 +88,11 @@
         "p95": 223
       },
       "ms": {
-        "total": 22.99936799999999,
-        "median": 0.20432299999999998,
-        "p90": 0.445618,
-        "p95": 0.974076,
-        "max": 2.128143
+        "total": 21.106964999999995,
+        "median": 0.191134,
+        "p90": 0.429999,
+        "p95": 0.663093,
+        "max": 2.085421
       }
     },
     "svger_maximum": {
@@ -114,11 +114,11 @@
         "p95": 223
       },
       "ms": {
-        "total": 18.651942999999992,
-        "median": 0.191378,
-        "p90": 0.457681,
-        "p95": 0.602563,
-        "max": 0.87316
+        "total": 16.150607000000004,
+        "median": 0.1692225,
+        "p90": 0.422685,
+        "p95": 0.465056,
+        "max": 0.627996
       }
     },
     "svgo_default": {
@@ -564,28 +564,28 @@
           "reductionPct": 0,
           "gzipBytes": 206,
           "brotliBytes": 180,
-          "ms": 1.099541
+          "ms": 1.072151
         },
         "balanced": {
           "bytes": 277,
           "reductionPct": 0,
           "gzipBytes": 206,
           "brotliBytes": 180,
-          "ms": 0.290094
+          "ms": 0.279652
         },
         "aggressive": {
           "bytes": 277,
           "reductionPct": 0,
           "gzipBytes": 206,
           "brotliBytes": 180,
-          "ms": 2.128143
+          "ms": 2.085421
         },
         "maximum": {
           "bytes": 277,
           "reductionPct": 0,
           "gzipBytes": 206,
           "brotliBytes": 180,
-          "ms": 0.610238
+          "ms": 0.566068
         }
       },
       "svgo": {
@@ -636,28 +636,28 @@
           "reductionPct": 0,
           "gzipBytes": 207,
           "brotliBytes": 179,
-          "ms": 0.147087
+          "ms": 0.141029
         },
         "balanced": {
           "bytes": 277,
           "reductionPct": 0,
           "gzipBytes": 207,
           "brotliBytes": 179,
-          "ms": 0.178358
+          "ms": 1.364308
         },
         "aggressive": {
           "bytes": 277,
           "reductionPct": 0,
           "gzipBytes": 207,
           "brotliBytes": 179,
-          "ms": 2.071623
+          "ms": 0.421071
         },
         "maximum": {
           "bytes": 277,
           "reductionPct": 0,
           "gzipBytes": 207,
           "brotliBytes": 179,
-          "ms": 0.388736
+          "ms": 0.354796
         }
       },
       "svgo": {
@@ -708,28 +708,28 @@
           "reductionPct": 0,
           "gzipBytes": 206,
           "brotliBytes": 177,
-          "ms": 0.077912
+          "ms": 0.072648
         },
         "balanced": {
           "bytes": 277,
           "reductionPct": 0,
           "gzipBytes": 206,
           "brotliBytes": 177,
-          "ms": 0.078252
+          "ms": 0.075954
         },
         "aggressive": {
           "bytes": 277,
           "reductionPct": 0,
           "gzipBytes": 206,
           "brotliBytes": 177,
-          "ms": 0.357737
+          "ms": 0.348043
         },
         "maximum": {
           "bytes": 277,
           "reductionPct": 0,
           "gzipBytes": 206,
           "brotliBytes": 177,
-          "ms": 0.326045
+          "ms": 0.314709
         }
       },
       "svgo": {
@@ -780,28 +780,28 @@
           "reductionPct": 0,
           "gzipBytes": 206,
           "brotliBytes": 180,
-          "ms": 0.083743
+          "ms": 0.077929
         },
         "balanced": {
           "bytes": 277,
           "reductionPct": 0,
           "gzipBytes": 206,
           "brotliBytes": 180,
-          "ms": 0.082441
+          "ms": 0.073801
         },
         "aggressive": {
           "bytes": 277,
           "reductionPct": 0,
           "gzipBytes": 206,
           "brotliBytes": 180,
-          "ms": 0.287369
+          "ms": 0.349015
         },
         "maximum": {
           "bytes": 277,
           "reductionPct": 0,
           "gzipBytes": 206,
           "brotliBytes": 180,
-          "ms": 0.27255
+          "ms": 0.33623
         }
       },
       "svgo": {
@@ -852,28 +852,28 @@
           "reductionPct": 0,
           "gzipBytes": 205,
           "brotliBytes": 180,
-          "ms": 0.070357
+          "ms": 0.071015
         },
         "balanced": {
           "bytes": 277,
           "reductionPct": 0,
           "gzipBytes": 205,
           "brotliBytes": 180,
-          "ms": 0.070818
+          "ms": 0.067388
         },
         "aggressive": {
           "bytes": 277,
           "reductionPct": 0,
           "gzipBytes": 205,
           "brotliBytes": 180,
-          "ms": 0.246941
+          "ms": 0.251238
         },
         "maximum": {
           "bytes": 277,
           "reductionPct": 0,
           "gzipBytes": 205,
           "brotliBytes": 180,
-          "ms": 0.242483
+          "ms": 0.242401
         }
       },
       "svgo": {
@@ -924,28 +924,28 @@
           "reductionPct": 8.683473389355742,
           "gzipBytes": 220,
           "brotliBytes": 191,
-          "ms": 0.085917
+          "ms": 0.082858
         },
         "balanced": {
           "bytes": 326,
           "reductionPct": 8.683473389355742,
           "gzipBytes": 220,
           "brotliBytes": 191,
-          "ms": 0.099183
+          "ms": 0.104419
         },
         "aggressive": {
           "bytes": 269,
           "reductionPct": 24.649859943977592,
           "gzipBytes": 213,
           "brotliBytes": 184,
-          "ms": 1.826155
+          "ms": 1.83802
         },
         "maximum": {
           "bytes": 269,
           "reductionPct": 24.649859943977592,
           "gzipBytes": 213,
           "brotliBytes": 184,
-          "ms": 0.602563
+          "ms": 0.627996
         }
       },
       "svgo": {
@@ -996,28 +996,28 @@
           "reductionPct": 7.8431372549019605,
           "gzipBytes": 223,
           "brotliBytes": 192,
-          "ms": 0.079435
+          "ms": 0.077047
         },
         "balanced": {
           "bytes": 329,
           "reductionPct": 7.8431372549019605,
           "gzipBytes": 223,
           "brotliBytes": 192,
-          "ms": 0.098933
+          "ms": 0.0998
         },
         "aggressive": {
           "bytes": 272,
           "reductionPct": 23.809523809523807,
           "gzipBytes": 216,
           "brotliBytes": 187,
-          "ms": 0.45163
+          "ms": 0.457171
         },
         "maximum": {
           "bytes": 272,
           "reductionPct": 23.809523809523807,
           "gzipBytes": 216,
           "brotliBytes": 187,
-          "ms": 0.457681
+          "ms": 0.463903
         }
       },
       "svgo": {
@@ -1068,28 +1068,28 @@
           "reductionPct": 7.8431372549019605,
           "gzipBytes": 224,
           "brotliBytes": 196,
-          "ms": 0.077971
+          "ms": 0.075163
         },
         "balanced": {
           "bytes": 329,
           "reductionPct": 7.8431372549019605,
           "gzipBytes": 224,
           "brotliBytes": 196,
-          "ms": 0.090566
+          "ms": 0.088118
         },
         "aggressive": {
           "bytes": 272,
           "reductionPct": 23.809523809523807,
           "gzipBytes": 218,
           "brotliBytes": 212,
-          "ms": 0.432082
+          "ms": 0.429999
         },
         "maximum": {
           "bytes": 272,
           "reductionPct": 23.809523809523807,
           "gzipBytes": 218,
           "brotliBytes": 212,
-          "ms": 0.423384
+          "ms": 0.419779
         }
       },
       "svgo": {
@@ -1140,28 +1140,28 @@
           "reductionPct": 7.8431372549019605,
           "gzipBytes": 224,
           "brotliBytes": 187,
-          "ms": 0.36464
+          "ms": 0.078129
         },
         "balanced": {
           "bytes": 329,
           "reductionPct": 7.8431372549019605,
           "gzipBytes": 224,
           "brotliBytes": 187,
-          "ms": 0.094704
+          "ms": 0.371447
         },
         "aggressive": {
           "bytes": 272,
           "reductionPct": 23.809523809523807,
           "gzipBytes": 218,
           "brotliBytes": 182,
-          "ms": 0.974076
+          "ms": 0.289691
         },
         "maximum": {
           "bytes": 272,
           "reductionPct": 23.809523809523807,
           "gzipBytes": 218,
           "brotliBytes": 182,
-          "ms": 0.523359
+          "ms": 0.272479
         }
       },
       "svgo": {
@@ -1212,28 +1212,28 @@
           "reductionPct": 7.8431372549019605,
           "gzipBytes": 223,
           "brotliBytes": 190,
-          "ms": 0.058684
+          "ms": 0.07353
         },
         "balanced": {
           "bytes": 329,
           "reductionPct": 7.8431372549019605,
           "gzipBytes": 223,
           "brotliBytes": 190,
-          "ms": 0.066349
+          "ms": 0.097395
         },
         "aggressive": {
           "bytes": 272,
           "reductionPct": 23.809523809523807,
           "gzipBytes": 217,
           "brotliBytes": 207,
-          "ms": 0.277911
+          "ms": 0.42048
         },
         "maximum": {
           "bytes": 272,
           "reductionPct": 23.809523809523807,
           "gzipBytes": 217,
           "brotliBytes": 207,
-          "ms": 0.257822
+          "ms": 0.389421
         }
       },
       "svgo": {
@@ -1284,28 +1284,28 @@
           "reductionPct": 7.82122905027933,
           "gzipBytes": 223,
           "brotliBytes": 194,
-          "ms": 0.053063
+          "ms": 0.05256
         },
         "balanced": {
           "bytes": 330,
           "reductionPct": 7.82122905027933,
           "gzipBytes": 223,
           "brotliBytes": 194,
-          "ms": 0.060859
+          "ms": 0.060234
         },
         "aggressive": {
           "bytes": 273,
           "reductionPct": 23.743016759776538,
           "gzipBytes": 217,
           "brotliBytes": 208,
-          "ms": 0.285405
+          "ms": 0.276156
         },
         "maximum": {
           "bytes": 273,
           "reductionPct": 23.743016759776538,
           "gzipBytes": 217,
           "brotliBytes": 208,
-          "ms": 0.268423
+          "ms": 0.244626
         }
       },
       "svgo": {
@@ -1356,28 +1356,28 @@
           "reductionPct": 7.82122905027933,
           "gzipBytes": 224,
           "brotliBytes": 187,
-          "ms": 0.054576
+          "ms": 0.074432
         },
         "balanced": {
           "bytes": 330,
           "reductionPct": 7.82122905027933,
           "gzipBytes": 224,
           "brotliBytes": 187,
-          "ms": 0.059897
+          "ms": 0.087246
         },
         "aggressive": {
           "bytes": 273,
           "reductionPct": 23.743016759776538,
           "gzipBytes": 218,
           "brotliBytes": 183,
-          "ms": 0.315093
+          "ms": 0.416223
         },
         "maximum": {
           "bytes": 273,
           "reductionPct": 23.743016759776538,
           "gzipBytes": 218,
           "brotliBytes": 183,
-          "ms": 0.43165
+          "ms": 0.437474
         }
       },
       "svgo": {
@@ -1428,28 +1428,28 @@
           "reductionPct": 7.82122905027933,
           "gzipBytes": 226,
           "brotliBytes": 194,
-          "ms": 0.073603
+          "ms": 0.07358
         },
         "balanced": {
           "bytes": 330,
           "reductionPct": 7.82122905027933,
           "gzipBytes": 226,
           "brotliBytes": 194,
-          "ms": 0.091528
+          "ms": 0.08931
         },
         "aggressive": {
           "bytes": 273,
           "reductionPct": 23.743016759776538,
           "gzipBytes": 219,
           "brotliBytes": 208,
-          "ms": 0.388967
+          "ms": 0.408218
         },
         "maximum": {
           "bytes": 273,
           "reductionPct": 23.743016759776538,
           "gzipBytes": 219,
           "brotliBytes": 208,
-          "ms": 0.370461
+          "ms": 0.406193
         }
       },
       "svgo": {
@@ -1500,28 +1500,28 @@
           "reductionPct": 1.8927444794952681,
           "gzipBytes": 207,
           "brotliBytes": 185,
-          "ms": 0.109383
+          "ms": 0.101763
         },
         "balanced": {
           "bytes": 311,
           "reductionPct": 1.8927444794952681,
           "gzipBytes": 207,
           "brotliBytes": 185,
-          "ms": 0.133991
+          "ms": 0.120479
         },
         "aggressive": {
           "bytes": 311,
           "reductionPct": 1.8927444794952681,
           "gzipBytes": 207,
           "brotliBytes": 185,
-          "ms": 0.418755
+          "ms": 0.396064
         },
         "maximum": {
           "bytes": 311,
           "reductionPct": 1.8927444794952681,
           "gzipBytes": 207,
           "brotliBytes": 185,
-          "ms": 0.413165
+          "ms": 0.376387
         }
       },
       "svgo": {
@@ -1572,28 +1572,28 @@
           "reductionPct": 0,
           "gzipBytes": 220,
           "brotliBytes": 194,
-          "ms": 0.091679
+          "ms": 0.094861
         },
         "balanced": {
           "bytes": 317,
           "reductionPct": 0,
           "gzipBytes": 220,
           "brotliBytes": 194,
-          "ms": 0.115655
+          "ms": 0.113786
         },
         "aggressive": {
           "bytes": 317,
           "reductionPct": 0,
           "gzipBytes": 220,
           "brotliBytes": 194,
-          "ms": 0.422543
+          "ms": 0.383179
         },
         "maximum": {
           "bytes": 317,
           "reductionPct": 0,
           "gzipBytes": 220,
           "brotliBytes": 194,
-          "ms": 0.368347
+          "ms": 0.568252
         }
       },
       "svgo": {
@@ -1644,28 +1644,28 @@
           "reductionPct": 0,
           "gzipBytes": 220,
           "brotliBytes": 192,
-          "ms": 0.117779
+          "ms": 0.097346
         },
         "balanced": {
           "bytes": 317,
           "reductionPct": 0,
           "gzipBytes": 220,
           "brotliBytes": 192,
-          "ms": 0.117739
+          "ms": 0.139646
         },
         "aggressive": {
           "bytes": 317,
           "reductionPct": 0,
           "gzipBytes": 220,
           "brotliBytes": 192,
-          "ms": 0.390961
+          "ms": 0.663093
         },
         "maximum": {
           "bytes": 317,
           "reductionPct": 0,
           "gzipBytes": 220,
           "brotliBytes": 192,
-          "ms": 0.434335
+          "ms": 0.204479
         }
       },
       "svgo": {
@@ -1716,28 +1716,28 @@
           "reductionPct": 0,
           "gzipBytes": 222,
           "brotliBytes": 192,
-          "ms": 0.062301
+          "ms": 0.07887
         },
         "balanced": {
           "bytes": 317,
           "reductionPct": 0,
           "gzipBytes": 222,
           "brotliBytes": 192,
-          "ms": 0.06163
+          "ms": 0.060164
         },
         "aggressive": {
           "bytes": 317,
           "reductionPct": 0,
           "gzipBytes": 222,
           "brotliBytes": 192,
-          "ms": 0.212554
+          "ms": 0.206202
         },
         "maximum": {
           "bytes": 317,
           "reductionPct": 0,
           "gzipBytes": 222,
           "brotliBytes": 192,
-          "ms": 0.203046
+          "ms": 0.205661
         }
       },
       "svgo": {
@@ -1788,28 +1788,28 @@
           "reductionPct": 0,
           "gzipBytes": 220,
           "brotliBytes": 191,
-          "ms": 0.061039
+          "ms": 0.058822
         },
         "balanced": {
           "bytes": 317,
           "reductionPct": 0,
           "gzipBytes": 220,
           "brotliBytes": 191,
-          "ms": 0.063443
+          "ms": 0.060235
         },
         "aggressive": {
           "bytes": 317,
           "reductionPct": 0,
           "gzipBytes": 220,
           "brotliBytes": 191,
-          "ms": 0.202835
+          "ms": 0.196174
         },
         "maximum": {
           "bytes": 317,
           "reductionPct": 0,
           "gzipBytes": 220,
           "brotliBytes": 191,
-          "ms": 0.191413
+          "ms": 0.181887
         }
       },
       "svgo": {
@@ -1860,28 +1860,28 @@
           "reductionPct": 0,
           "gzipBytes": 222,
           "brotliBytes": 193,
-          "ms": 0.060057
+          "ms": 0.058261
         },
         "balanced": {
           "bytes": 317,
           "reductionPct": 0,
           "gzipBytes": 222,
           "brotliBytes": 193,
-          "ms": 0.070307
+          "ms": 0.065666
         },
         "aggressive": {
           "bytes": 317,
           "reductionPct": 0,
           "gzipBytes": 222,
           "brotliBytes": 193,
-          "ms": 0.214257
+          "ms": 0.207355
         },
         "maximum": {
           "bytes": 317,
           "reductionPct": 0,
           "gzipBytes": 222,
           "brotliBytes": 193,
-          "ms": 0.191343
+          "ms": 0.185003
         }
       },
       "svgo": {
@@ -1932,28 +1932,28 @@
           "reductionPct": 0,
           "gzipBytes": 221,
           "brotliBytes": 192,
-          "ms": 0.064375
+          "ms": 0.057851
         },
         "balanced": {
           "bytes": 317,
           "reductionPct": 0,
           "gzipBytes": 221,
           "brotliBytes": 192,
-          "ms": 0.062061
+          "ms": 0.060405
         },
         "aggressive": {
           "bytes": 317,
           "reductionPct": 0,
           "gzipBytes": 221,
           "brotliBytes": 192,
-          "ms": 0.205811
+          "ms": 0.195221
         },
         "maximum": {
           "bytes": 317,
           "reductionPct": 0,
           "gzipBytes": 221,
           "brotliBytes": 192,
-          "ms": 0.203747
+          "ms": 0.192256
         }
       },
       "svgo": {
@@ -2004,28 +2004,28 @@
           "reductionPct": 0,
           "gzipBytes": 224,
           "brotliBytes": 194,
-          "ms": 0.059096
+          "ms": 0.05763
         },
         "balanced": {
           "bytes": 317,
           "reductionPct": 0,
           "gzipBytes": 224,
           "brotliBytes": 194,
-          "ms": 0.062061
+          "ms": 0.060676
         },
         "aggressive": {
           "bytes": 317,
           "reductionPct": 0,
           "gzipBytes": 224,
           "brotliBytes": 194,
-          "ms": 0.196713
+          "ms": 0.196424
         },
         "maximum": {
           "bytes": 317,
           "reductionPct": 0,
           "gzipBytes": 224,
           "brotliBytes": 194,
-          "ms": 0.192855
+          "ms": 0.201664
         }
       },
       "svgo": {
@@ -2076,28 +2076,28 @@
           "reductionPct": 0,
           "gzipBytes": 220,
           "brotliBytes": 202,
-          "ms": 0.087961
+          "ms": 0.078198
         },
         "balanced": {
           "bytes": 314,
           "reductionPct": 0,
           "gzipBytes": 220,
           "brotliBytes": 202,
-          "ms": 0.060939
+          "ms": 0.055866
         },
         "aggressive": {
           "bytes": 314,
           "reductionPct": 0,
           "gzipBytes": 220,
           "brotliBytes": 202,
-          "ms": 0.186232
+          "ms": 0.179131
         },
         "maximum": {
           "bytes": 314,
           "reductionPct": 0,
           "gzipBytes": 220,
           "brotliBytes": 202,
-          "ms": 0.168157
+          "ms": 0.166357
         }
       },
       "svgo": {
@@ -2148,28 +2148,28 @@
           "reductionPct": 0,
           "gzipBytes": 221,
           "brotliBytes": 181,
-          "ms": 0.057271
+          "ms": 0.055526
         },
         "balanced": {
           "bytes": 315,
           "reductionPct": 0,
           "gzipBytes": 221,
           "brotliBytes": 181,
-          "ms": 0.059767
+          "ms": 0.056017
         },
         "aggressive": {
           "bytes": 315,
           "reductionPct": 0,
           "gzipBytes": 221,
           "brotliBytes": 181,
-          "ms": 0.192044
+          "ms": 0.17844
         },
         "maximum": {
           "bytes": 315,
           "reductionPct": 0,
           "gzipBytes": 221,
           "brotliBytes": 181,
-          "ms": 0.178157
+          "ms": 0.16771
         }
       },
       "svgo": {
@@ -2220,28 +2220,28 @@
           "reductionPct": 0,
           "gzipBytes": 222,
           "brotliBytes": 182,
-          "ms": 0.057953
+          "ms": 0.054674
         },
         "balanced": {
           "bytes": 315,
           "reductionPct": 0,
           "gzipBytes": 222,
           "brotliBytes": 182,
-          "ms": 0.060187
+          "ms": 0.055966
         },
         "aggressive": {
           "bytes": 315,
           "reductionPct": 0,
           "gzipBytes": 222,
           "brotliBytes": 182,
-          "ms": 0.191834
+          "ms": 0.17828
         },
         "maximum": {
           "bytes": 315,
           "reductionPct": 0,
           "gzipBytes": 222,
           "brotliBytes": 182,
-          "ms": 0.173137
+          "ms": 0.465056
         }
       },
       "svgo": {
@@ -2292,28 +2292,28 @@
           "reductionPct": 0,
           "gzipBytes": 222,
           "brotliBytes": 184,
-          "ms": 0.055658
+          "ms": 0.055536
         },
         "balanced": {
           "bytes": 316,
           "reductionPct": 0,
           "gzipBytes": 222,
           "brotliBytes": 184,
-          "ms": 0.057502
+          "ms": 0.056808
         },
         "aggressive": {
           "bytes": 316,
           "reductionPct": 0,
           "gzipBytes": 222,
           "brotliBytes": 184,
-          "ms": 0.563346
+          "ms": 0.176567
         },
         "maximum": {
           "bytes": 316,
           "reductionPct": 0,
           "gzipBytes": 222,
           "brotliBytes": 184,
-          "ms": 0.186182
+          "ms": 0.16791
         }
       },
       "svgo": {
@@ -2364,28 +2364,28 @@
           "reductionPct": 0,
           "gzipBytes": 221,
           "brotliBytes": 183,
-          "ms": 0.055408
+          "ms": 0.056327
         },
         "balanced": {
           "bytes": 316,
           "reductionPct": 0,
           "gzipBytes": 221,
           "brotliBytes": 183,
-          "ms": 0.074515
+          "ms": 0.063401
         },
         "aggressive": {
           "bytes": 316,
           "reductionPct": 0,
           "gzipBytes": 221,
           "brotliBytes": 183,
-          "ms": 0.212684
+          "ms": 0.190793
         },
         "maximum": {
           "bytes": 316,
           "reductionPct": 0,
           "gzipBytes": 221,
           "brotliBytes": 183,
-          "ms": 0.174059
+          "ms": 0.166066
         }
       },
       "svgo": {
@@ -2436,28 +2436,28 @@
           "reductionPct": 0,
           "gzipBytes": 222,
           "brotliBytes": 201,
-          "ms": 0.110676
+          "ms": 0.053522
         },
         "balanced": {
           "bytes": 316,
           "reductionPct": 0,
           "gzipBytes": 222,
           "brotliBytes": 201,
-          "ms": 0.078804
+          "ms": 0.060796
         },
         "aggressive": {
           "bytes": 316,
           "reductionPct": 0,
           "gzipBytes": 222,
           "brotliBytes": 201,
-          "ms": 0.250778
+          "ms": 0.173761
         },
         "maximum": {
           "bytes": 316,
           "reductionPct": 0,
           "gzipBytes": 222,
           "brotliBytes": 201,
-          "ms": 0.213245
+          "ms": 0.174713
         }
       },
       "svgo": {
@@ -2508,28 +2508,28 @@
           "reductionPct": 1.098901098901099,
           "gzipBytes": 187,
           "brotliBytes": 173,
-          "ms": 0.062542
+          "ms": 0.0521
         },
         "balanced": {
           "bytes": 270,
           "reductionPct": 1.098901098901099,
           "gzipBytes": 187,
           "brotliBytes": 173,
-          "ms": 0.057021
+          "ms": 0.053101
         },
         "aggressive": {
           "bytes": 270,
           "reductionPct": 1.098901098901099,
           "gzipBytes": 187,
           "brotliBytes": 173,
-          "ms": 0.182745
+          "ms": 0.17325
         },
         "maximum": {
           "bytes": 270,
           "reductionPct": 1.098901098901099,
           "gzipBytes": 187,
           "brotliBytes": 173,
-          "ms": 0.168167
+          "ms": 0.159334
         }
       },
       "svgo": {
@@ -2580,28 +2580,28 @@
           "reductionPct": 1.098901098901099,
           "gzipBytes": 188,
           "brotliBytes": 163,
-          "ms": 0.053244
+          "ms": 0.049103
         },
         "balanced": {
           "bytes": 270,
           "reductionPct": 1.098901098901099,
           "gzipBytes": 188,
           "brotliBytes": 163,
-          "ms": 0.05153
+          "ms": 0.052841
         },
         "aggressive": {
           "bytes": 270,
           "reductionPct": 1.098901098901099,
           "gzipBytes": 188,
           "brotliBytes": 163,
-          "ms": 0.177957
+          "ms": 0.184461
         },
         "maximum": {
           "bytes": 270,
           "reductionPct": 1.098901098901099,
           "gzipBytes": 188,
           "brotliBytes": 163,
-          "ms": 0.162807
+          "ms": 0.166647
         }
       },
       "svgo": {
@@ -2652,28 +2652,28 @@
           "reductionPct": 1.098901098901099,
           "gzipBytes": 185,
           "brotliBytes": 165,
-          "ms": 0.065247
+          "ms": 0.050156
         },
         "balanced": {
           "bytes": 270,
           "reductionPct": 1.098901098901099,
           "gzipBytes": 185,
           "brotliBytes": 165,
-          "ms": 0.05148
+          "ms": 0.052199
         },
         "aggressive": {
           "bytes": 270,
           "reductionPct": 1.098901098901099,
           "gzipBytes": 185,
           "brotliBytes": 165,
-          "ms": 0.177596
+          "ms": 0.169854
         },
         "maximum": {
           "bytes": 270,
           "reductionPct": 1.098901098901099,
           "gzipBytes": 185,
           "brotliBytes": 165,
-          "ms": 0.162357
+          "ms": 0.156698
         }
       },
       "svgo": {
@@ -2724,28 +2724,28 @@
           "reductionPct": 1.098901098901099,
           "gzipBytes": 185,
           "brotliBytes": 165,
-          "ms": 0.054787
+          "ms": 0.048012
         },
         "balanced": {
           "bytes": 270,
           "reductionPct": 1.098901098901099,
           "gzipBytes": 185,
           "brotliBytes": 165,
-          "ms": 0.050919
+          "ms": 0.050075
         },
         "aggressive": {
           "bytes": 270,
           "reductionPct": 1.098901098901099,
           "gzipBytes": 185,
           "brotliBytes": 165,
-          "ms": 0.176214
+          "ms": 0.170034
         },
         "maximum": {
           "bytes": 270,
           "reductionPct": 1.098901098901099,
           "gzipBytes": 185,
           "brotliBytes": 165,
-          "ms": 0.162907
+          "ms": 0.153963
         }
       },
       "svgo": {
@@ -2796,28 +2796,28 @@
           "reductionPct": 1.098901098901099,
           "gzipBytes": 183,
           "brotliBytes": 158,
-          "ms": 0.049857
+          "ms": 0.047771
         },
         "balanced": {
           "bytes": 270,
           "reductionPct": 1.098901098901099,
           "gzipBytes": 183,
           "brotliBytes": 158,
-          "ms": 0.049927
+          "ms": 0.048903
         },
         "aggressive": {
           "bytes": 270,
           "reductionPct": 1.098901098901099,
           "gzipBytes": 183,
           "brotliBytes": 158,
-          "ms": 0.178718
+          "ms": 0.167028
         },
         "maximum": {
           "bytes": 270,
           "reductionPct": 1.098901098901099,
           "gzipBytes": 183,
           "brotliBytes": 158,
-          "ms": 0.16941
+          "ms": 0.154354
         }
       },
       "svgo": {
@@ -2868,28 +2868,28 @@
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 223,
-          "ms": 0.097199
+          "ms": 0.092856
         },
         "balanced": {
           "bytes": 796,
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 223,
-          "ms": 0.114834
+          "ms": 0.113777
         },
         "aggressive": {
           "bytes": 796,
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 223,
-          "ms": 0.418585
+          "ms": 0.775206
         },
         "maximum": {
           "bytes": 796,
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 223,
-          "ms": 0.87316
+          "ms": 0.40963
         }
       },
       "svgo": {
@@ -2940,28 +2940,28 @@
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 223,
-          "ms": 0.098482
+          "ms": 0.091885
         },
         "balanced": {
           "bytes": 796,
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 223,
-          "ms": 0.113781
+          "ms": 0.113556
         },
         "aggressive": {
           "bytes": 796,
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 223,
-          "ms": 0.447662
+          "ms": 0.412346
         },
         "maximum": {
           "bytes": 796,
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 223,
-          "ms": 0.434226
+          "ms": 0.425731
         }
       },
       "svgo": {
@@ -3012,28 +3012,28 @@
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 223,
-          "ms": 0.093402
+          "ms": 0.091444
         },
         "balanced": {
           "bytes": 796,
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 223,
-          "ms": 0.113081
+          "ms": 0.112654
         },
         "aggressive": {
           "bytes": 796,
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 223,
-          "ms": 0.416992
+          "ms": 0.401946
         },
         "maximum": {
           "bytes": 796,
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 223,
-          "ms": 0.402995
+          "ms": 0.391396
         }
       },
       "svgo": {
@@ -3084,28 +3084,28 @@
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 223,
-          "ms": 0.099755
+          "ms": 0.094139
         },
         "balanced": {
           "bytes": 796,
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 223,
-          "ms": 0.113641
+          "ms": 0.11565
         },
         "aggressive": {
           "bytes": 796,
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 223,
-          "ms": 0.415869
+          "ms": 0.412415
         },
         "maximum": {
           "bytes": 796,
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 223,
-          "ms": 0.444706
+          "ms": 0.422685
         }
       },
       "svgo": {
@@ -3156,28 +3156,28 @@
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 224,
-          "ms": 0.096888
+          "ms": 0.095632
         },
         "balanced": {
           "bytes": 796,
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 224,
-          "ms": 0.115906
+          "ms": 0.149735
         },
         "aggressive": {
           "bytes": 796,
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 224,
-          "ms": 0.411161
+          "ms": 0.41483
         },
         "maximum": {
           "bytes": 796,
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 224,
-          "ms": 0.402674
+          "ms": 0.39374
         }
       },
       "svgo": {
@@ -3228,28 +3228,28 @@
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 223,
-          "ms": 0.094143
+          "ms": 0.089951
         },
         "balanced": {
           "bytes": 796,
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 223,
-          "ms": 0.157216
+          "ms": 0.109739
         },
         "aggressive": {
           "bytes": 796,
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 223,
-          "ms": 0.436259
+          "ms": 0.399581
         },
         "maximum": {
           "bytes": 796,
           "reductionPct": 0.37546933667083854,
           "gzipBytes": 267,
           "brotliBytes": 223,
-          "ms": 0.398957
+          "ms": 0.38864
         }
       },
       "svgo": {
@@ -3300,28 +3300,28 @@
           "reductionPct": 0,
           "gzipBytes": 209,
           "brotliBytes": 169,
-          "ms": 0.05182
+          "ms": 0.049845
         },
         "balanced": {
           "bytes": 310,
           "reductionPct": 0,
           "gzipBytes": 209,
           "brotliBytes": 169,
-          "ms": 0.052612
+          "ms": 0.049454
         },
         "aggressive": {
           "bytes": 310,
           "reductionPct": 0,
           "gzipBytes": 209,
           "brotliBytes": 169,
-          "ms": 0.181123
+          "ms": 0.175234
         },
         "maximum": {
           "bytes": 310,
           "reductionPct": 0,
           "gzipBytes": 209,
           "brotliBytes": 169,
-          "ms": 0.173457
+          "ms": 0.165736
         }
       },
       "svgo": {
@@ -3372,28 +3372,28 @@
           "reductionPct": 0,
           "gzipBytes": 216,
           "brotliBytes": 177,
-          "ms": 0.049336
+          "ms": 0.048652
         },
         "balanced": {
           "bytes": 316,
           "reductionPct": 0,
           "gzipBytes": 216,
           "brotliBytes": 177,
-          "ms": 0.052883
+          "ms": 0.049665
         },
         "aggressive": {
           "bytes": 316,
           "reductionPct": 0,
           "gzipBytes": 216,
           "brotliBytes": 177,
-          "ms": 0.280516
+          "ms": 0.18404
         },
         "maximum": {
           "bytes": 316,
           "reductionPct": 0,
           "gzipBytes": 216,
           "brotliBytes": 177,
-          "ms": 0.254546
+          "ms": 0.168521
         }
       },
       "svgo": {
@@ -3444,28 +3444,28 @@
           "reductionPct": 0,
           "gzipBytes": 210,
           "brotliBytes": 176,
-          "ms": 0.050969
+          "ms": 0.049164
         },
         "balanced": {
           "bytes": 312,
           "reductionPct": 0,
           "gzipBytes": 210,
           "brotliBytes": 176,
-          "ms": 0.052943
+          "ms": 0.050105
         },
         "aggressive": {
           "bytes": 312,
           "reductionPct": 0,
           "gzipBytes": 210,
           "brotliBytes": 176,
-          "ms": 0.180311
+          "ms": 0.584362
         },
         "maximum": {
           "bytes": 312,
           "reductionPct": 0,
           "gzipBytes": 210,
           "brotliBytes": 176,
-          "ms": 0.171674
+          "ms": 0.186505
         }
       },
       "svgo": {
@@ -3516,28 +3516,28 @@
           "reductionPct": 0,
           "gzipBytes": 216,
           "brotliBytes": 177,
-          "ms": 0.516917
+          "ms": 0.048512
         },
         "balanced": {
           "bytes": 316,
           "reductionPct": 0,
           "gzipBytes": 216,
           "brotliBytes": 177,
-          "ms": 0.055578
+          "ms": 0.050616
         },
         "aggressive": {
           "bytes": 316,
           "reductionPct": 0,
           "gzipBytes": 216,
           "brotliBytes": 177,
-          "ms": 0.179249
+          "ms": 0.173992
         },
         "maximum": {
           "bytes": 316,
           "reductionPct": 0,
           "gzipBytes": 216,
           "brotliBytes": 177,
-          "ms": 0.167426
+          "ms": 0.162279
         }
       },
       "svgo": {
@@ -3588,28 +3588,28 @@
           "reductionPct": 0,
           "gzipBytes": 212,
           "brotliBytes": 173,
-          "ms": 0.050889
+          "ms": 0.04723
         },
         "balanced": {
           "bytes": 312,
           "reductionPct": 0,
           "gzipBytes": 212,
           "brotliBytes": 173,
-          "ms": 0.051269
+          "ms": 0.049414
         },
         "aggressive": {
           "bytes": 312,
           "reductionPct": 0,
           "gzipBytes": 212,
           "brotliBytes": 173,
-          "ms": 0.179349
+          "ms": 0.17292
         },
         "maximum": {
           "bytes": 312,
           "reductionPct": 0,
           "gzipBytes": 212,
           "brotliBytes": 173,
-          "ms": 0.187896
+          "ms": 0.161227
         }
       },
       "svgo": {
@@ -3660,28 +3660,28 @@
           "reductionPct": 0,
           "gzipBytes": 213,
           "brotliBytes": 191,
-          "ms": 0.077832
+          "ms": 0.058712
         },
         "balanced": {
           "bytes": 301,
           "reductionPct": 0,
           "gzipBytes": 213,
           "brotliBytes": 191,
-          "ms": 0.143008
+          "ms": 0.066166
         },
         "aggressive": {
           "bytes": 301,
           "reductionPct": 0,
           "gzipBytes": 213,
           "brotliBytes": 191,
-          "ms": 0.237853
+          "ms": 0.194651
         },
         "maximum": {
           "bytes": 301,
           "reductionPct": 0,
           "gzipBytes": 213,
           "brotliBytes": 191,
-          "ms": 0.190721
+          "ms": 0.182598
         }
       },
       "svgo": {
@@ -3732,28 +3732,28 @@
           "reductionPct": 0,
           "gzipBytes": 216,
           "brotliBytes": 194,
-          "ms": 0.060017
+          "ms": 0.056087
         },
         "balanced": {
           "bytes": 301,
           "reductionPct": 0,
           "gzipBytes": 216,
           "brotliBytes": 194,
-          "ms": 0.069164
+          "ms": 0.065795
         },
         "aggressive": {
           "bytes": 301,
           "reductionPct": 0,
           "gzipBytes": 216,
           "brotliBytes": 194,
-          "ms": 0.224256
+          "ms": 0.197416
         },
         "maximum": {
           "bytes": 301,
           "reductionPct": 0,
           "gzipBytes": 216,
           "brotliBytes": 194,
-          "ms": 0.24132
+          "ms": 0.192626
         }
       },
       "svgo": {
@@ -3804,28 +3804,28 @@
           "reductionPct": 0,
           "gzipBytes": 215,
           "brotliBytes": 191,
-          "ms": 0.071078
+          "ms": 0.061377
         },
         "balanced": {
           "bytes": 301,
           "reductionPct": 0,
           "gzipBytes": 215,
           "brotliBytes": 191,
-          "ms": 0.068624
+          "ms": 0.068049
         },
         "aggressive": {
           "bytes": 301,
           "reductionPct": 0,
           "gzipBytes": 215,
           "brotliBytes": 191,
-          "ms": 0.197715
+          "ms": 0.20456
         },
         "maximum": {
           "bytes": 301,
           "reductionPct": 0,
           "gzipBytes": 215,
           "brotliBytes": 191,
-          "ms": 0.619807
+          "ms": 0.184993
         }
       },
       "svgo": {
@@ -3876,28 +3876,28 @@
           "reductionPct": 0,
           "gzipBytes": 217,
           "brotliBytes": 195,
-          "ms": 0.083122
+          "ms": 0.065865
         },
         "balanced": {
           "bytes": 301,
           "reductionPct": 0,
           "gzipBytes": 217,
           "brotliBytes": 195,
-          "ms": 0.079344
+          "ms": 0.073079
         },
         "aggressive": {
           "bytes": 301,
           "reductionPct": 0,
           "gzipBytes": 217,
           "brotliBytes": 195,
-          "ms": 0.207093
+          "ms": 0.232933
         },
         "maximum": {
           "bytes": 301,
           "reductionPct": 0,
           "gzipBytes": 217,
           "brotliBytes": 195,
-          "ms": 0.171614
+          "ms": 0.167168
         }
       },
       "svgo": {
@@ -3948,28 +3948,28 @@
           "reductionPct": 0,
           "gzipBytes": 215,
           "brotliBytes": 193,
-          "ms": 0.057542
+          "ms": 0.055817
         },
         "balanced": {
           "bytes": 302,
           "reductionPct": 0,
           "gzipBytes": 215,
           "brotliBytes": 193,
-          "ms": 0.068152
+          "ms": 0.066677
         },
         "aggressive": {
           "bytes": 302,
           "reductionPct": 0,
           "gzipBytes": 215,
           "brotliBytes": 193,
-          "ms": 0.181744
+          "ms": 0.172418
         },
         "maximum": {
           "bytes": 302,
           "reductionPct": 0,
           "gzipBytes": 215,
           "brotliBytes": 193,
-          "ms": 0.186313
+          "ms": 0.169924
         }
       },
       "svgo": {
@@ -4020,28 +4020,28 @@
           "reductionPct": 0,
           "gzipBytes": 217,
           "brotliBytes": 191,
-          "ms": 0.059877
+          "ms": 0.055686
         },
         "balanced": {
           "bytes": 304,
           "reductionPct": 0,
           "gzipBytes": 217,
           "brotliBytes": 191,
-          "ms": 0.069746
+          "ms": 0.063931
         },
         "aggressive": {
           "bytes": 304,
           "reductionPct": 0,
           "gzipBytes": 217,
           "brotliBytes": 191,
-          "ms": 0.195511
+          "ms": 0.191475
         },
         "maximum": {
           "bytes": 304,
           "reductionPct": 0,
           "gzipBytes": 217,
           "brotliBytes": 191,
-          "ms": 0.170452
+          "ms": 0.163672
         }
       },
       "svgo": {
@@ -4092,28 +4092,28 @@
           "reductionPct": 0,
           "gzipBytes": 176,
           "brotliBytes": 148,
-          "ms": 0.037422
+          "ms": 0.035357
         },
         "balanced": {
           "bytes": 217,
           "reductionPct": 0,
           "gzipBytes": 176,
           "brotliBytes": 148,
-          "ms": 0.029768
+          "ms": 0.029676
         },
         "aggressive": {
           "bytes": 169,
           "reductionPct": 22.119815668202765,
           "gzipBytes": 153,
           "brotliBytes": 138,
-          "ms": 0.445618
+          "ms": 0.401484
         },
         "maximum": {
           "bytes": 169,
           "reductionPct": 22.119815668202765,
           "gzipBytes": 153,
           "brotliBytes": 138,
-          "ms": 0.181293
+          "ms": 0.175083
         }
       },
       "svgo": {
@@ -4164,28 +4164,28 @@
           "reductionPct": 0,
           "gzipBytes": 190,
           "brotliBytes": 157,
-          "ms": 0.037913
+          "ms": 0.033133
         },
         "balanced": {
           "bytes": 244,
           "reductionPct": 0,
           "gzipBytes": 190,
           "brotliBytes": 157,
-          "ms": 0.032233
+          "ms": 0.03173
         },
         "aggressive": {
           "bytes": 242,
           "reductionPct": 0.819672131147541,
           "gzipBytes": 187,
           "brotliBytes": 156,
-          "ms": 0.166805
+          "ms": 0.16266
         },
         "maximum": {
           "bytes": 242,
           "reductionPct": 0.819672131147541,
           "gzipBytes": 187,
           "brotliBytes": 156,
-          "ms": 0.153278
+          "ms": 0.143533
         }
       },
       "svgo": {
@@ -4236,28 +4236,28 @@
           "reductionPct": 0,
           "gzipBytes": 178,
           "brotliBytes": 145,
-          "ms": 0.04646
+          "ms": 0.032271
         },
         "balanced": {
           "bytes": 219,
           "reductionPct": 0,
           "gzipBytes": 178,
           "brotliBytes": 145,
-          "ms": 0.054286
+          "ms": 0.032983
         },
         "aggressive": {
           "bytes": 217,
           "reductionPct": 0.91324200913242,
           "gzipBytes": 177,
           "brotliBytes": 145,
-          "ms": 0.35421
+          "ms": 0.160876
         },
         "maximum": {
           "bytes": 217,
           "reductionPct": 0.91324200913242,
           "gzipBytes": 177,
           "brotliBytes": 145,
-          "ms": 0.490464
+          "ms": 0.1368
         }
       },
       "svgo": {
@@ -4308,28 +4308,28 @@
           "reductionPct": 0,
           "gzipBytes": 193,
           "brotliBytes": 182,
-          "ms": 0.036762
+          "ms": 0.033403
         },
         "balanced": {
           "bytes": 243,
           "reductionPct": 0,
           "gzipBytes": 193,
           "brotliBytes": 182,
-          "ms": 0.032474
+          "ms": 0.030959
         },
         "aggressive": {
           "bytes": 195,
           "reductionPct": 19.753086419753085,
           "gzipBytes": 168,
           "brotliBytes": 141,
-          "ms": 0.187525
+          "ms": 0.187918
         },
         "maximum": {
           "bytes": 195,
           "reductionPct": 19.753086419753085,
           "gzipBytes": 168,
           "brotliBytes": 141,
-          "ms": 0.173968
+          "ms": 0.166708
         }
       },
       "svgo": {
@@ -4380,28 +4380,28 @@
           "reductionPct": 0,
           "gzipBytes": 173,
           "brotliBytes": 143,
-          "ms": 0.034918
+          "ms": 0.0317
         },
         "balanced": {
           "bytes": 218,
           "reductionPct": 0,
           "gzipBytes": 173,
           "brotliBytes": 143,
-          "ms": 0.029788
+          "ms": 0.029887
         },
         "aggressive": {
           "bytes": 216,
           "reductionPct": 0.9174311926605505,
           "gzipBytes": 172,
           "brotliBytes": 142,
-          "ms": 0.220279
+          "ms": 0.149895
         },
         "maximum": {
           "bytes": 216,
           "reductionPct": 0.9174311926605505,
           "gzipBytes": 172,
           "brotliBytes": 142,
-          "ms": 0.238054
+          "ms": 0.135368
         }
       },
       "svgo": {
@@ -4452,28 +4452,28 @@
           "reductionPct": 0,
           "gzipBytes": 196,
           "brotliBytes": 162,
-          "ms": 0.036642
+          "ms": 0.035848
         },
         "balanced": {
           "bytes": 245,
           "reductionPct": 0,
           "gzipBytes": 196,
           "brotliBytes": 162,
-          "ms": 0.052943
+          "ms": 0.030898
         },
         "aggressive": {
           "bytes": 243,
           "reductionPct": 0.8163265306122449,
           "gzipBytes": 196,
           "brotliBytes": 164,
-          "ms": 0.16439
+          "ms": 0.168491
         },
         "maximum": {
           "bytes": 243,
           "reductionPct": 0.8163265306122449,
           "gzipBytes": 196,
           "brotliBytes": 164,
-          "ms": 0.162576
+          "ms": 0.160125
         }
       },
       "svgo": {
@@ -4524,28 +4524,28 @@
           "reductionPct": 0,
           "gzipBytes": 177,
           "brotliBytes": 148,
-          "ms": 0.034157
+          "ms": 0.031801
         },
         "balanced": {
           "bytes": 217,
           "reductionPct": 0,
           "gzipBytes": 177,
           "brotliBytes": 148,
-          "ms": 0.029047
+          "ms": 0.028344
         },
         "aggressive": {
           "bytes": 169,
           "reductionPct": 22.119815668202765,
           "gzipBytes": 152,
           "brotliBytes": 134,
-          "ms": 0.175922
+          "ms": 0.165586
         },
         "maximum": {
           "bytes": 169,
           "reductionPct": 22.119815668202765,
           "gzipBytes": 152,
           "brotliBytes": 134,
-          "ms": 0.158148
+          "ms": 0.145707
         }
       },
       "svgo": {
@@ -4596,28 +4596,28 @@
           "reductionPct": 0,
           "gzipBytes": 189,
           "brotliBytes": 158,
-          "ms": 0.036511
+          "ms": 0.034436
         },
         "balanced": {
           "bytes": 244,
           "reductionPct": 0,
           "gzipBytes": 189,
           "brotliBytes": 158,
-          "ms": 0.032914
+          "ms": 0.030328
         },
         "aggressive": {
           "bytes": 242,
           "reductionPct": 0.819672131147541,
           "gzipBytes": 187,
           "brotliBytes": 156,
-          "ms": 0.167426
+          "ms": 0.151498
         },
         "maximum": {
           "bytes": 242,
           "reductionPct": 0.819672131147541,
           "gzipBytes": 187,
           "brotliBytes": 156,
-          "ms": 0.151104
+          "ms": 0.138824
         }
       },
       "svgo": {
@@ -4668,28 +4668,28 @@
           "reductionPct": 0,
           "gzipBytes": 178,
           "brotliBytes": 149,
-          "ms": 0.032704
+          "ms": 0.031871
         },
         "balanced": {
           "bytes": 219,
           "reductionPct": 0,
           "gzipBytes": 178,
           "brotliBytes": 149,
-          "ms": 0.029778
+          "ms": 0.028414
         },
         "aggressive": {
           "bytes": 217,
           "reductionPct": 0.91324200913242,
           "gzipBytes": 177,
           "brotliBytes": 147,
-          "ms": 0.160764
+          "ms": 0.154976
         },
         "maximum": {
           "bytes": 217,
           "reductionPct": 0.91324200913242,
           "gzipBytes": 177,
           "brotliBytes": 147,
-          "ms": 0.384859
+          "ms": 0.1414
         }
       },
       "svgo": {
@@ -4740,28 +4740,28 @@
           "reductionPct": 0,
           "gzipBytes": 182,
           "brotliBytes": 142,
-          "ms": 0.076819
+          "ms": 0.05742
         },
         "balanced": {
           "bytes": 230,
           "reductionPct": 0,
           "gzipBytes": 182,
           "brotliBytes": 142,
-          "ms": 0.040238
+          "ms": 0.039556
         },
         "aggressive": {
           "bytes": 230,
           "reductionPct": 0,
           "gzipBytes": 182,
           "brotliBytes": 142,
-          "ms": 0.146195
+          "ms": 0.138664
         },
         "maximum": {
           "bytes": 230,
           "reductionPct": 0,
           "gzipBytes": 182,
           "brotliBytes": 142,
-          "ms": 0.111688
+          "ms": 0.106102
         }
       },
       "svgo": {
@@ -4812,28 +4812,28 @@
           "reductionPct": 0,
           "gzipBytes": 182,
           "brotliBytes": 143,
-          "ms": 0.044647
+          "ms": 0.040577
         },
         "balanced": {
           "bytes": 230,
           "reductionPct": 0,
           "gzipBytes": 182,
           "brotliBytes": 143,
-          "ms": 0.037082
+          "ms": 0.037111
         },
         "aggressive": {
           "bytes": 230,
           "reductionPct": 0,
           "gzipBytes": 182,
           "brotliBytes": 143,
-          "ms": 0.117809
+          "ms": 0.113947
         },
         "maximum": {
           "bytes": 230,
           "reductionPct": 0,
           "gzipBytes": 182,
           "brotliBytes": 143,
-          "ms": 0.114423
+          "ms": 0.109027
         }
       },
       "svgo": {
@@ -4884,28 +4884,28 @@
           "reductionPct": 0,
           "gzipBytes": 182,
           "brotliBytes": 144,
-          "ms": 0.04073
+          "ms": 0.038112
         },
         "balanced": {
           "bytes": 230,
           "reductionPct": 0,
           "gzipBytes": 182,
           "brotliBytes": 144,
-          "ms": 0.036922
+          "ms": 0.036189
         },
         "aggressive": {
           "bytes": 230,
           "reductionPct": 0,
           "gzipBytes": 182,
           "brotliBytes": 144,
-          "ms": 0.111948
+          "ms": 0.108236
         },
         "maximum": {
           "bytes": 230,
           "reductionPct": 0,
           "gzipBytes": 182,
           "brotliBytes": 144,
-          "ms": 0.099123
+          "ms": 0.093789
         }
       },
       "svgo": {
@@ -4956,28 +4956,28 @@
           "reductionPct": 0,
           "gzipBytes": 182,
           "brotliBytes": 142,
-          "ms": 0.039657
+          "ms": 0.038874
         },
         "balanced": {
           "bytes": 230,
           "reductionPct": 0,
           "gzipBytes": 182,
           "brotliBytes": 142,
-          "ms": 0.037874
+          "ms": 0.035999
         },
         "aggressive": {
           "bytes": 230,
           "reductionPct": 0,
           "gzipBytes": 182,
           "brotliBytes": 142,
-          "ms": 0.110675
+          "ms": 0.51978
         },
         "maximum": {
           "bytes": 230,
           "reductionPct": 0,
           "gzipBytes": 182,
           "brotliBytes": 142,
-          "ms": 0.102069
+          "ms": 0.106523
         }
       },
       "svgo": {
@@ -5028,28 +5028,28 @@
           "reductionPct": 0,
           "gzipBytes": 181,
           "brotliBytes": 144,
-          "ms": 0.04102
+          "ms": 0.038343
         },
         "balanced": {
           "bytes": 230,
           "reductionPct": 0,
           "gzipBytes": 181,
           "brotliBytes": 144,
-          "ms": 0.038475
+          "ms": 0.036169
         },
         "aggressive": {
           "bytes": 230,
           "reductionPct": 0,
           "gzipBytes": 181,
           "brotliBytes": 144,
-          "ms": 0.111237
+          "ms": 0.107034
         },
         "maximum": {
           "bytes": 230,
           "reductionPct": 0,
           "gzipBytes": 181,
           "brotliBytes": 144,
-          "ms": 0.532086
+          "ms": 0.097235
         }
       },
       "svgo": {
@@ -5100,28 +5100,28 @@
           "reductionPct": 0,
           "gzipBytes": 183,
           "brotliBytes": 142,
-          "ms": 0.04097
+          "ms": 0.038573
         },
         "balanced": {
           "bytes": 230,
           "reductionPct": 0,
           "gzipBytes": 183,
           "brotliBytes": 142,
-          "ms": 0.037082
+          "ms": 0.036991
         },
         "aggressive": {
           "bytes": 230,
           "reductionPct": 0,
           "gzipBytes": 183,
           "brotliBytes": 142,
-          "ms": 0.113751
+          "ms": 0.106142
         },
         "maximum": {
           "bytes": 230,
           "reductionPct": 0,
           "gzipBytes": 183,
           "brotliBytes": 142,
-          "ms": 0.205561
+          "ms": 0.103958
         }
       },
       "svgo": {
@@ -5172,28 +5172,28 @@
           "reductionPct": 0,
           "gzipBytes": 169,
           "brotliBytes": 142,
-          "ms": 0.042573
+          "ms": 0.037992
         },
         "balanced": {
           "bytes": 207,
           "reductionPct": 0,
           "gzipBytes": 169,
           "brotliBytes": 142,
-          "ms": 0.032373
+          "ms": 0.033834
         },
         "aggressive": {
           "bytes": 207,
           "reductionPct": 0,
           "gzipBytes": 169,
           "brotliBytes": 142,
-          "ms": 0.096649
+          "ms": 0.095242
         },
         "maximum": {
           "bytes": 207,
           "reductionPct": 0,
           "gzipBytes": 169,
           "brotliBytes": 142,
-          "ms": 0.085466
+          "ms": 0.082807
         }
       },
       "svgo": {
@@ -5244,28 +5244,28 @@
           "reductionPct": 0,
           "gzipBytes": 174,
           "brotliBytes": 140,
-          "ms": 0.037163
+          "ms": 0.03669
         },
         "balanced": {
           "bytes": 211,
           "reductionPct": 0,
           "gzipBytes": 174,
           "brotliBytes": 140,
-          "ms": 0.032714
+          "ms": 0.033073
         },
         "aggressive": {
           "bytes": 211,
           "reductionPct": 0,
           "gzipBytes": 174,
           "brotliBytes": 140,
-          "ms": 0.0975
+          "ms": 0.094109
         },
         "maximum": {
           "bytes": 211,
           "reductionPct": 0,
           "gzipBytes": 174,
           "brotliBytes": 140,
-          "ms": 0.089484
+          "ms": 0.080734
         }
       },
       "svgo": {
@@ -5316,28 +5316,28 @@
           "reductionPct": 0,
           "gzipBytes": 172,
           "brotliBytes": 145,
-          "ms": 0.050588
+          "ms": 0.034937
         },
         "balanced": {
           "bytes": 210,
           "reductionPct": 0,
           "gzipBytes": 172,
           "brotliBytes": 145,
-          "ms": 0.054125
+          "ms": 0.032362
         },
         "aggressive": {
           "bytes": 210,
           "reductionPct": 0,
           "gzipBytes": 172,
           "brotliBytes": 145,
-          "ms": 0.14923
+          "ms": 0.095321
         },
         "maximum": {
           "bytes": 210,
           "reductionPct": 0,
           "gzipBytes": 172,
           "brotliBytes": 145,
-          "ms": 0.149942
+          "ms": 0.08407
         }
       },
       "svgo": {
@@ -5388,28 +5388,28 @@
           "reductionPct": 0,
           "gzipBytes": 174,
           "brotliBytes": 147,
-          "ms": 0.049777
+          "ms": 0.035898
         },
         "balanced": {
           "bytes": 211,
           "reductionPct": 0,
           "gzipBytes": 174,
           "brotliBytes": 147,
-          "ms": 0.035749
+          "ms": 0.033965
         },
         "aggressive": {
           "bytes": 211,
           "reductionPct": 0,
           "gzipBytes": 174,
           "brotliBytes": 147,
-          "ms": 0.117289
+          "ms": 0.093999
         },
         "maximum": {
           "bytes": 211,
           "reductionPct": 0,
           "gzipBytes": 174,
           "brotliBytes": 147,
-          "ms": 0.086588
+          "ms": 0.08385
         }
       },
       "svgo": {
@@ -5460,28 +5460,28 @@
           "reductionPct": 0,
           "gzipBytes": 172,
           "brotliBytes": 147,
-          "ms": 0.036832
+          "ms": 0.05251
         },
         "balanced": {
           "bytes": 210,
           "reductionPct": 0,
           "gzipBytes": 172,
           "brotliBytes": 147,
-          "ms": 0.033174
+          "ms": 0.055556
         },
         "aggressive": {
           "bytes": 210,
           "reductionPct": 0,
           "gzipBytes": 172,
           "brotliBytes": 147,
-          "ms": 0.097129
+          "ms": 0.156878
         },
         "maximum": {
           "bytes": 210,
           "reductionPct": 0,
           "gzipBytes": 172,
           "brotliBytes": 147,
-          "ms": 0.089063
+          "ms": 0.145788
         }
       },
       "svgo": {
@@ -5532,28 +5532,28 @@
           "reductionPct": 0,
           "gzipBytes": 176,
           "brotliBytes": 149,
-          "ms": 0.037473
+          "ms": 0.037211
         },
         "balanced": {
           "bytes": 213,
           "reductionPct": 0,
           "gzipBytes": 176,
           "brotliBytes": 149,
-          "ms": 0.033195
+          "ms": 0.034005
         },
         "aggressive": {
           "bytes": 213,
           "reductionPct": 0,
           "gzipBytes": 176,
           "brotliBytes": 149,
-          "ms": 0.09806
+          "ms": 0.097847
         },
         "maximum": {
           "bytes": 213,
           "reductionPct": 0,
           "gzipBytes": 176,
           "brotliBytes": 149,
-          "ms": 0.108531
+          "ms": 0.085633
         }
       },
       "svgo": {
