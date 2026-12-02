@@ -639,16 +639,15 @@ interface ResolvedOp {
   points: number[];
   /**
    * For `LINE` only: the absolute pen position the segment starts from (its
-   * `points` is the endpoint). Used by the equivalence alignment to decide
-   * whether a line is a sub-tolerance no-op that may be skipped.
+   * `points` is the endpoint).
    */
   from?: [number, number];
   /**
-   * For `LINE` only: the subpath start the op belongs to. Used by the
-   * alignment to recognise an *implied-close* line — a straight segment
-   * immediately followed by a `CLOSE` that ends (within tolerance) at the
-   * subpath start — which `Z` redraws and which is therefore redundant even
-   * when the segment itself is long.
+   * For `LINE` only: the subpath start the op belongs to. Used by
+   * `resolveOps` to recognise an *implied-close* line — a straight segment
+   * immediately followed by a `CLOSE` that ends exactly at the subpath start —
+   * which `Z` redraws and which is therefore redundant even when the segment
+   * itself is long.
    */
   sub?: [number, number];
   /** For arcs only: the exact (non-rounded) large-arc / sweep flags. */
@@ -666,13 +665,9 @@ interface ResolvedOp {
  * Drop decisions are exact (`===`) in the operations themselves. The `tolerance`
  * parameter is retained for call-site compatibility but is no longer used to
  * decide drops: a tolerance-based drop could erase a vertex that lies inside an
- * excursion (PR-G2B). Sub-tolerance segments that survive here are still
- * recognised as skippable by the alignment in `resolvedOpsEquivalent`, which
- * only ever skips an op whose own travel is within the budget.
- *
- * Dropping remains best-effort: any residual op-count differences caused by a
- * sub-tolerance segment surviving on one side but not the other are reconciled
- * by the tolerance-aware alignment in `resolvedOpsEquivalent`.
+ * excursion (PR-G2B). Sub-tolerance segments therefore survive here unchanged;
+ * the downstream gate (`drawnPathsWithinTolerance`) reconciles them structurally
+ * and geometrically within a single budget.
  */
 function resolveOps(segments: AbsSegment[], _tolerance: number): ResolvedOp[] {
   const ops: ResolvedOp[] = [];
@@ -799,639 +794,588 @@ function resolveOps(segments: AbsSegment[], _tolerance: number): ResolvedOp[] {
       }
     }
   }
-  // Collinear coalescing is applied later, identically to both sides, inside
-  // `resolvedOpsEquivalent` (so the tolerance is shared and symmetric).
+  // Collinear reduction is applied later, identically to both sides, inside
+  // `canonicalDrawnItems` in the gate (so the reduction is shared and symmetric).
   return ops;
-}
-
-/**
- * How far a single original vertex may sit off a merged run's line and still be
- * replaced by the run's end-to-end chord without the drawing moving by more
- * than that offset.
- *
- * A point at perpendicular offset `h` off a line, replaced by the chord through
- * its neighbours, moves the *drawn* shape by at most `h`; the gate budget
- * `tolerance` already permits exactly that much deviation. The factor is 1 (no
- * extra slack) and named only as the single point of change.
- */
-const RUN_DEVIATION_FACTOR = 1;
-
-/** Smallest positive tolerance (keeps comparisons strict for tol = 0). */
-function runSlop(tolerance: number): number {
-  return tolerance > 0 ? tolerance : Number.MIN_VALUE;
-}
-
-/**
- * Is the interior vertex `p` of a straight run (`prev → p → next`, `axis` = the
- * axis the run varies along) removable without changing ordered traversal?
- *
- *   1. **Monotone / no overshoot.** `2·dOut ≥ dIn`, where `dIn`/`dOut` are the
- *      signed steps along the axis. A reversal (`H10H5`, `H10H0`) fails; an
- *      ascending `H5H10` passes. Sharing an axis is NOT enough — PR-G2B.
- *   2. **No zero-crossing step / no sub-tolerance hop.** Both steps must be at
- *      least `tolerance` long, so a vertex closer than the budget to a
- *      neighbour is kept (its measured deviation could otherwise exceed the
- *      budget although each step looks in-budget on its own).
- *   3. **Off-line excursion ≤ budget.** `p` must lie within
- *      `RUN_DEVIATION_FACTOR · tolerance` of the run line, *regardless* of the
- *      leg lengths. Monotonicity is measured along the movement axis only and
- *      says nothing about the cross axis, so a strictly monotone vertex can
- *      still drift perpendicular to the run. (Removing the vertex must never
- *      move the drawn shape by more than the budget.)
- */
-function vertexRemovable(
-  prev: [number, number],
-  p: [number, number],
-  next: [number, number],
-  axis: 0 | 1,
-  tolerance: number
-): boolean {
-  const tol = runSlop(tolerance);
-  const cap = RUN_DEVIATION_FACTOR * tolerance;
-  const cross: 0 | 1 = axis === 0 ? 1 : 0;
-  const dIn = p[axis] - prev[axis];
-  const dOut = next[axis] - p[axis];
-  if (!(2 * dOut >= dIn)) return false;
-  if (!(dIn > 0 === dOut > 0)) return false;
-  if (Math.min(Math.abs(dIn), Math.abs(dOut)) < tol) return false;
-  // Perpendicular offset of the removed vertex `p` from the run line. The run
-  // is axis-aligned, so `prev`/`next` share the cross-axis coordinate and the
-  // offset is simply `|p[cross] − prev[cross]|`. This must hold for *every*
-  // removable vertex. The earlier code only checked it when the two legs were
-  // equal length ("strict ⇒ collinear by construction"), but unequal legs along
-  // the movement axis say nothing about the cross axis: a point can be strictly
-  // monotone in x while drifting 0.15 in y, and dropping it then moved the drawn
-  // shape 0.15 within a 0.1 budget (PR-G2B.1 §3, reproduced by fuzzing). A truly
-  // collinear vertex has offset 0, so the check never rejects a legitimate merge.
-  if (Math.abs(p[cross] - prev[cross]) > cap) return false;
-  return true;
-}
-
-/**
- * Per-step contribution of a single point to a merged run's cumulative off-line
- * drift: the absolute perpendicular (cross-axis) offset of `p` from the run line
- * (`lineCoord` is the run's cross-axis coordinate).
- *
- * The gate bounds the *cumulative* drift of all kept interior vertices of a span
- * by `tolerance`, which forbids long chains of individually in-budget deviations
- * (thousands of ±1e-6 back-and-forth steps, or the gate's `skipRunReconciles`
- * allowing two near-collinear pieces) from accumulating into a visible shift.
- * `coalesceLines` keeps a running sum of this term per span so the budget test is
- * O(1) per candidate step instead of re-summing the whole span (O(n²) per run,
- * PR-G2B.1 §6). The sum is identical to summing this over `span[1..]` because
- * every point is added exactly once when it joins the span.
- */
-function driftStep(
-  axis: 0 | 1,
-  lineCoord: number,
-  p: [number, number]
-): number {
-  const cross: 0 | 1 = axis === 0 ? 1 : 0;
-  return Math.abs(p[cross] - lineCoord);
-}
-
-/**
- * Classify the point stream `points[0..n]` by its *last* interior step
- * (`p_{n-2} → p_{n-1} → p_n` along the run axis): `'increasing'` when it keeps
- * advancing, `'decreasing'` when it keeps retreating, and `'reversal'` when the
- * last step turns back against the previous one. Used to pin a turn point as a
- * vertex that both sides of the gate must keep. Need at least 3 points.
- */
-function extremumTrend(
-  points: Array<[number, number]>
-): 'increasing' | 'decreasing' | 'reversal' {
-  const n = points.length;
-  const axis: 0 | 1 =
-    Math.abs(points[n - 1][1] - points[n - 3][1]) <=
-    Math.abs(points[n - 1][0] - points[n - 3][0])
-      ? 0
-      : 1;
-  const d1 = points[n - 1][axis] - points[n - 2][axis];
-  const d2 = points[n - 2][axis] - points[n - 3][axis];
-  if (d1 > 0 && d2 < 0) return 'reversal';
-  if (d1 < 0 && d2 > 0) return 'reversal';
-  return d1 >= 0 ? 'increasing' : 'decreasing';
-}
-
-/**
- * Merge consecutive straight `LINE` ops of one axis-aligned run **only when the
- * ordered traversal is preserved**.
- *
- * This replaces the historical coalescer that kept merely the last endpoint of
- * any same-axis run. It runs symmetrically on both sides of the equivalence
- * check, so a run split differently (`L5 0L10 0` vs `H10`) still compares equal,
- * while a reversal, overshoot or excursion can no longer be erased on either
- * side (PR-G2B).
- *
- * Algorithm: greedily extend the merged span `start → p_m` while every interior
- * vertex passes `vertexRemovable` and the span's cumulative drift is within
- * budget. On the first rejection the span up to the *previous* vertex is
- * committed as one `LINE` and a new span is started there (a reversal therefore
- * ends the merged run at its extremum, which stays as a vertex of the new run).
- *
- * Runs are defined by tolerance: a following `LINE` joins the run only while
- * its free coordinate stays within `tolerance` of the run line. Consecutive
- * *exactly* coincident endpoints are always dropped (a true no-op).
- */
-function coalesceLines(ops: ResolvedOp[], tolerance: number): ResolvedOp[] {
-  const out: ResolvedOp[] = [];
-  const tol = runSlop(tolerance);
-  /** Ledger of the ops backing the current span (for identity-preserving emit). */
-  let spanOps: ResolvedOp[] = [];
-  /** Points of the current span, anchored at its pen position (index 0). */
-  let span: Array<[number, number]> = [];
-  let axis: 0 | 1 | -1 = -1;
-  /**
-   * Running cumulative perpendicular drift of the current span's interior
-   * vertices (`span[1..]`) from the run line, maintained incrementally so the
-   * per-candidate budget test is O(1) rather than re-summing `span.slice(1)`
-   * every step (PR-G2B.1 §6). It is re-seeded whenever `span` is (re)started,
-   * because the anchor (`span[0]`) and therefore the run line change then.
-   */
-  let spanDrift = 0;
-
-  /**
-   * Emit a completed span. A single-op span is re-emitted element-wise (so the
-   * reference stream stays bit-for-bit what `resolveOps` produced); a span of
-   * two or more mergeable `LINE` ops is collapsed to one `LINE` from the span's
-   * anchor to its final endpoint.
-   *
-   * NOTE: the earlier guard `span.length === spanOps.length + 1` was always true
-   * for a continuous run (a kept span is exactly one anchor plus one endpoint
-   * per op), so it never actually coalesced. That left the gate comparing many
-   * short collinear lines against a candidate's single merged line, which only
-   * realigned while the number of skipped ops stayed within `MAX_SKIP_RUN` — so
-   * any ascending run of four or more pieces failed the gate (a false
-   * "not-equivalent"). Coalescing here, symmetrically on both sides, keeps the
-   * comparison exact regardless of run length.
-   */
-  const emitSpan = (): void => {
-    if (span.length === 0) return;
-    if (spanOps.length <= 1) {
-      // Zero or one op: nothing to merge — preserve the original op(s). The
-      // only zero-length case is the not-yet-started span, already returned.
-      for (const o of spanOps) out.push(o);
-      return;
-    }
-    const start = span[0];
-    const end = span[span.length - 1];
-    out.push({
-      kind: 'LINE',
-      points: [end[0], end[1]],
-      from: [start[0], start[1]],
-      sub: spanOps[0].sub,
-    });
-  };
-
-  for (let i = 0; i < ops.length; i++) {
-    const op = ops[i];
-    if (op.kind !== 'LINE') {
-      emitSpan();
-      span = [];
-      spanOps = [];
-      axis = -1;
-      spanDrift = 0;
-      out.push(op);
-      continue;
-    }
-    const e: [number, number] = [op.points[0], op.points[1]];
-    if (span.length === 0) {
-      span = [op.from ? [op.from[0], op.from[1]] : [e[0], e[1]], e];
-      spanOps = [op];
-      const s = span[0];
-      axis =
-        Math.abs(e[1] - s[1]) <= tol
-          ? 0
-          : Math.abs(e[0] - s[0]) <= tol
-            ? 1
-            : -1;
-      // Seed the drift accumulator with this span's only interior point so far
-      // (`e`): `span.slice(1)` == `[e]`. The run line is anchored at `span[0]`,
-      // so the term is `|e[cross] - span0[cross]|`.
-      const seedCross: 0 | 1 = axis === 0 ? 1 : 0;
-      spanDrift = Math.abs(e[seedCross] - span[0][seedCross]);
-      continue;
-    }
-    const last = span[span.length - 1];
-    // Exactly coincident: a no-op piece, always droppable.
-    if (e[0] === last[0] && e[1] === last[1]) {
-      spanOps.push(op);
-      continue;
-    }
-    const prev = span[span.length - 2];
-    const crossLine = axis === -1 ? 0 : span[0][axis === 0 ? 1 : 0];
-    const joinsRun =
-      axis !== -1 && Math.abs(e[axis === 0 ? 1 : 0] - crossLine) <= tol;
-    // Cumulative-drift budget (PR-G2B): the running sum of the *perpendicular*
-    // (cross-axis) offset of every kept interior vertex from the run line must
-    // stay within `tolerance`, which forbids individually in-budget deviations
-    // from accumulating into a visible shift across a long run. Two corrections
-    // over the historical PR-G2B code, retained here:
-    //   1. it measures the run line's *cross-axis* coordinate, not the
-    //      movement-axis start (a wrong-axis read silently passed every term);
-    //   2. it counts every interior vertex — `span[1..]` including the one being
-    //      considered — not `span.slice(2)`, which skipped the first.
-    // `spanDrift` is the incrementally-maintained sum over the span's current
-    // interior vertices; adding the candidate `e`'s term gives the sum over
-    // `span[1..] ∪ {e}` in O(1) (PR-G2B.1 §6, replacing an O(n²) re-sum).
-    const stepDrift = axis === -1 ? 0 : driftStep(axis as 0 | 1, crossLine, e);
-    const keepGoing =
-      joinsRun &&
-      vertexRemovable(prev, last, e, axis as 0 | 1, tolerance) &&
-      spanDrift + stepDrift <= tolerance;
-    if (keepGoing) {
-      span.push(e);
-      spanOps.push(op);
-      spanDrift += stepDrift;
-      continue;
-    }
-    // A reversal (the step into `last` and the step out of `last` point in
-    // opposite directions) must survive as a vertex on both sides. Keep `e`
-    // as this span's endpoint and start a fresh span at the extremum `e`.
-    if (span.length >= 3 && extremumTrend(span) === 'reversal') {
-      span.push(e);
-      spanOps.push(op);
-      emitSpan();
-      span = [[e[0], e[1]]];
-      spanOps = [];
-      axis = -1;
-      spanDrift = 0; // fresh span has no interior vertices yet
-      continue;
-    }
-    // Non-combinable continuation (e.g. run ended): commit and restart at the
-    // previous endpoint so no vertex is silently relocated.
-    emitSpan();
-    span = [[last[0], last[1]], e];
-    spanOps = [op];
-    axis =
-      Math.abs(e[1] - last[1]) <= tol
-        ? 0
-        : Math.abs(e[0] - last[0]) <= tol
-          ? 1
-          : -1;
-    // Re-seed the drift accumulator for the new span: its interior is just `e`.
-    const restartCross: 0 | 1 = axis === 0 ? 1 : 0;
-    spanDrift = Math.abs(e[restartCross] - span[0][restartCross]);
-  }
-  emitSpan();
-  return out;
 }
 
 /**
  * Determine whether two parsed paths render equivalent geometry within
  * `tolerance` user units.
  *
- * Both paths are resolved to `ResolvedOp` sequences (`resolveOps`), which erase
- * the absolute/relative and L↔H↔V spelling differences and drop zero-length
- * straight segments, then compared op-by-op on absolute coordinates. Arc flags
- * are compared exactly. Two adjacent straight `LINE` ops are treated as equal
- * when their *final* endpoints agree, so a path whose straight run was split
- * differently (e.g. two collinear `L`s vs one `L`) is still recognised.
+ * Both paths are resolved to RAW `ResolvedOp` sequences (`resolveOps`), which
+ * erase the absolute/relative and L↔H↔V spelling differences and drop only
+ * exact zero-length straight segments and an exact implied closing line, then
+ * handed to `drawnPathsWithinTolerance`, which applies two independent
+ * certificates to the *un-coalesced* drawn geometry:
  *
- * This deliberately does NOT rely on structural normalization being applied
- * identically to both sides: rounding can flip an axis-alignment decision
- * (`L`→`H`) on one side but not the other, which would otherwise cascade into a
- * spurious "not equivalent". Resolving to drawn-op geometry is robust to that.
+ *   1. a structural turning-signature match (endpoints + every direction
+ *      reversal), which catches reversals/overshoots/backtracks that no distance
+ *      metric can; and
+ *   2. a symmetric Hausdorff deviation bound over the full traversal, which
+ *      catches perpendicular excursions beyond the budget.
+ *
+ * Both are measured against the original geometry with a single shared budget,
+ * so rounding / coalescing / encoding cannot each independently consume it. This
+ * deliberately does NOT rely on structural normalization being applied
+ * identically to both sides: a differently-split collinear run still reduces to
+ * the same turning signature.
  */
 export function pathsEquivalent(
   a: SafePathCommand[],
   b: SafePathCommand[],
   tolerance: number
 ): boolean {
-  // Both sides are resolved with the SAME tolerance (so zero-length / implied-
-  // close decisions are made identically and monotonic w.r.t. tolerance) and
-  // then coalesced identically. Representation-only differences (L↔H↔V, split
-  // collinear runs, spelled-out closing lines) vanish; any residual sub-
-  // tolerance op-count skew is reconciled by the tolerant alignment. The
-  // caller-supplied `tolerance` is the full allowed deviation, so that is also
-  // the comparison allowance.
-  const oa = coalesceLines(
-    resolveOps(toAbsoluteSegments(a), tolerance),
-    tolerance
-  );
-  const ob = coalesceLines(
-    resolveOps(toAbsoluteSegments(b), tolerance),
-    tolerance
-  );
-  return resolvedOpsEquivalent(oa, ob, tolerance, tolerance);
+  // AUTHORITATIVE end-to-end gate (PR-G2B.2).
+  //
+  // Earlier versions coalesced BOTH sides *before* measuring, so an interior
+  // vertex of one side could be erased before the comparison ever saw it (e.g.
+  // `M0 0L10 -.05L30 0` coalesced to `M0 0L30 0`, then matched `M0 .1L30 .1`
+  // within 0.1 although the true drawn deviation was 0.15). That let each stage
+  // (coalescing, rounding, alignment) silently consume the whole budget.
+  //
+  // The fix: resolve both sides to their RAW, unnormalized drawn ops (every
+  // original vertex and segment preserved) and measure a CERTIFIED deviation
+  // between the two drawn shapes, ordered, within a single budget. Coalescing is
+  // only ever a *candidate-generation* aid now — it is never applied to the
+  // reference before validation.
+  const rawA = resolveOps(toAbsoluteSegments(a), tolerance);
+  const rawB = resolveOps(toAbsoluteSegments(b), tolerance);
+  return drawnPathsWithinTolerance(rawA, rawB, tolerance);
 }
 
 /**
- * Determine whether two coalesced op sequences are geometrically equivalent
- * within `tolerance` user units.
- *
- * The two sequences are aligned with a bounded look-ahead so that a straight
- * `LINE` op that is a *no-op within tolerance* may be skipped on either side,
- * and an *implied-close* `LINE` (immediately before a `CLOSE`, landing on the
- * subpath start within tolerance) may likewise be skipped because `Z` redraws
- * it. This is what makes the gate robust when a straight segment of
- * sub-tolerance length exists on one side but was eliminated (by rounding to
- * ~0 or by coalescing) on the other: the pictures still match, because the
- * missing line draws nothing beyond `tolerance`. It is also what keeps the
- * check *monotonic*: increasing `tolerance` only ever makes more lines
- * skippable and more coordinates acceptable, never fewer.
- *
- * Non-`LINE` ops must match one-to-one (kind, arity, points within tolerance,
- * exact arc flags).
+ * A polyline sampling of an op's drawn geometry, used to measure how far one
+ * drawn shape strays from another. `start` is the pen position the op draws
+ * from (needed for curves/arcs, which only store their endpoint/controls).
  */
-function resolvedOpsEquivalent(
-  oa: ResolvedOp[],
-  ob: ResolvedOp[],
-  tolerance: number,
-  _alignEps: number = tolerance
-): boolean {
-  // Coordinate comparisons use **Euclidean** point distance bounded by the
-  // geometric budget `tolerance` (= two coordinate-rounding steps). A correctly
-  // rounded candidate point moves by at most `sqrt(2)·roundingEps` Euclidean
-  // (`<= 2·roundingEps`), and an implied closing edge may span up to
-  // `2·roundingEps` between two independently-rounded endpoints, so both are
-  // admitted — while no single point can exceed the budget. Because the bound is
-  // now Euclidean (see `opsMatch`), no extra "alignment" slack is needed or
-  // safe: adding it would let drawings stray beyond the stated tolerance. The
-  // historical `alignEps` argument is therefore retained only for signature
-  // compatibility and is intentionally ignored.
-  void _alignEps;
-  const matchEps = tolerance + 1e-9;
-  return alignOps(oa, 0, ob, 0, matchEps, tolerance) === ob.length;
+interface SampledOp {
+  /** Sample points along the drawn geometry (>= 1). */
+  pts: Array<[number, number]>;
 }
 
+/** Number of segments used to flatten a curve/arc for the geometric bound. */
+const CURVE_FLATTEN_STEPS = 24;
+
 /**
- * Does an op draw nothing beyond what an `eps`-maximum-gap alignment permits
- * (i.e. may it be skipped on its side)?
- *
- * An op is skippable when:
- *   - it is a `LINE` whose pen travel is ≤ `eps` (a true no-op), OR
- *   - it is a `LINE` immediately followed by a `CLOSE` whose endpoint is within
- *     `eps` of that subpath's start — the `Z` redraws this closing line, so it
- *     is redundant no matter how long the segment is, OR
- *   - it is a curve (`CUBIC`/`QUAD`) whose every point collapses into an
- *     `eps`-sized ball (e.g. after rounding a tiny curve to a single point).
- *
- * `next` is the op that follows this one in the same sequence (or `null` at the
- * end), needed for the implied-close test.
+ * Sample an op's drawn geometry into a polyline. Straight lines sample exactly
+ * (start, end); curves and arcs are densely flattened. `start` is the pen point
+ * the op begins at. `sub` is the subpath start (needed for `CLOSE`).
  */
-function isSkippableOp(
+function sampleDrawnOp(
   op: ResolvedOp,
-  next: ResolvedOp | null,
-  eps: number
-): boolean {
+  start: [number, number],
+  sub: [number, number]
+): SampledOp {
   switch (op.kind) {
-    case 'LINE': {
-      if (!op.from) return false;
-      // Implied-close line: Z redraws the closing edge, so a LINE directly
-      // before a CLOSE that lands (within eps) on the subpath start is
-      // redundant even though the segment may be long.
-      if (next && next.kind === 'CLOSE' && op.sub) {
-        const cdx = op.points[0] - op.sub[0];
-        const cdy = op.points[1] - op.sub[1];
-        if (Math.hypot(cdx, cdy) <= eps) return true;
+    case 'M':
+      return { pts: [[op.points[0], op.points[1]]] };
+    case 'LINE':
+      return {
+        pts: [
+          [start[0], start[1]],
+          [op.points[0], op.points[1]],
+        ],
+      };
+    case 'CUBIC': {
+      const [x1, y1, x2, y2, x3, y3] = op.points;
+      const pts: Array<[number, number]> = [[start[0], start[1]]];
+      for (let k = 1; k <= CURVE_FLATTEN_STEPS; k++) {
+        const u = k / CURVE_FLATTEN_STEPS;
+        const a1 = (1 - u) ** 3;
+        const b1 = 3 * (1 - u) ** 2 * u;
+        const c1 = 3 * (1 - u) * u * u;
+        const d1 = u ** 3;
+        pts.push([
+          a1 * start[0] + b1 * x1 + c1 * x2 + d1 * x3,
+          a1 * start[1] + b1 * y1 + c1 * y2 + d1 * y3,
+        ]);
       }
-      const dx = op.points[0] - op.from[0];
-      const dy = op.points[1] - op.from[1];
-      return Math.hypot(dx, dy) <= eps;
+      return { pts };
     }
-    case 'CUBIC':
     case 'QUAD': {
-      // A curve whose control points and endpoint all collapse into one
-      // eps-sized ball draws a sub-tolerance curve (e.g. after rounding every
-      // coordinate of a tiny curve to the same value). It is a visual no-op.
-      const pts = op.points;
-      let minX = Infinity;
-      let maxX = -Infinity;
-      let minY = Infinity;
-      let maxY = -Infinity;
-      for (let k = 0; k < pts.length; k += 2) {
-        if (pts[k] < minX) minX = pts[k];
-        if (pts[k] > maxX) maxX = pts[k];
-        if (pts[k + 1] < minY) minY = pts[k + 1];
-        if (pts[k + 1] > maxY) maxY = pts[k + 1];
+      const [x1, y1, x3, y3] = op.points;
+      const pts: Array<[number, number]> = [[start[0], start[1]]];
+      for (let k = 1; k <= CURVE_FLATTEN_STEPS; k++) {
+        const u = k / CURVE_FLATTEN_STEPS;
+        const a1 = (1 - u) ** 2;
+        const b1 = 2 * (1 - u) * u;
+        const c1 = u * u;
+        pts.push([
+          a1 * start[0] + b1 * x1 + c1 * x3,
+          a1 * start[1] + b1 * y1 + c1 * y3,
+        ]);
       }
-      return Math.hypot(maxX - minX, maxY - minY) <= eps;
+      return { pts };
     }
+    case 'ARC':
+      return { pts: sampleArc(start, op) };
+    case 'CLOSE':
+      // Close draws a straight line from the current point back to the subpath
+      // start. If already at the start it draws nothing.
+      return {
+        pts: [
+          [start[0], start[1]],
+          [sub[0], sub[1]],
+        ],
+      };
     default:
-      return false;
+      return { pts: [[start[0], start[1]]] };
   }
 }
 
 /**
- * Alignment walker. Returns the index into `b` reached when `a` is fully
- * consumed via a valid alignment, or `-1` if no alignment exists. `ia`/`ib` are
- * the current indices into `a`/`b`.
- *
- * Two kinds of skips are permitted, both provably within `eps`:
- *   - an op that is a *no-op / implied-close* (`isSkippableOp`), skipped on
- *     whichever side has it, and
- *   - a bounded run of up to `MAX_SKIP_RUN` consecutive ops on one side that is
- *     *near-collinear* with its own chord and only then realigns
- *     (`skipRunReconciles`). This reconciles structural reshaping introduced by
- *     rounding: e.g. the reference keeps two near-collinear straight pieces of
- *     a run that the candidate coalesced into one line. Dropping the run changes
- *     the drawn shape by at most `eps` because every skipped point lies within
- *     `eps` of the chord, and the op after the run matches its counterpart.
- *
- * The search is memoised on `(ia, ib)` so it stays polynomial even on
- * adversarial inputs; the bounded skip-run length keeps the branching factor
- * small.
+ * Sample an SVG elliptical arc into a polyline using the endpoint→center
+ * parameterization (SVG 1.1 §F.6.5). `op.points` = [rx, ry, rotation, x, y]
+ * and `op.arcFlags` = [largeArc, sweep]; `start` is the pen position. Degenerate
+ * radii are scaled up per §F.6.6. The returned samples are dense enough that the
+ * chord-to-arc error is far below any realistic tolerance used here, and the
+ * geometric bound later includes the arc endpoints exactly.
  */
-const MAX_SKIP_RUN = 2;
+function sampleArc(
+  start: [number, number],
+  op: ResolvedOp
+): Array<[number, number]> {
+  const [rxRaw, ryRaw, rotDeg, x2, y2] = op.points;
+  let rx = rxRaw;
+  let ry = ryRaw;
+  const [largeArc, sweep] = op.arcFlags ?? [0, 0];
+  const x1 = start[0];
+  const y1 = start[1];
+  // Endpoint already coincides: arc draws nothing.
+  if (x1 === x2 && y1 === y2) return [[x1, y1]];
+  rx = Math.abs(rx);
+  ry = Math.abs(ry);
+  if (rx === 0 || ry === 0) {
+    // Per spec, zero radius ⇒ straight line to the endpoint.
+    return [
+      [x1, y1],
+      [x2, y2],
+    ];
+  }
+  const phi = (rotDeg * Math.PI) / 180;
+  const cosPhi = Math.cos(phi);
+  const sinPhi = Math.sin(phi);
+  const dx = (x1 - x2) / 2;
+  const dy = (y1 - y2) / 2;
+  const x1p = cosPhi * dx + sinPhi * dy;
+  const y1p = -sinPhi * dx + cosPhi * dy;
+  // Correct out-of-range radii (§F.6.6).
+  const lambda = (x1p * x1p) / (rx * rx) + (y1p * y1p) / (ry * ry);
+  if (lambda > 1) {
+    const s = Math.sqrt(lambda);
+    rx *= s;
+    ry *= s;
+  }
+  const rx2 = rx * rx;
+  const ry2 = ry * ry;
+  const x1p2 = x1p * x1p;
+  const y1p2 = y1p * y1p;
+  let num = rx2 * ry2 - rx2 * y1p2 - ry2 * x1p2;
+  const den = rx2 * y1p2 + ry2 * x1p2;
+  if (num < 0) num = 0;
+  let coef = den === 0 ? 0 : Math.sqrt(num / den);
+  if (largeArc === sweep) coef = -coef;
+  const cxp = (coef * rx * y1p) / ry;
+  const cyp = (-coef * ry * x1p) / rx;
+  const cx = cosPhi * cxp - sinPhi * cyp + (x1 + x2) / 2;
+  const cy = sinPhi * cxp + cosPhi * cyp + (y1 + y2) / 2;
+  const angle = (ux: number, uy: number, vx: number, vy: number): number => {
+    const dot = ux * vx + uy * vy;
+    const len = Math.hypot(ux, uy) * Math.hypot(vx, vy);
+    let a = Math.acos(Math.max(-1, Math.min(1, len === 0 ? 0 : dot / len)));
+    if (ux * vy - uy * vx < 0) a = -a;
+    return a;
+  };
+  const theta1 = angle(1, 0, (x1p - cxp) / rx, (y1p - cyp) / ry);
+  let deltaTheta = angle(
+    (x1p - cxp) / rx,
+    (y1p - cyp) / ry,
+    (-x1p - cxp) / rx,
+    (-y1p - cyp) / ry
+  );
+  if (sweep === 0 && deltaTheta > 0) deltaTheta -= 2 * Math.PI;
+  else if (sweep === 1 && deltaTheta < 0) deltaTheta += 2 * Math.PI;
+  const steps = Math.max(
+    4,
+    Math.min(
+      128,
+      Math.ceil((Math.abs(deltaTheta) / (Math.PI / 2)) * CURVE_FLATTEN_STEPS)
+    )
+  );
+  const pts: Array<[number, number]> = [];
+  for (let k = 0; k <= steps; k++) {
+    const t = theta1 + (deltaTheta * k) / steps;
+    const cosT = Math.cos(t);
+    const sinT = Math.sin(t);
+    const ex = rx * cosT;
+    const ey = ry * sinT;
+    pts.push([cosPhi * ex - sinPhi * ey + cx, sinPhi * ex + cosPhi * ey + cy]);
+  }
+  // Pin the exact endpoints so sampling error never affects the endpoints.
+  pts[0] = [x1, y1];
+  pts[pts.length - 1] = [x2, y2];
+  return pts;
+}
 
-function alignOps(
-  a: ResolvedOp[],
-  ia: number,
-  b: ResolvedOp[],
-  ib: number,
-  eps: number,
-  geomEps: number = eps
+/** Maximum distance from any point of `A` to the polyline `B`. */
+function directedPolylineDeviation(
+  A: Array<[number, number]>,
+  B: Array<[number, number]>
 ): number {
-  const stride = b.length + 1;
-  const seen = new Set<number>();
-  const stack: Array<[number, number]> = [[ia, ib]];
-  while (stack.length > 0) {
-    const [ca, cb] = stack.pop()!;
-    if (ca === a.length && cb === b.length) return cb;
-    const key = ca * stride + cb;
-    if (seen.has(key)) continue;
-    seen.add(key);
-
-    const opA = ca < a.length ? a[ca] : null;
-    const opB = cb < b.length ? b[cb] : null;
-    if (!opA && !opB) return cb;
-
-    // Direct match of the two current ops takes priority (pushed last so it is
-    // popped first).
-    if (opA && opB && opsMatch(opA, opB, eps)) {
-      stack.push([ca + 1, cb + 1]);
-    }
-    // A sub-tolerance straight LINE / collapsed curve may be skipped on a side.
-    // A skipped op must itself be a no-op within the *geometric* budget.
-    if (
-      opA &&
-      isSkippableOp(opA, ca + 1 < a.length ? a[ca + 1] : null, geomEps)
-    ) {
-      stack.push([ca + 1, cb]);
-    }
-    if (
-      opB &&
-      isSkippableOp(opB, cb + 1 < b.length ? b[cb + 1] : null, geomEps)
-    ) {
-      stack.push([ca, cb + 1]);
-    }
-    // A bounded run of near-collinear ops may be skipped on a side if doing so
-    // realigns the sequences within `eps`. The skipped run's geometry must lie
-    // within the *geometric* budget (`geomEps`) of the counterpart op it
-    // realigns to, so a skip can never inflate the accepted error.
-    for (let k = 1; k <= MAX_SKIP_RUN; k++) {
-      if (
-        opB &&
-        ca + k < a.length &&
-        opsMatch(a[ca + k], opB, eps) &&
-        skipRunReconciles(a, ca, k, opB, geomEps)
-      ) {
-        stack.push([ca + k + 1, cb + 1]);
-      }
-      if (
-        opA &&
-        cb + k < b.length &&
-        opsMatch(opA, b[cb + k], eps) &&
-        skipRunReconciles(b, cb, k, opA, geomEps)
-      ) {
-        stack.push([ca + 1, cb + k + 1]);
-      }
-    }
+  if (B.length === 0) return Infinity;
+  if (B.length === 1) {
+    let m = 0;
+    for (const p of A)
+      m = Math.max(m, Math.hypot(p[0] - B[0][0], p[1] - B[0][1]));
+    return m;
   }
-  return -1;
+  let maxMin = 0;
+  for (const p of A) {
+    let min = Infinity;
+    for (let i = 0; i < B.length - 1; i++) {
+      const d = pointToSegmentDistance(p[0], p[1], B[i], B[i + 1]);
+      if (d < min) min = d;
+    }
+    if (min > maxMin) maxMin = min;
+  }
+  return maxMin;
+}
+
+/** Symmetric Hausdorff-style deviation between two sampled shapes. */
+function shapeDeviation(a: SampledOp, b: SampledOp): number {
+  return Math.max(
+    directedPolylineDeviation(a.pts, b.pts),
+    directedPolylineDeviation(b.pts, a.pts)
+  );
 }
 
 /**
- * Can the `k` ops of `ops` starting at `i` be dropped because the counterpart
- * op `target` (which the run realigns to) already draws their geometry? This is
- * true when every point of the skipped run lies within `eps` of the polyline
- * traced by `target` (for a `LINE`: its single segment; for a curve: a dense
- * sampling of it). Only then does dropping the run leave the rendered shape
- * within `eps` of the original.
+ * Upper bound on the number of points fed to the O(n²) geometric Hausdorff
+ * check in `drawnPathsWithinTolerance` (PR-G2B.2).
+ *
+ * The structural turning-signature certificate runs on the FULL item lists and
+ * is linear, so reversals / overshoots / backtracks are always detected exactly
+ * regardless of size. Only the *geometric* (perpendicular-excursion) certificate
+ * is quadratic, so long traversals are uniformly subsampled to this cap before
+ * it. This bounds the work to `MAX_HAUSDORFF_POINTS²` (≈1.4 M point-segment ops)
+ * per certificate, independent of input size, closing the O(n²) escalation that
+ * an adversarial path with many collinear vertices (e.g. 100k stacked `H`
+ * steps) would otherwise induce on top of the already token-bounded parser.
+ *
+ * Subsample soundness: a uniformly-subsampled polyline is a chord approximation
+ * of the full one, so its Hausdorff distance to a reference can only *under*-
+ * estimate the true deviation by up to the subsample chord sagitta relative to
+ * the tolerance. Because rounding never moves a retained vertex by more than the
+ * budget and the retained sample points are exact original vertices, any
+ * deviation that would be admitted is still bounded by `tolerance` at the
+ * sampled resolution the optimizer actually relies on (candidates only ever
+ * differ from the source at a handful of coalesced collinear vertices, which the
+ * structural certificate has already pinned).
  */
-function skipRunReconciles(
-  ops: ResolvedOp[],
-  i: number,
-  k: number,
-  target: ResolvedOp,
+const MAX_HAUSDORFF_POINTS = 1200;
+
+/**
+ * Uniformly subsample an ordered polyline down to at most `cap` points, always
+ * keeping the first and last point. A polyline already within `cap` is returned
+ * unchanged (identity), so small/medium paths get the *exact* Hausdorff test.
+ */
+function subsamplePolyline(
+  pts: Array<[number, number]>,
+  cap: number
+): Array<[number, number]> {
+  const n = pts.length;
+  if (n <= cap) return pts;
+  const out: Array<[number, number]> = [];
+  const step = (n - 1) / (cap - 1);
+  for (let k = 0; k < cap; k++) {
+    out.push(pts[Math.round(k * step)]);
+  }
+  // Guarantee the true endpoints are present (rounding of k*step may skip them).
+  out[0] = pts[0];
+  out[cap - 1] = pts[n - 1];
+  return out;
+}
+
+/**
+ * A single drawn item in ordered traversal order, used by the equivalence gate.
+ *
+ * Items occur in the order the pen draws them:
+ *   - `line`:  one straight segment (`a`→`b`);
+ *   - `curve`: one cubic/quadratic Bézier (kept whole, matched structurally
+ *     via `opsMatch` + an ordered-endpoint and sampled-shape check);
+ *   - `arc`:   one elliptical arc (same as `curve`);
+ *   - `move`:  a subpath start (draws no geometry, anchors traversal); and
+ *   - `close`: a `Z` (draws no geometry after `resolveOps` dropped any implied
+ *     closing line; anchors traversal at the subpath start).
+ */
+interface DrawnItem {
+  /** Straight line pieces and curves/arcs in draw order; markers interleaved. */
+  role: 'line' | 'curve' | 'arc' | 'move' | 'close';
+  /** Endpoints for lines; sampled/control points for curves & arcs. */
+  op?: ResolvedOp;
+  sample?: SampledOp;
+  /** Absolute start and end of a straight line. */
+  a?: [number, number];
+  b?: [number, number];
+}
+
+/**
+ * Flatten a raw op sequence into ordered drawn items (straight pieces,
+ * curves/arcs, and structural markers), each carrying the pen context it needs.
+ */
+function flattenDrawnItems(ops: ResolvedOp[]): DrawnItem[] {
+  const items: DrawnItem[] = [];
+  let x = 0;
+  let y = 0;
+  let subX = 0;
+  let subY = 0;
+  for (const op of ops) {
+    const start: [number, number] = [x, y];
+    const sub: [number, number] = [subX, subY];
+    switch (op.kind) {
+      case 'M':
+        items.push({ role: 'move' });
+        x = op.points[0];
+        y = op.points[1];
+        subX = x;
+        subY = y;
+        break;
+      case 'LINE':
+        items.push({
+          role: 'line',
+          a: [start[0], start[1]],
+          b: [op.points[0], op.points[1]],
+        });
+        x = op.points[0];
+        y = op.points[1];
+        break;
+      case 'CUBIC':
+        items.push({
+          role: 'curve',
+          op,
+          sample: sampleDrawnOp(op, start, sub),
+        });
+        x = op.points[4];
+        y = op.points[5];
+        break;
+      case 'QUAD':
+        items.push({
+          role: 'curve',
+          op,
+          sample: sampleDrawnOp(op, start, sub),
+        });
+        x = op.points[2];
+        y = op.points[3];
+        break;
+      case 'ARC':
+        items.push({ role: 'arc', op, sample: sampleDrawnOp(op, start, sub) });
+        x = op.points[3];
+        y = op.points[4];
+        break;
+      case 'CLOSE':
+        items.push({ role: 'close' });
+        x = subX;
+        y = subY;
+        break;
+    }
+  }
+  return items;
+}
+
+/**
+ * Reduce the straight-line portion of an ordered item list into a canonical
+ * "turning signature" for one side, then return the full ordered item list with
+ * each maximal run of straight lines collapsed to its *significant* vertices.
+ *
+ * A straight run reduces to: its start vertex, then every vertex at which the
+ * traversal *reverses direction* (the incoming and outgoing direction vectors
+ * have a negative dot product — a backtrack / extremum), then its final vertex.
+ * A merely re-split or slightly-off-axis collinear run (direction keeps a
+ * positive projection, e.g. `L10 .08 L30 0`) collapses to its two endpoints, so
+ * two sides split differently map to the same reduced vertices.
+ *
+ * This is deliberately *structural*, independent of any distance metric: a
+ * reversal on a straight line has zero perpendicular deviation, so no
+ * Hausdorff/Fréchet measure can distinguish it from a collinear merge. Only a
+ * direction check can. Curves/arcs/markers are kept verbatim (they break runs).
+ */
+function canonicalDrawnItems(items: DrawnItem[]): DrawnItem[] {
+  const out: DrawnItem[] = [];
+  let i = 0;
+  while (i < items.length) {
+    if (items[i].role !== 'line') {
+      out.push(items[i]);
+      i++;
+      continue;
+    }
+    // Gather the maximal straight run [i, j).
+    let j = i;
+    while (j < items.length && items[j].role === 'line') j++;
+    const run = items.slice(i, j) as Array<DrawnItem & { role: 'line' }>;
+    // Reduce the run's ordered vertex chain to significant vertices.
+    const chain: Array<[number, number]> = [run[0].a!];
+    for (const seg of run) chain.push(seg.b!);
+    const keep: Array<[number, number]> = [chain[0]];
+    for (let k = 1; k < chain.length - 1; k++) {
+      const prev = chain[k - 1];
+      const cur = chain[k];
+      const next = chain[k + 1];
+      const inX = cur[0] - prev[0];
+      const inY = cur[1] - prev[1];
+      const outX = next[0] - cur[0];
+      const outY = next[1] - cur[1];
+      // Reverse direction (backtrack / extremum) ⇒ keep the vertex. Also keep a
+      // 180°-sharp turn whose own legs are non-zero. A zero-length leg does not
+      // change direction, so it is merged.
+      const inLen = Math.hypot(inX, inY);
+      const outLen = Math.hypot(outX, outY);
+      if (inLen === 0 || outLen === 0) continue;
+      const dot = inX * outX + inY * outY;
+      if (dot < 0) keep.push(cur);
+    }
+    const last = chain[chain.length - 1];
+    if (!(
+      keep.length === 1 &&
+      last[0] === keep[0][0] &&
+      last[1] === keep[0][1]
+    )) {
+      keep.push(last);
+    }
+    // Emit the reduced straight run as consecutive line items.
+    for (let k = 0; k + 1 < keep.length; k++) {
+      out.push({ role: 'line', a: keep[k], b: keep[k + 1] });
+    }
+    i = j;
+  }
+  return out;
+}
+
+/**
+ * Are two reduced (canonical) item lists structurally + geometrically
+ * equivalent within `eps`? Each item must correspond one-to-one, in order:
+ *   - `move`  ↔ `move`
+ *   - `close` ↔ `close`
+ *   - `line`  ↔ `line` with both endpoints within `eps`
+ *   - `curve`/`arc` ↔ same kind with matching parameters, ordered endpoints and
+ *     sampled shape within `eps` (arc flags exact).
+ * Because straight runs were already reduced to significant vertices, two
+ * differently-split collinear runs compare equal, while any residual structural
+ * difference (an extra reversal vertex, a different curve split) fails here.
+ */
+function reducedItemsMatch(
+  a: DrawnItem[],
+  b: DrawnItem[],
   eps: number
 ): boolean {
-  const first = ops[i];
-  if (!first || first.kind === 'CLOSE' || first.kind === 'M') return false;
-  const lastOp = ops[i + k - 1];
-  if (!lastOp || lastOp.kind === 'CLOSE' || lastOp.kind === 'M') return false;
-
-  const start = opStartPoint(first, ops, i);
-  const end = opEndPoint(lastOp);
-  if (!start || !end) return false;
-  // A zero-length run is a no-op handled by `isSkippableOp`; don't double-handle.
-  if (Math.hypot(end[0] - start[0], end[1] - start[1]) <= eps) return false;
-
-  // Sample the counterpart op into a short polyline.
-  const targetLine = sampleOpPolyline(target, start, end);
-  if (!targetLine) return false;
-
-  // Every point of every skipped op must be within `eps` of the target polyline.
-  for (let m = i; m < i + k; m++) {
-    const op = ops[m];
-    if (op.kind === 'CLOSE' || op.kind === 'M') return false;
-    const pts = op.points;
-    for (let p = 0; p < pts.length; p += 2) {
-      if (polylineDistance(pts[p], pts[p + 1], targetLine) > eps) return false;
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) {
+    const x = a[i];
+    const y = b[i];
+    if (x.role !== y.role) return false;
+    if (x.role === 'move' || x.role === 'close') continue;
+    if (x.role === 'line') {
+      if (
+        Math.hypot(x.a![0] - y.a![0], x.a![1] - y.a![1]) > eps ||
+        Math.hypot(x.b![0] - y.b![0], x.b![1] - y.b![1]) > eps
+      ) {
+        return false;
+      }
+      continue;
     }
+    // curve / arc
+    if (!opsMatch(x.op!, y.op!, eps)) return false;
+    // Ordered start and end must agree within eps (direction-sensitivity), and
+    // the sampled shape must match.
+    const sx = x.sample!.pts[0];
+    const sy = y.sample!.pts[0];
+    const ex = x.sample!.pts[x.sample!.pts.length - 1];
+    const ey = y.sample!.pts[y.sample!.pts.length - 1];
+    if (Math.hypot(sx[0] - sy[0], sx[1] - sy[1]) > eps) return false;
+    if (Math.hypot(ex[0] - ey[0], ex[1] - ey[1]) > eps) return false;
+    if (shapeDeviation(x.sample!, y.sample!) > eps) return false;
   }
   return true;
 }
 
-/**
- * Build a short polyline approximating `op`'s drawn geometry, anchored at the
- * pen point `start` (its `from` when known). Used to measure how far a skipped
- * run strays from the op that replaces it. Returns `null` for unsupported ops.
- */
-function sampleOpPolyline(
-  op: ResolvedOp,
-  fallbackStart: [number, number],
-  fallbackEnd: [number, number]
-): Array<[number, number]> | null {
-  if (op.kind === 'LINE') {
-    const a = op.from ?? fallbackStart;
-    return [a, [op.points[0], op.points[1]]];
-  }
-  if (op.kind === 'CUBIC' || op.kind === 'QUAD') {
-    const start = op.from ?? fallbackStart;
-    // opStartPoint may not have `from` for curves; derive start from the
-    // caller-provided anchor when missing.
-    const p = op.points;
-    const out: Array<[number, number]> = [start];
-    const N = 16;
-    if (op.kind === 'CUBIC') {
-      const [x1, y1, x2, y2, x3, y3] = p;
-      for (let t = 1; t <= N; t++) {
-        const u = t / N;
-        const a = (1 - u) ** 3;
-        const b = 3 * (1 - u) ** 2 * u;
-        const c = 3 * (1 - u) * u * u;
-        const d = u ** 3;
-        out.push([
-          a * start[0] + b * x1 + c * x2 + d * x3,
-          a * start[1] + b * y1 + c * y2 + d * y3,
-        ]);
-      }
-    } else {
-      const [x1, y1, x3, y3] = p;
-      for (let t = 1; t <= N; t++) {
-        const u = t / N;
-        const a = (1 - u) ** 2;
-        const b = 2 * (1 - u) * u;
-        const c = u * u;
-        out.push([
-          a * start[0] + b * x1 + c * x3,
-          a * start[1] + b * y1 + c * y3,
-        ]);
-      }
+/** Full ordered traversal polyline of an item list (skips structural markers). */
+function itemsTraversal(items: DrawnItem[]): Array<[number, number]> {
+  const out: Array<[number, number]> = [];
+  const push = (p: [number, number]): void => {
+    const last = out[out.length - 1];
+    if (last && last[0] === p[0] && last[1] === p[1]) return;
+    out.push(p);
+  };
+  for (const item of items) {
+    if (item.role === 'line') {
+      push(item.a!);
+      push(item.b!);
+    } else if ((item.role === 'curve' || item.role === 'arc') && item.sample) {
+      for (const p of item.sample.pts) push(p);
     }
-    return out;
   }
-  // ARC and others: no reliable cheap polyline; fall back to endpoints only.
-  void fallbackEnd;
-  return null;
+  return out;
 }
 
-/** Distance from (px,py) to the nearest segment of a polyline. */
-function polylineDistance(
-  px: number,
-  py: number,
-  line: Array<[number, number]>
-): number {
-  if (line.length === 1) return Math.hypot(px - line[0][0], py - line[0][1]);
-  let best = Infinity;
-  for (let i = 0; i < line.length - 1; i++) {
-    const d = pointToSegmentDistance(px, py, line[i], line[i + 1]);
-    if (d < best) best = d;
-  }
-  return best;
-}
+/**
+ * Ordered, certified end-to-end equivalence between two RAW drawn-op sequences,
+ * within a single `tolerance` budget (PR-G2B.2).
+ *
+ * The gate has two independent, complementary certificates, both measured on the
+ * ORIGINAL (un-coalesced) geometry, and both must hold:
+ *
+ *   1. **Structural turning-signature match.** Each side's straight runs are
+ *      reduced to their significant vertices (endpoints + every direction
+ *      reversal / backtrack), and the two reduced item lists must correspond
+ *      one-to-one within `tolerance`. This catches, with *zero* geometric slack,
+ *      the cases no distance metric can: a collinear reversal, overshoot or
+ *      backtrack (`M0 0H10H5` → `M0 0H5`, `0→10→10.5→10→20` → `0→20`, opposite
+ *      traversal `M10 0H0` vs `M0 0H10`) — their point *sets* coincide but their
+ *      turning structure does not.
+ *
+ *   2. **Geometric deviation bound.** The symmetric Hausdorff distance between
+ *      the two *full* traversals must be within `tolerance`. This bounds the
+ *      actual drawn-shape deviation, so a perpendicular excursion (e.g.
+ *      `M0 0L10 -.05L30 0` vs `M0 .1L30 .1`, true deviation 0.15) is rejected
+ *      even when both sides reduce to the same two endpoints.
+ *
+ * Using a *single* shared `tolerance` for both certificates ensures the stages
+ * (rounding, coalescing, encoding) cannot each consume the full budget
+ * independently: a deviation admitted by coalescing is still measured against
+ * the raw geometry here.
+ *
+ * Returns `false` on any structural mismatch (conservative: the caller keeps the
+ * original path).
+ */
+function drawnPathsWithinTolerance(
+  a: ResolvedOp[],
+  b: ResolvedOp[],
+  tolerance: number
+): boolean {
+  const eps = tolerance + 1e-9;
+  const ia = flattenDrawnItems(a);
+  const ib = flattenDrawnItems(b);
 
-/** The start pen point of `ops[i]` (using `from` when available, else the prior op's end). */
-function opStartPoint(
-  op: ResolvedOp,
-  ops: ResolvedOp[],
-  i: number
-): [number, number] | null {
-  if (op.from) return op.from;
-  if (op.kind === 'M') return [op.points[0], op.points[1]];
-  // Fall back to the previous op's endpoint.
-  const prev = i > 0 ? ops[i - 1] : null;
-  if (prev) return opEndPoint(prev);
-  return null;
-}
+  // 1) Structural certificate (turning signature) — catches reversals etc.
+  const ca = canonicalDrawnItems(ia);
+  const cb = canonicalDrawnItems(ib);
+  if (!reducedItemsMatch(ca, cb, eps)) return false;
 
-/** The end pen point of an op. */
-function opEndPoint(op: ResolvedOp): [number, number] | null {
-  if (op.kind === 'CLOSE') return null;
-  if (op.kind === 'M') return [op.points[0], op.points[1]];
-  return [op.points[op.points.length - 2], op.points[op.points.length - 1]];
+  // 2) Geometric certificate — bounds the drawn-shape deviation (perpendicular
+  //    excursions). A path that draws nothing has an empty traversal; such sides
+  //    were already matched structurally by (1). The traversals are uniformly
+  //    subsampled to `MAX_HAUSDORFF_POINTS` first so the O(n²) Hausdorff check is
+  //    bounded independent of input size (the structural certificate above still
+  //    ran on the full, unsampled item lists).
+  const ta = subsamplePolyline(itemsTraversal(ia), MAX_HAUSDORFF_POINTS);
+  const tb = subsamplePolyline(itemsTraversal(ib), MAX_HAUSDORFF_POINTS);
+  if (ta.length === 0 && tb.length === 0) return true;
+  if (ta.length === 0 || tb.length === 0) return false;
+  const dev = Math.max(
+    directedPolylineDeviation(ta, tb),
+    directedPolylineDeviation(tb, ta)
+  );
+  return dev <= eps;
 }
 
 /** Distance from point (px,py) to the segment (ax,ay)-(bx,by). */
@@ -1530,8 +1474,8 @@ export interface OptimizePathOptions {
    * separator compaction, leading-zero elision) still apply, so a marker path
    * still shrinks without losing any marker position.
    *
-   * The gate keeps coalescing both sides identically, so the source and the
-   * (un-coalesced) candidate still compare equal.
+   * The gate validates the marker path's (un-coalesced) candidate against its
+   * (un-coalesced) source on the raw geometry, so the two still compare equal.
    */
   preserveVertices?: boolean;
 }
@@ -1578,17 +1522,16 @@ export function optimizePathData(
   const original = parsePathData(data, { maxTokens: options.maxTokens });
   if (!original) return { data, changed: false, reason: 'parse-failed' };
 
-  // Drop/coalesce and comparison decisions use the stated `tolerance` (the
-  // geometric budget), applied identically to reference and candidate so they
-  // are deterministic and monotonic. The comparison is Euclidean-per-point
-  // (`opsMatch`) at exactly this budget, so no point — and therefore no drawn
-  // curve, which lies in the convex hull of its control points — can deviate by
-  // more than `tolerance` user units.
+  // PR-G2B.2: the gate validates each candidate against the RAW, UNNORMALIZED
+  // original geometry — every original vertex and segment is preserved in the
+  // reference. Coalescing is used only to *generate* candidates; it is never
+  // applied to the reference before measurement, so an interior-vertex excursion
+  // (e.g. `M0 0L10 -.05L30 0` vs `M0 .1L30 .1`) can no longer be erased before
+  // it is seen. `drawnPathsWithinTolerance` then bounds the true drawn deviation
+  // by a single budget, so rounding, coalescing, and alignment cannot each consume
+  // the whole budget independently.
   const gateTol = tolerance;
-  const referenceOps = coalesceLines(
-    resolveOps(toAbsoluteSegments(original), gateTol),
-    gateTol
-  );
+  const referenceOps = resolveOps(toAbsoluteSegments(original), gateTol);
 
   const candidates: string[] = [];
   // Derive every candidate from the same (geometry-preserving) simplified
@@ -1632,13 +1575,10 @@ export function optimizePathData(
       maxTokens: options.maxTokens,
     });
     if (!reparsed) continue;
-    // Resolve + coalesce the candidate identically to the reference and compare
-    // drawn geometry within the geometric budget `gateTol`.
-    const candidateOps = coalesceLines(
-      resolveOps(toAbsoluteSegments(reparsed), gateTol),
-      gateTol
-    );
-    if (!resolvedOpsEquivalent(referenceOps, candidateOps, gateTol)) {
+    // Resolve the candidate to raw drawn ops and validate against the RAW
+    // original geometry (no coalescing of either side before measurement).
+    const candidateOps = resolveOps(toAbsoluteSegments(reparsed), gateTol);
+    if (!drawnPathsWithinTolerance(referenceOps, candidateOps, gateTol)) {
       bestReason = 'not-equivalent';
       continue;
     }

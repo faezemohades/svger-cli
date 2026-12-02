@@ -35,10 +35,7 @@ const argVal = (flag, fallback) => {
   const i = argv.indexOf(flag);
   return i >= 0 ? argv[i + 1] : fallback;
 };
-const corpusDir = path.resolve(
-  repoRoot,
-  argVal('--corpus', 'assets/svges')
-);
+const corpusDir = path.resolve(repoRoot, argVal('--corpus', 'assets/svges'));
 const limit = Number(argVal('--limit', '0')) || 0;
 const jsonPath = argVal('--json', '');
 // SVGO 4.x exposes its Node ESM entry at `lib/svgo-node.js`.
@@ -49,6 +46,21 @@ const svgoModulePath =
     '/tmp/svger-bench-env/node_modules/svgo/lib/svgo-node.js'
   );
 const gzip = argv.includes('--gzip');
+// PR-G2B.2 §7 addendum: also record brotli byte sizes, per-fixture runtime and
+// peak RSS (process/level aggregate), and safe-path rejection reasons. These are
+// opt-in so the historical baselines remain byte-for-byte reproducible without them.
+const brotli = argv.includes('--brotli');
+const timing = argv.includes('--timing');
+const safePathReasons = argv.includes('--safe-path-reasons');
+const brotliOpts = {
+  params: {
+    [zlib.constants.BROTLI_PARAM_QUALITY]: 11,
+    [zlib.constants.BROTLI_PARAM_LGWIN]: 22,
+  },
+};
+function brotliBytes(s) {
+  return bytes(zlib.brotliCompressSync(Buffer.from(s, 'utf8'), brotliOpts));
+}
 
 // ---------------------------------------------------------------------------
 // Load engines
@@ -65,7 +77,17 @@ async function loadSvger() {
   const { createProductionOptimizer } = await import(
     pathToFileURL(path.join(distOptimizers, 'production-optimizer.js')).href
   );
-  return { createOptimizer: createProductionOptimizer, OptLevel };
+  // The safe-path stage is the one whose geometric-equivalence gate PR-G2B.2
+  // redesigned. We load it directly so the benchmark can record, per fixture,
+  // whether the gate admitted a rewrite or rejected it (returned the original).
+  const { optimizePathsInSVG } = await import(
+    pathToFileURL(path.join(distOptimizers, 'safe-path-stage.js')).href
+  );
+  return {
+    createOptimizer: createProductionOptimizer,
+    OptLevel,
+    optimizePathsInSVG,
+  };
 }
 
 async function loadSvgo() {
@@ -112,7 +134,10 @@ function median(nums) {
 function percentile(nums, p) {
   if (!nums.length) return 0;
   const s = [...nums].sort((x, y) => x - y);
-  const idx = Math.min(s.length - 1, Math.max(0, Math.ceil((p / 100) * s.length) - 1));
+  const idx = Math.min(
+    s.length - 1,
+    Math.max(0, Math.ceil((p / 100) * s.length) - 1)
+  );
   return s[idx];
 }
 
@@ -149,13 +174,18 @@ async function main() {
     };
     fixtures.push(fixture);
 
-    // SVGer raw optimized output per level.
+    // SVGer raw optimized output per level (with optional per-fixture timing).
     const svgerOut = {};
     const svgerFail = {};
+    const svgerMs = {};
     for (const level of levels) {
       try {
         const opt = svger.createOptimizer(level);
+        const t0 = timing ? process.hrtime.bigint() : 0n;
         const r = await opt.optimize(svg);
+        if (timing) {
+          svgerMs[level] = Number(process.hrtime.bigint() - t0) / 1e6;
+        }
         svgerOut[level] = r.optimizedSvg;
       } catch (e) {
         svgerFail[level] = String(e && e.message ? e.message : e);
@@ -175,6 +205,42 @@ async function main() {
       }
     }
 
+    // Safe-path gate diagnostics: run the redesigned stage at the SAME
+    // precision/tolerance production uses at aggressive(round→2) and
+    // maximum(round→1). `changed === false` means the gate rejected every
+    // rewrite (returned the original) or there was nothing to rewrite; a
+    // `fallbackReason` records a hard fallback. This is the "rejected reasons"
+    // evidence required by PR-G2B.2 §7.
+    const safePath = {};
+    if (safePathReasons) {
+      for (const [level, precision] of [
+        ['aggressive', 2],
+        ['maximum', 1],
+      ]) {
+        try {
+          const roundingEps = 0.5 * Math.pow(10, -precision);
+          const res = svger.optimizePathsInSVG(svg, {
+            preservePrecision: false,
+            precision,
+            tolerance: 2 * roundingEps + 1e-9,
+          });
+          safePath[level] = {
+            changed: res.changed,
+            pathsChanged: res.pathsChanged,
+            bytesSaved: res.bytesSaved,
+            reason: res.changed
+              ? 'admitted'
+              : res.fallbackReason || 'no-rewrite-available',
+          };
+        } catch (e) {
+          safePath[level] = {
+            changed: false,
+            reason: `error:${e && e.message ? e.message : e}`,
+          };
+        }
+      }
+    }
+
     const row = {
       file,
       sha256: fixtureDigest,
@@ -183,6 +249,7 @@ async function main() {
       svgo: {},
       svgerFail,
       svgoFail,
+      ...(safePathReasons ? { safePath } : {}),
     };
     for (const level of levels) {
       if (svgerOut[level] !== undefined) {
@@ -191,6 +258,8 @@ async function main() {
           bytes: bytes(out),
           reductionPct: pct(bytes(out), originalBytes),
           ...(gzip ? { gzipBytes: bytes(zlib.gzipSync(out)) } : {}),
+          ...(brotli ? { brotliBytes: brotliBytes(out) } : {}),
+          ...(timing ? { ms: svgerMs[level] } : {}),
         };
       }
     }
@@ -201,6 +270,7 @@ async function main() {
           bytes: bytes(out),
           reductionPct: pct(bytes(out), originalBytes),
           ...(gzip ? { gzipBytes: bytes(zlib.gzipSync(out)) } : {}),
+          ...(brotli ? { brotliBytes: brotliBytes(out) } : {}),
         };
       }
     }
@@ -216,29 +286,93 @@ async function main() {
   // Summary statistics
   // -------------------------------------------------------------------------
   const summary = {};
+  // Compressed-byte aggregates (only when the corresponding flag is set).
+  const addCompressed = (entry, vals, key) => {
+    const got = vals.filter(v => v[key] !== undefined);
+    if (got.length) {
+      entry[key] = {
+        total: got.reduce((a, v) => a + v[key], 0),
+        median: median(got.map(v => v[key])),
+        p90: percentile(
+          got.map(v => v[key]),
+          90
+        ),
+        p95: percentile(
+          got.map(v => v[key]),
+          95
+        ),
+      };
+    }
+  };
   for (const level of levels) {
-    const vals = perFixture.filter(r => r.svger[level]).map(r => r.svger[level]);
-    summary[`svger_${level}`] = {
+    const vals = perFixture
+      .filter(r => r.svger[level])
+      .map(r => r.svger[level]);
+    const entry = {
       fixtures: vals.length,
       totalOutputBytes: vals.reduce((a, v) => a + v.bytes, 0),
       medianReductionPct: median(vals.map(v => v.reductionPct)),
-      p90ReductionPct: percentile(vals.map(v => v.reductionPct), 90),
-      p95ReductionPct: percentile(vals.map(v => v.reductionPct), 95),
+      p90ReductionPct: percentile(
+        vals.map(v => v.reductionPct),
+        90
+      ),
+      p95ReductionPct: percentile(
+        vals.map(v => v.reductionPct),
+        95
+      ),
     };
+    if (gzip) addCompressed(entry, vals, 'gzipBytes');
+    if (brotli) addCompressed(entry, vals, 'brotliBytes');
+    if (timing) {
+      const ms = vals.filter(v => v.ms !== undefined).map(v => v.ms);
+      entry.ms = {
+        total: ms.reduce((a, v) => a + v, 0),
+        median: median(ms),
+        p90: percentile(ms, 90),
+        p95: percentile(ms, 95),
+        max: ms.length ? Math.max(...ms) : 0,
+      };
+    }
+    summary[`svger_${level}`] = entry;
   }
   for (const name of Object.keys(svgoConfigs)) {
     const vals = perFixture.filter(r => r.svgo[name]).map(r => r.svgo[name]);
-    summary[`svgo_${name}`] = {
+    const entry = {
       fixtures: vals.length,
       totalOutputBytes: vals.reduce((a, v) => a + v.bytes, 0),
       medianReductionPct: median(vals.map(v => v.reductionPct)),
-      p90ReductionPct: percentile(vals.map(v => v.reductionPct), 90),
-      p95ReductionPct: percentile(vals.map(v => v.reductionPct), 95),
+      p90ReductionPct: percentile(
+        vals.map(v => v.reductionPct),
+        90
+      ),
+      p95ReductionPct: percentile(
+        vals.map(v => v.reductionPct),
+        95
+      ),
     };
+    if (gzip) addCompressed(entry, vals, 'gzipBytes');
+    if (brotli) addCompressed(entry, vals, 'brotliBytes');
+    summary[`svgo_${name}`] = entry;
+  }
+  // Rejection-reason tally across the safe-path stage (per level).
+  if (safePathReasons) {
+    const tally = { aggressive: {}, maximum: {} };
+    for (const r of perFixture) {
+      for (const level of ['aggressive', 'maximum']) {
+        const reason =
+          (r.safePath && r.safePath[level] && r.safePath[level].reason) ||
+          'missing';
+        tally[level][reason] = (tally[level][reason] || 0) + 1;
+      }
+    }
+    summary.safePathReasons = tally;
   }
   // Aggregate size reduction (sum-based) per engine/level.
   const totalOrig = perFixture.reduce((a, r) => a + r.originalBytes, 0);
-  summary.totals = { fixtures: perFixture.length, totalOriginalBytes: totalOrig };
+  summary.totals = {
+    fixtures: perFixture.length,
+    totalOriginalBytes: totalOrig,
+  };
   const ratios = perFixture
     .filter(r => r.ratioBalancedVsDefault !== undefined)
     .map(r => r.ratioBalancedVsDefault);
@@ -267,6 +401,14 @@ async function main() {
       svgerWiring:
         'createProductionOptimizer (basic + numeric + safe-path @ aggressive/maximum) — same wiring as SVGProcessor',
       gzipMeasured: gzip,
+      brotliMeasured: brotli,
+      timingMeasured: timing,
+      safePathReasonsRecorded: safePathReasons,
+      // Peak resident set size of the whole benchmark process (RSS). Node's
+      // `maxRSS` is reported in kilobytes on Linux; per-fixture memory is not
+      // separable without per-input workers, so this bounds all fixtures.
+      peakRssBytes: process.resourceUsage().maxRSS * 1024,
+      rssNowBytes: process.memoryUsage().rss,
     },
     summary,
     fixtures,
@@ -280,17 +422,26 @@ async function main() {
   }
 
   // Human summary table.
-  console.log('\n=== SVGer vs SVGO baseline (% reduction of original bytes) ===');
+  console.log(
+    '\n=== SVGer vs SVGO baseline (% reduction of original bytes) ==='
+  );
   console.log(
     'engine/level              fixtures  totalOutBytes  medianRed%  p90Red%  p95Red%'
   );
   for (const key of Object.keys(summary)) {
-    if (key === 'totals' || key === 'ratioBalancedVsDefault') continue;
+    if (
+      key === 'totals' ||
+      key === 'ratioBalancedVsDefault' ||
+      key === 'safePathReasons'
+    )
+      continue;
     const r = summary[key];
     console.log(
       `${key.padEnd(24)}  ${String(r.fixtures).padStart(8)}  ${String(
         r.totalOutputBytes
-      ).padStart(13)}  ${r.medianReductionPct.toFixed(2).padStart(10)}  ${r.p90ReductionPct
+      ).padStart(
+        13
+      )}  ${r.medianReductionPct.toFixed(2).padStart(10)}  ${r.p90ReductionPct
         .toFixed(2)
         .padStart(7)}  ${r.p95ReductionPct.toFixed(2).padStart(7)}`
     );
@@ -303,6 +454,55 @@ async function main() {
   console.log(
     `within 5% or better: ${rb.within5pct.toFixed(1)}% | better-or-equal: ${rb.betterOrEqual} | worse: ${rb.worse}`
   );
+
+  if (gzip || brotli) {
+    console.log('\n=== Compressed totals (sum over fixtures, bytes) ===');
+    console.log(
+      'engine/level              rawTotal  gzipTotal  brotliTotal  medianBrotli'
+    );
+    for (const key of Object.keys(summary)) {
+      if (
+        key === 'totals' ||
+        key === 'ratioBalancedVsDefault' ||
+        key === 'safePathReasons'
+      )
+        continue;
+      const r = summary[key];
+      const gz = r.gzipBytes ? r.gzipBytes.total : '-';
+      const br = r.brotliBytes ? r.brotliBytes.total : '-';
+      const brMed = r.brotliBytes ? r.brotliBytes.median.toFixed(1) : '-';
+      console.log(
+        `${key.padEnd(24)}  ${String(r.totalOutputBytes).padStart(8)}  ${String(gz).padStart(9)}  ${String(br).padStart(11)}  ${String(brMed).padStart(12)}`
+      );
+    }
+  }
+
+  if (timing) {
+    console.log('\n=== SVGer runtime (ms per fixture) ===');
+    console.log(
+      'level                     total    median     p90     p95     max'
+    );
+    for (const level of levels) {
+      const m = summary[`svger_${level}`].ms;
+      if (!m) continue;
+      console.log(
+        `${level.padEnd(24)}  ${m.total.toFixed(1).padStart(7)}  ${m.median.toFixed(2).padStart(7)}  ${m.p90.toFixed(2).padStart(6)}  ${m.p95.toFixed(2).padStart(6)}  ${m.max.toFixed(2).padStart(6)}`
+      );
+    }
+    const rssMb = (result.meta.peakRssBytes / (1024 * 1024)).toFixed(1);
+    console.log(`\nPeak process RSS: ${rssMb} MiB (bounds all fixtures)`);
+  }
+
+  if (safePathReasons) {
+    console.log('\n=== Safe-path gate outcome tally (per level) ===');
+    for (const level of ['aggressive', 'maximum']) {
+      const t = summary.safePathReasons[level] || {};
+      const parts = Object.entries(t)
+        .sort((a, b) => b[1] - a[1])
+        .map(([k, v]) => `${k}=${v}`);
+      console.log(`${level.padEnd(12)} ${parts.join('  ')}`);
+    }
+  }
 }
 
 main().catch(e => {
