@@ -1251,14 +1251,16 @@ describe('PR-G2B.2 §2: equivalence counterexample matrix (both certificates)', 
 /**
  * PR-G2B.2 §5 — the equivalence gate is bounded (no O(n²) blow-up).
  *
- * The structural turning-signature certificate runs in linear time on the full
- * item list, so reversals are always caught exactly regardless of size. The
- * geometric Hausdorff certificate is O(n²) in traversal length and is therefore
- * uniformly subsampled to a fixed cap (`MAX_HAUSDORFF_POINTS`) before it runs.
- * Without the cap, an adversarial path with tens of thousands of collinear
- * vertices would escalate the gate from linear to quadratic time (a DoS
- * amplifier on top of the token budget). This pins both the bound and that the
- * subsampled gate is still sound on the structural cases.
+ * The gate is EXACT (no sampling): straight runs are reduced to their
+ * turning-vertex chains, and two chains are compared by (i) reversal-vertex
+ * coincidence and (ii) an exact point-to-polyline Hausdorff. The exact Hausdorff
+ * is worst-case quadratic, so the whole comparison is charged against a
+ * deterministic work budget (`GATE_WORK_FACTOR`); exceeding it fails closed
+ * (`false`, keep the original). On representative inputs one side reduces to a
+ * short chain so the check is linear; an adversarial pair of two long
+ * turning-vertex polylines exhausts the budget and is rejected rather than run
+ * unbounded. This pins both the bound and that the exact gate is still sound on
+ * the structural cases.
  */
 describe('PR-G2B.2 §5: the gate is bounded and stays sound on large inputs', () => {
   // Many collinear vertices that merge into one straight run (structural match)
@@ -1283,18 +1285,110 @@ describe('PR-G2B.2 §5: the gate is bounded and stays sound on large inputs', ()
     const start = Date.now();
     const result = pathsEquivalent(parse(a), parse(b), 2e-3);
     const elapsed = Date.now() - start;
-    // Within-budget wiggle → equivalent under the subsampled Hausdorff.
+    // Within-budget wiggle → equivalent under the exact gate (one side reduces
+    // to a short chain, so the bounded comparison is linear).
     expect(result).toBe(true);
     // Bounded work: a generous ceiling that the unbounded O(n²) path exceeds.
     expect(elapsed).toBeLessThan(5_000);
   });
 
-  it('still rejects a reversal far larger than the subsample cap', () => {
-    // 5k ascending steps then a full backtrack: the structural certificate
-    // catches this exactly even though the Hausdorff certificate is subsampled.
+  it('still rejects a large reversal exactly (exact, not sampled)', () => {
+    // 5k ascending steps then a full backtrack: the reversal-vertex
+    // coincidence certificate catches this exactly regardless of size.
     const ascending = Array.from({ length: 5_000 }, (_, i) => `H${i + 1}`);
     const ref = `M0 0${ascending.join('')}H0`;
     const cand = 'M0 0H0';
     expect(pathsEquivalent(parse(ref), parse(cand), 1e-6)).toBe(false);
+  });
+});
+
+/**
+ * PR-G2B.2 §6 — regression tests for the exact gate revisions.
+ *
+ * These pin the fixes made in response to independent review of PR #41:
+ *   - a deviation located *between* what a subsampled gate would sample is
+ *     caught exactly (the §1 counterexample);
+ *   - a real interior dip whose extent lies inside its own chord (zero
+ *     set-Hausdorff) is still rejected via reversal-vertex coincidence;
+ *   - tolerance-scale rounding artifacts (which can create/destroy apparent
+ *     collinear reversals) do NOT false-reject a legitimate merge;
+ *   - long relative-run rounding does not drift beyond budget (the zig-zag).
+ */
+describe('PR-G2B.2 §6: exact-gate regression tests (review response)', () => {
+  it('catches a spike of exactly the tolerance between sample points', () => {
+    // A single excursion of height 1.0 inside a 5000-vertex collinear run. A
+    // 1200-point subsample could step over the spike; the exact gate must
+    // reject every tolerance below 1.0 and admit tol ≥ 1.0 (deviation == 1.0).
+    const N = 5000;
+    let ref = 'M0 0';
+    for (let i = 1; i <= N; i++) {
+      const x = i * 0.01;
+      ref += i === N / 2 ? `L${x} 1` : `L${x} 0`;
+    }
+    const cand = `M0 0L${N * 0.01} 0`;
+    for (const tol of [0.01, 0.1, 0.5, 0.999]) {
+      expect(pathsEquivalent(parse(ref), parse(cand), tol)).toBe(false);
+    }
+    for (const tol of [1, 2, 5]) {
+      expect(pathsEquivalent(parse(ref), parse(cand), tol)).toBe(true);
+    }
+  });
+
+  it('rejects an interior dip whose extent lies inside its own chord', () => {
+    // 0→4.25→2.75→7.25 flattened to 0→7.25: every source vertex lies ON the
+    // chord (zero set-Hausdorff), so only reversal-vertex coincidence can see
+    // that the traversal (and the painted pixels' order) differs.
+    expect(
+      pathsEquivalent(parse('M0 0H4.25H2.75H7.25'), parse('M0 0H7.25'), 1e-9)
+    ).toBe(false);
+    // Symmetric verdict.
+    expect(
+      pathsEquivalent(parse('M0 0H7.25'), parse('M0 0H4.25H2.75H7.25'), 1e-9)
+    ).toBe(false);
+  });
+
+  it('does not false-reject a merge whose rounding creates collinear reversals', () => {
+    // The zig-zag alternates in x while y climbs monotonically; rounding y to
+    // one decimal can make consecutive y equal, turning genuine corners into
+    // apparent horizontal backtracks. Those artifacts lie on the reference, so
+    // reversal-vertex coincidence tolerates them and the merge is accepted.
+    let d = 'M0 0';
+    const pts: Array<[number, number]> = [[0, 0]];
+    for (let i = 0; i < 200; i++) {
+      const x = (i % 2 === 0 ? 1 : 0) + i * 0.1111;
+      const y = 5 + i * 0.0137;
+      d += `L${x.toFixed(4)} ${y.toFixed(4)}`;
+      pts.push([x, y]);
+    }
+    const r1 = (v: number): number => {
+      const r = Math.round(v * 10) / 10;
+      return Object.is(r, -0) ? 0 : r;
+    };
+    const cand = `M0 0${pts
+      .slice(1)
+      .map(([x, y]) => `L${r1(x)} ${r1(y)}`)
+      .join('')}`;
+    // Equal reduced lengths → exact per-vertex Hausdorff; every vertex is within
+    // budget (one decimal step ⇒ ≤ √2·0.05 < 0.1).
+    expect(pathsEquivalent(parse(d), parse(cand), 0.1 + 1e-9)).toBe(true);
+  });
+
+  it('production keeps a long relative run within budget (no drift)', () => {
+    let d = 'M0 0';
+    for (let i = 0; i < 200; i++) {
+      const x = (i % 2 === 0 ? 1 : 0) + i * 0.1111;
+      const y = 5 + i * 0.0137;
+      d += `L${x.toFixed(4)} ${y.toFixed(4)}`;
+    }
+    const precision = 1;
+    const budget = 2 * 0.5 * Math.pow(10, -precision) + 1e-9;
+    const res = optimizePathData(d, { precision, tolerance: budget });
+    // Without pre-rounding of absolute coordinates the relative candidate
+    // accumulates one error per segment and drifts far beyond budget; with the
+    // fix the candidate is accepted.
+    expect(res.changed).toBe(true);
+    expect(
+      polylineDeviation(pathVertices(d), pathVertices(res.data))
+    ).toBeLessThanOrEqual(budget + 1e-6);
   });
 });
