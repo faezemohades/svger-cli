@@ -663,24 +663,34 @@ interface ResolvedOp {
  * whether a straight line was an `L`, an `H`, a `V`, a relative/absolute
  * variant, or was split into several collinear pieces.
  *
- * Drop decisions use `tolerance` so that a segment that moves the pen by no
- * more than the allowed geometric error is treated as a no-op. This is safe
- * (dropping such a segment changes the drawing by ≤ `tolerance`, which the gate
- * already permits) and, because *both* sides are resolved with the *same*
- * tolerance, it is deterministic and monotonic: a larger tolerance only ever
- * makes more segments droppable, never fewer.
+ * Drop decisions are exact (`===`) in the operations themselves. The `tolerance`
+ * parameter is retained for call-site compatibility but is no longer used to
+ * decide drops: a tolerance-based drop could erase a vertex that lies inside an
+ * excursion (PR-G2B). Sub-tolerance segments that survive here are still
+ * recognised as skippable by the alignment in `resolvedOpsEquivalent`, which
+ * only ever skips an op whose own travel is within the budget.
  *
  * Dropping remains best-effort: any residual op-count differences caused by a
  * sub-tolerance segment surviving on one side but not the other are reconciled
  * by the tolerance-aware alignment in `resolvedOpsEquivalent`.
  */
-function resolveOps(segments: AbsSegment[], tolerance: number): ResolvedOp[] {
+function resolveOps(segments: AbsSegment[], _tolerance: number): ResolvedOp[] {
   const ops: ResolvedOp[] = [];
   let x = 0;
   let y = 0;
   let subX = 0;
   let subY = 0;
-  const near = (a: number, b: number): boolean => Math.abs(a - b) <= tolerance;
+  // No-op detection is tolerance-free on purpose (PR-G2B). A piece is a no-op
+  // only when its endpoint is EXACTLY the pen position, in both zero-length
+  // detection and the implied-close test. Tolerating a small move here lets a
+  // `p → p ± ε` pair relocate the pen to a *different* vertex and then erase the
+  // real leg that followed it (an "extremum absorption"), and it lets two
+  // independently-rounded endpoints of an implied closing line drop a genuine
+  // excursion. Not drawing a segment that is strictly shorter than `tolerance`
+  // loses nothing: such a segment draws at most `tolerance` of stroke, which the
+  // gate's alignment already reconciles as a skippable no-op.
+  const exact = (ax: number, ay: number, bx: number, by: number): boolean =>
+    ax === bx && ay === by;
 
   for (const seg of segments) {
     const v = seg.values;
@@ -695,7 +705,7 @@ function resolveOps(segments: AbsSegment[], tolerance: number): ResolvedOp[] {
       case 'L': {
         const nx = v[0];
         const ny = v[1];
-        if (!(near(nx, x) && near(ny, y)))
+        if (!exact(nx, ny, x, y))
           ops.push({
             kind: 'LINE',
             points: [nx, ny],
@@ -708,7 +718,7 @@ function resolveOps(segments: AbsSegment[], tolerance: number): ResolvedOp[] {
       }
       case 'H': {
         const nx = v[0];
-        if (!near(nx, x))
+        if (!exact(nx, y, x, y))
           ops.push({
             kind: 'LINE',
             points: [nx, y],
@@ -720,7 +730,7 @@ function resolveOps(segments: AbsSegment[], tolerance: number): ResolvedOp[] {
       }
       case 'V': {
         const ny = v[0];
-        if (!near(ny, y))
+        if (!exact(x, ny, x, y))
           ops.push({
             kind: 'LINE',
             points: [x, ny],
@@ -778,8 +788,7 @@ function resolveOps(segments: AbsSegment[], tolerance: number): ResolvedOp[] {
         if (
           last &&
           last.kind === 'LINE' &&
-          near(last.points[0], subX) &&
-          near(last.points[1], subY)
+          exact(last.points[0], last.points[1], subX, subY)
         ) {
           ops.pop();
         }
@@ -796,64 +805,237 @@ function resolveOps(segments: AbsSegment[], tolerance: number): ResolvedOp[] {
 }
 
 /**
- * Merge runs of collinear straight `LINE` ops into a single `LINE` op, keeping
- * only the endpoint of the final piece in each run. A run is collinear when
- * every intermediate vertex lies on the same horizontal or vertical line as the
- * run's endpoints (the only collinearity that arises from H/V batching or from
- * splitting a single straight line). Non-straight ops break runs.
+ * How far a single original vertex may sit off a merged run's line and still be
+ * replaced by the run's end-to-end chord without the drawing moving by more
+ * than that offset.
+ *
+ * A point at perpendicular offset `h` off a line, replaced by the chord through
+ * its neighbours, moves the *drawn* shape by at most `h`; the gate budget
+ * `tolerance` already permits exactly that much deviation. The factor is 1 (no
+ * extra slack) and named only as the single point of change.
+ */
+const RUN_DEVIATION_FACTOR = 1;
+
+/** Smallest positive tolerance (keeps comparisons strict for tol = 0). */
+function runSlop(tolerance: number): number {
+  return tolerance > 0 ? tolerance : Number.MIN_VALUE;
+}
+
+/**
+ * Is the interior vertex `p` of a straight run (`prev → p → next`, `axis` = the
+ * axis the run varies along) removable without changing ordered traversal?
+ *
+ *   1. **Monotone / no overshoot.** `2·dOut ≥ dIn`, where `dIn`/`dOut` are the
+ *      signed steps along the axis. A reversal (`H10H5`, `H10H0`) fails; an
+ *      ascending `H5H10` passes. Sharing an axis is NOT enough — PR-G2B.
+ *   2. **No zero-crossing step / no sub-tolerance hop.** Both steps must be at
+ *      least `tolerance` long, so a vertex closer than the budget to a
+ *      neighbour is kept (its measured deviation could otherwise exceed the
+ *      budget although each step looks in-budget on its own).
+ *   3. **Off-line excursion ≤ budget.** When a step is non-strictly monotone
+ *      (one leg no longer than the other) `p` must lie within
+ *      `RUN_DEVIATION_FACTOR · tolerance` of the run line. A strictly monotone
+ *      step is collinear by construction.
+ */
+function vertexRemovable(
+  prev: [number, number],
+  p: [number, number],
+  next: [number, number],
+  axis: 0 | 1,
+  tolerance: number
+): boolean {
+  const tol = runSlop(tolerance);
+  const cap = RUN_DEVIATION_FACTOR * tolerance;
+  const cross: 0 | 1 = axis === 0 ? 1 : 0;
+  const dIn = p[axis] - prev[axis];
+  const dOut = next[axis] - p[axis];
+  if (!(2 * dOut >= dIn)) return false;
+  if (!(dIn > 0 === dOut > 0)) return false;
+  if (Math.min(Math.abs(dIn), Math.abs(dOut)) < tol) return false;
+  const strict = Math.abs(dOut) !== Math.abs(dIn);
+  if (!strict && Math.abs(p[cross] - prev[cross]) > cap) return false;
+  return true;
+}
+
+/**
+ * Cumulative off-line drift of a merged run measured from an anchor at offset 0.
+ * Rejecting a run whose running total exceeds `tolerance` forbids long chains
+ * of individually in-budget deviations (thousands of ±1e-6 back-and-forth
+ * steps, or the gate's `skipRunReconciles` allowing two near-collinear pieces)
+ * from accumulating into a visible shift.
+ */
+function runDriftWithinBudget(
+  axis: 0 | 1,
+  lineCoord: number,
+  kept: Array<[number, number]>,
+  tolerance: number
+): boolean {
+  const cross: 0 | 1 = axis === 0 ? 1 : 0;
+  let cumulative = 0;
+  for (const p of kept) {
+    cumulative += Math.abs(p[cross] - lineCoord);
+    if (cumulative > tolerance) return false;
+  }
+  return true;
+}
+
+/**
+ * Classify the point stream `points[0..n]` by its *last* interior step
+ * (`p_{n-2} → p_{n-1} → p_n` along the run axis): `'increasing'` when it keeps
+ * advancing, `'decreasing'` when it keeps retreating, and `'reversal'` when the
+ * last step turns back against the previous one. Used to pin a turn point as a
+ * vertex that both sides of the gate must keep. Need at least 3 points.
+ */
+function extremumTrend(
+  points: Array<[number, number]>
+): 'increasing' | 'decreasing' | 'reversal' {
+  const n = points.length;
+  const axis: 0 | 1 =
+    Math.abs(points[n - 1][1] - points[n - 3][1]) <=
+    Math.abs(points[n - 1][0] - points[n - 3][0])
+      ? 0
+      : 1;
+  const d1 = points[n - 1][axis] - points[n - 2][axis];
+  const d2 = points[n - 2][axis] - points[n - 3][axis];
+  if (d1 > 0 && d2 < 0) return 'reversal';
+  if (d1 < 0 && d2 > 0) return 'reversal';
+  return d1 >= 0 ? 'increasing' : 'decreasing';
+}
+
+/**
+ * Merge consecutive straight `LINE` ops of one axis-aligned run **only when the
+ * ordered traversal is preserved**.
+ *
+ * This replaces the historical coalescer that kept merely the last endpoint of
+ * any same-axis run. It runs symmetrically on both sides of the equivalence
+ * check, so a run split differently (`L5 0L10 0` vs `H10`) still compares equal,
+ * while a reversal, overshoot or excursion can no longer be erased on either
+ * side (PR-G2B).
+ *
+ * Algorithm: greedily extend the merged span `start → p_m` while every interior
+ * vertex passes `vertexRemovable` and the span's cumulative drift is within
+ * budget. On the first rejection the span up to the *previous* vertex is
+ * committed as one `LINE` and a new span is started there (a reversal therefore
+ * ends the merged run at its extremum, which stays as a vertex of the new run).
+ *
+ * Runs are defined by tolerance: a following `LINE` joins the run only while
+ * its free coordinate stays within `tolerance` of the run line. Consecutive
+ * *exactly* coincident endpoints are always dropped (a true no-op).
  */
 function coalesceLines(ops: ResolvedOp[], tolerance: number): ResolvedOp[] {
-  const tol = tolerance > 0 ? tolerance : 0;
-  const close = (a: number, b: number): boolean => Math.abs(a - b) <= tol;
   const out: ResolvedOp[] = [];
-  let penX = 0;
-  let penY = 0;
+  const tol = runSlop(tolerance);
+  /** Ledger of the ops backing the current span (for identity-preserving emit). */
+  let spanOps: ResolvedOp[] = [];
+  /** Points of the current span, anchored at its pen position (index 0). */
+  let span: Array<[number, number]> = [];
+  let axis: 0 | 1 | -1 = -1;
+
+  /**
+   * Emit a completed span. A single-op span is re-emitted element-wise (so the
+   * reference stream stays bit-for-bit what `resolveOps` produced); a span of
+   * two or more mergeable `LINE` ops is collapsed to one `LINE` from the span's
+   * anchor to its final endpoint.
+   *
+   * NOTE: the earlier guard `span.length === spanOps.length + 1` was always true
+   * for a continuous run (a kept span is exactly one anchor plus one endpoint
+   * per op), so it never actually coalesced. That left the gate comparing many
+   * short collinear lines against a candidate's single merged line, which only
+   * realigned while the number of skipped ops stayed within `MAX_SKIP_RUN` — so
+   * any ascending run of four or more pieces failed the gate (a false
+   * "not-equivalent"). Coalescing here, symmetrically on both sides, keeps the
+   * comparison exact regardless of run length.
+   */
+  const emitSpan = (): void => {
+    if (span.length === 0) return;
+    if (spanOps.length <= 1) {
+      // Zero or one op: nothing to merge — preserve the original op(s). The
+      // only zero-length case is the not-yet-started span, already returned.
+      for (const o of spanOps) out.push(o);
+      return;
+    }
+    const start = span[0];
+    const end = span[span.length - 1];
+    out.push({
+      kind: 'LINE',
+      points: [end[0], end[1]],
+      from: [start[0], start[1]],
+      sub: spanOps[0].sub,
+    });
+  };
+
   for (let i = 0; i < ops.length; i++) {
     const op = ops[i];
     if (op.kind !== 'LINE') {
+      emitSpan();
+      span = [];
+      spanOps = [];
+      axis = -1;
       out.push(op);
-      if (op.kind === 'M' || op.kind === 'CLOSE') {
-        penX = op.kind === 'M' ? op.points[0] : penX;
-        penY = op.kind === 'M' ? op.points[1] : penY;
-      } else {
-        penX = op.points[op.points.length - 2];
-        penY = op.points[op.points.length - 1];
-      }
       continue;
     }
-    // Start a straight run from the current pen to this endpoint.
-    const startX = penX;
-    const startY = penY;
-    let endX = op.points[0];
-    let endY = op.points[1];
-    // A run is horizontal/vertical when its fixed coordinate is preserved
-    // within tolerance (tolerance-aware so a rounded straight run that is no
-    // longer *exactly* axis-aligned still coalesces the same way on both sides).
-    const horizontal = close(startY, endY);
-    const vertical = close(startX, endX);
-    let j = i + 1;
-    if (horizontal || vertical) {
-      while (j < ops.length && ops[j].kind === 'LINE') {
-        const nx = ops[j].points[0];
-        const ny = ops[j].points[1];
-        const staysH = horizontal && close(ny, endY);
-        const staysV = vertical && close(nx, endX);
-        if (!(staysH || staysV)) break;
-        endX = nx;
-        endY = ny;
-        j++;
-      }
+    const e: [number, number] = [op.points[0], op.points[1]];
+    if (span.length === 0) {
+      span = [op.from ? [op.from[0], op.from[1]] : [e[0], e[1]], e];
+      spanOps = [op];
+      const s = span[0];
+      axis =
+        Math.abs(e[1] - s[1]) <= tol
+          ? 0
+          : Math.abs(e[0] - s[0]) <= tol
+            ? 1
+            : -1;
+      continue;
     }
-    out.push({
-      kind: 'LINE',
-      points: [endX, endY],
-      from: [startX, startY],
-      sub: op.sub,
-    });
-    penX = endX;
-    penY = endY;
-    i = j - 1;
+    const last = span[span.length - 1];
+    // Exactly coincident: a no-op piece, always droppable.
+    if (e[0] === last[0] && e[1] === last[1]) {
+      spanOps.push(op);
+      continue;
+    }
+    const prev = span[span.length - 2];
+    const crossLine = axis === -1 ? 0 : span[0][axis === 0 ? 1 : 0];
+    const joinsRun =
+      axis !== -1 && Math.abs(e[axis === 0 ? 1 : 0] - crossLine) <= tol;
+    const keepGoing =
+      joinsRun &&
+      vertexRemovable(prev, last, e, axis as 0 | 1, tolerance) &&
+      runDriftWithinBudget(
+        axis as 0 | 1,
+        span[0][axis as 0 | 1],
+        span.slice(2),
+        tolerance
+      );
+    if (keepGoing) {
+      span.push(e);
+      spanOps.push(op);
+      continue;
+    }
+    // A reversal (the step into `last` and the step out of `last` point in
+    // opposite directions) must survive as a vertex on both sides. Keep `e`
+    // as this span's endpoint and start a fresh span at the extremum `e`.
+    if (span.length >= 3 && extremumTrend(span) === 'reversal') {
+      span.push(e);
+      spanOps.push(op);
+      emitSpan();
+      span = [[e[0], e[1]]];
+      spanOps = [];
+      axis = -1;
+      continue;
+    }
+    // Non-combinable continuation (e.g. run ended): commit and restart at the
+    // previous endpoint so no vertex is silently relocated.
+    emitSpan();
+    span = [[last[0], last[1]], e];
+    spanOps = [op];
+    axis =
+      Math.abs(e[1] - last[1]) <= tol
+        ? 0
+        : Math.abs(e[0] - last[0]) <= tol
+          ? 1
+          : -1;
   }
+  emitSpan();
   return out;
 }
 
@@ -1300,6 +1482,20 @@ export interface OptimizePathOptions {
    * gate. Use this for lossless (default-safe) optimization levels.
    */
   preservePrecision?: boolean;
+  /**
+   * When true, never remove a vertex fed to the path's rendering context
+   * (PR-G2B Defect 2). A `marker-mid`/`marker-start`/`marker-end` reference
+   * paints at *every vertex of the path*, so merging interior vertices of a
+   * monotone run changes what is drawn even though the path geometry is
+   * unchanged — the common gate cannot see it. When set, the vertex-removing
+   * coalescing pass is skipped; representation-only rewrites (abs↔rel,
+   * separator compaction, leading-zero elision) still apply, so a marker path
+   * still shrinks without losing any marker position.
+   *
+   * The gate keeps coalescing both sides identically, so the source and the
+   * (un-coalesced) candidate still compare equal.
+   */
+  preserveVertices?: boolean;
 }
 
 /**
@@ -1359,7 +1555,12 @@ export function optimizePathData(
   const candidates: string[] = [];
   // Derive every candidate from the same (geometry-preserving) simplified
   // segment stream so absolute/relative/hybrid forms index-pair correctly.
-  const simplified = simplifySegments(toAbsoluteSegments(original));
+  // When `preserveVertices` is set (marker-bearing path), the coalescing pass is
+  // skipped so no interior vertex — and therefore no marker position — is lost.
+  const simplified = simplifySegments(
+    toAbsoluteSegments(original),
+    options.preserveVertices ?? false
+  );
 
   // Round each *absolute* coordinate to `precision` up front, then build the
   // relative candidate from those already-rounded absolute positions. This keeps
@@ -1488,8 +1689,18 @@ function roundSegmentCoordinates(
  * this is deliberate — a near-zero but nonzero delta is *not* axis-aligned and
  * must be kept to preserve geometry. (Coordinate *rounding* happens later at
  * serialization and is separately gated.)
+ *
+ * `preserveVertices` (PR-G2B Defect 2) disables the vertex-removing **Pass 3**
+ * monotone coalescing. Passes 1 and 2 never remove a *positional* vertex (they
+ * only drop exactly-collinear no-ops and the implied closing line that `Z`
+ * redraws at the same point), so a marker at every vertex is preserved by
+ * disabling Pass 3 alone. The shape stays identical; only collinear interior
+ * vertices of a straight run are kept rather than merged.
  */
-function simplifySegments(segments: AbsSegment[]): AbsSegment[] {
+function simplifySegments(
+  segments: AbsSegment[],
+  preserveVertices = false
+): AbsSegment[] {
   // Pass 1: axis-alignment + zero-length removal (needs current point tracking).
   const pass1: Array<AbsSegment | { type: 'DROP' }> = [];
   let x = 0;
@@ -1631,17 +1842,86 @@ function simplifySegments(segments: AbsSegment[]): AbsSegment[] {
     emit(seg);
   }
 
-  // Pass 3: coalesce runs of same-axis straight segments. Two consecutive `H`
-  // (or `V`) commands trace the same horizontal (vertical) line; only the final
-  // endpoint matters, so every element of a run except its last can drop (we
-  // keep the last, i.e. drop `seg` whenever the *next* is the same axis).
+  // Pass 3: coalesce *monotone* runs of same-axis straight segments only.
+  // Collinear `H`/`V` pieces on the same line may be merged to the run's last
+  // endpoint **only when the ordered traversal is preserved** — i.e. the run
+  // advances monotonically along its axis and never reverses. Dropping every
+  // element of a same-axis run except its last (the historical behaviour) would
+  // silently erase a reversal or overshoot (`H10H5` → `H5`, PR-G2B). A reversal
+  // is therefore always kept as an explicit vertex (the run is split there).
+  //
+  // When `preserveVertices` is set (a marker-bearing path, PR-G2B Defect 2) the
+  // coalescing is skipped entirely: every interior collinear vertex of a
+  // straight run is a marker anchor (`marker-mid`), so merging it would move a
+  // painted marker. Passes 1 and 2 keep the same *positions*, so returning
+  // `pass2` preserves every vertex while still allowing the representation-only
+  // savings downstream (abs↔rel, separators, leading-zero elision).
+  if (preserveVertices) return pass2;
   const pass3: AbsSegment[] = [];
+  // Running absolute pen position (x, y). Updated as we consume pass2 in order.
+  let cx = 0;
+  let cy = 0;
+  // Advance the pen over one geometry segment (endpoints only).
+  const advancePen = (s: AbsSegment): void => {
+    if (s.type === 'M' || s.type === 'L') {
+      cx = s.values[0];
+      cy = s.values[1];
+    } else if (s.type === 'H') {
+      cx = s.values[0];
+    } else if (s.type === 'V') {
+      cy = s.values[0];
+    } else if (s.type === 'C' || s.type === 'S') {
+      cx = s.values[4];
+      cy = s.values[5];
+    } else if (s.type === 'Q' || s.type === 'T') {
+      cx = s.values[2];
+      cy = s.values[3];
+    } else if (s.type === 'A') {
+      cx = s.values[5];
+      cy = s.values[6];
+    }
+  };
+
   for (let i = 0; i < pass2.length; i++) {
     const seg = pass2[i];
-    const next = pass2[i + 1];
-    if (seg.type === 'H' && next && next.type === 'H') continue;
-    if (seg.type === 'V' && next && next.type === 'V') continue;
-    pass3.push(seg);
+    if (seg.type !== 'H' && seg.type !== 'V') {
+      pass3.push(seg);
+      advancePen(seg);
+      continue;
+    }
+    const axis: 0 | 1 = seg.type === 'H' ? 0 : 1;
+    // Pen coordinate at the start of this monotone run.
+    const base = axis === 0 ? cx : cy;
+    let pen = base;
+    let runEnd = i;
+    // The run's travel direction is latched from the FIRST nonzero step and
+    // never re-derived. Comparing each step against a *running* net (base →
+    // current) is wrong: a run that first dips below the base and then climbs
+    // back past it (`4.25 → 2.75 → 7.25`) keeps a positive net at every point
+    // yet reverses, and would be silently merged to `7.25`, erasing the
+    // extremum `2.75` (PR-G2B). Once latched, ANY step that opposes the
+    // established direction (a reversal / overshoot) ends the run, so the
+    // turning vertex survives as its own segment.
+    let dir = 0;
+    for (let k = i; k < pass2.length; k++) {
+      const s = pass2[k];
+      if (s.type !== seg.type) break;
+      const c = s.values[0];
+      const dStep = c - pen;
+      if (dStep !== 0) {
+        const stepSign = Math.sign(dStep);
+        if (dir === 0) dir = stepSign;
+        else if (stepSign !== dir) break;
+        pen = c;
+      }
+      runEnd = k;
+    }
+    // Emit only the run's final segment; advance the pen to its endpoint and
+    // skip the coalesced interior segments.
+    const emitted = pass2[runEnd];
+    pass3.push(emitted);
+    advancePen(emitted);
+    i = runEnd;
   }
 
   return pass3;
