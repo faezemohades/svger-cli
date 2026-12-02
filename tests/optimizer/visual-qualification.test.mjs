@@ -45,7 +45,10 @@ const reportPath =
   process.env.VISUAL_REPORT_PATH === 'off'
     ? null
     : process.env.VISUAL_REPORT_PATH ||
-      path.join(repoRoot, 'test-output/visual-diff-results/visual-qualification.json');
+      path.join(
+        repoRoot,
+        'test-output/visual-diff-results/visual-qualification.json'
+      );
 
 function writeReport(report) {
   if (!reportPath) return;
@@ -141,7 +144,10 @@ const adversarial = [
     name: 'long-relative-sequence',
     svg:
       '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="M2 2 ' +
-      Array.from({ length: 40 }, (_, i) => `l1.${i % 10} 0.${(i * 3) % 9}`).join(' ') +
+      Array.from(
+        { length: 40 },
+        (_, i) => `l1.${i % 10} 0.${(i * 3) % 9}`
+      ).join(' ') +
       '" fill="none" stroke="#333" stroke-width="0.6"/></svg>',
   },
   {
@@ -174,6 +180,43 @@ const adversarial = [
   {
     name: 'mixed-abs-rel-implied-close',
     svg: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="M10.25 10.75 h43.5 v21.125 a9.5 9.5 0 0 1 -9.5 9.5 h-25.125 l-0.0 0 z" fill="#7a4"/></svg>',
+  },
+  // ---- PR-G2B.2: defect classes the two-certificate gate must preserve -----
+  // A stroke that reaches x=56 and returns to x=30: collapsing it would drop
+  // the turning vertex (rendered as a shorter, shape-changing stroke).
+  {
+    name: 'g2b2-reversal-h-run',
+    svg: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="M8 20 H56 H30" fill="none" stroke="#c00" stroke-width="2"/></svg>',
+  },
+  // Overshoot past the endpoint then back (to 40, out to 58, back to 40, on to
+  // 56): a distance gate sees zero perpendicular deviation and would erase it.
+  {
+    name: 'g2b2-overshoot',
+    svg: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="M8 44 H40 H58 H40 H56" fill="none" stroke="#08c" stroke-width="2"/></svg>',
+  },
+  // Dip-then-recover whose running net stays forward (x: 12 → 44 → 34 → 52): the
+  // 34 extremum is a real reversal embedded in an otherwise ascending run.
+  {
+    name: 'g2b2-dip-then-recover',
+    svg: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="M12 32 H44 H34 H52" fill="none" stroke="#392" stroke-width="2"/></svg>',
+  },
+  // 90° corner (H then V) vs a straight diagonal stitch near it: a correct gate
+  // must keep the corner, not flatten it to a diagonal.
+  {
+    name: 'g2b2-corner-vs-diagonal',
+    svg: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="M10 54 H54 V10" fill="none" stroke="#a0a" stroke-width="2"/></svg>',
+  },
+  // Near-collinear drift crossing the budget at every level: a gentle 0.3-unit
+  // bulge in an otherwise straight run must survive (perpendicular excursion).
+  {
+    name: 'g2b2-near-collinear-drift',
+    svg: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="M6 32 L32 32.3 L58 32" fill="none" stroke="#f80" stroke-width="1.5"/></svg>',
+  },
+  // Post-Z pen reset: a reversal that begins after a close must be measured from
+  // the subpath origin, not the pre-close point.
+  {
+    name: 'g2b2-post-z-reversal',
+    svg: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="M10 10 H50 H30 Z M10 10 H50 H20" fill="none" stroke="#099" stroke-width="1.6"/></svg>',
   },
 ];
 
@@ -213,7 +256,10 @@ for (const fx of allFixtures) {
       });
       compared += 1;
       if (r.mismatchPercent > maxSeen.pct) {
-        maxSeen = { pct: r.mismatchPercent, label: `${fx.name} ${level} ${vp.name}` };
+        maxSeen = {
+          pct: r.mismatchPercent,
+          label: `${fx.name} ${level} ${vp.name}`,
+        };
       }
       if (r.mismatchPercent > fxWorst) {
         fxWorst = r.mismatchPercent;

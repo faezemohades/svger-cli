@@ -1108,3 +1108,193 @@ describe('PR-G2B.1 §4: pen restores to subpath origin after close', () => {
     }
   );
 });
+
+/**
+ * PR-G2B.2 §2 — end-to-end equivalence counterexample + regression matrix.
+ *
+ * The PR-G2B.1 gate was built on a Fréchet/Hausdorff traversal-distance
+ * criterion. Probing showed no distance metric can satisfy the full invariant:
+ *
+ *   - A *reversal* on a straight line has **zero** perpendicular deviation, so
+ *     its continuous Fréchet distance to the trivially-collapsed path is 0 — a
+ *     distance gate accepts it.
+ *   - An *overshoot* (past the endpoint then back) likewise has 0 Fréchet.
+ *   - Meanwhile a legitimate *collinear re-split* must be accepted, which a
+ *     vertex-DP Fréchet rejects (it compares ordered vertices, not geometry).
+ *
+ * The current gate therefore uses two independent certificates:
+ *
+ *   (1) a **structural turning signature** — each maximal straight run is
+ *       reduced to its start, every reversal vertex, and its end; this is the
+ *       only signal that distinguishes a merge from a backtrack; and
+ *   (2) a **symmetric Hausdorff** certificate — catches perpendicular
+ *       excursions beyond the budget even when the structure matches.
+ *
+ * This matrix pins the behaviour of that two-certificate gate on the exact
+ * cases that motivated the redesign, at the tolerances a correct gate must be
+ * sound at, and cross-checks each case against the independent oracle.
+ */
+describe('PR-G2B.2 §2: equivalence counterexample matrix (both certificates)', () => {
+  // Mismatched pairs the gate MUST reject (`false`). Each is a rewrite that a
+  // naive distance/vertex gate wrongly accepts.
+  const mustReject: Array<{ ref: string; cand: string; why: string }> = [
+    // Reversal: zero perpendicular deviation, 0 continuous Fréchet.
+    { ref: 'M0 0H10H5', cand: 'M0 0H5', why: 'reversal H10H5→H5' },
+    { ref: 'M0 0V10V5', cand: 'M0 0V5', why: 'reversal V10V5→V5' },
+    // Overshoot past the endpoint then back: also 0 Fréchet.
+    { ref: 'M0 0H10H10.5H10H20', cand: 'M0 0H20', why: 'overshoot H10.5' },
+    // Backtrack to start then out again.
+    { ref: 'M0 0H10H0H7', cand: 'M0 0H7', why: 'backtrack to start' },
+    // Interior dip whose net travel stays forward.
+    { ref: 'M0 0H4.25H2.75H7.25', cand: 'M0 0H7.25', why: 'dip-then-recover' },
+    // Trailing backtrack (alignment bug: ref ends at 10, cand ends at 10 but
+    // the ref has an extra reversal + return that must not be dropped).
+    {
+      ref: 'M0 0L5 0L10 0L5 0',
+      cand: 'M0 0L5 0L10 0',
+      why: 'trailing backtrack 10→5',
+    },
+    // Perpendicular excursion beyond budget (structure matches; Hausdorff
+    // certificate rejects). tol 0.1:
+    { ref: 'M0 0L10 0.13L30 0', cand: 'M0 0L30 0', why: 'perp 0.13 > 0.1' },
+    { ref: 'M0 0L10 0.12L30 0', cand: 'M0 0L30 0', why: 'perp 0.12 > 0.1' },
+  ];
+
+  // Pairs the gate MUST accept (`true`): representation-only, collinear
+  // re-splits, and monotone merges. These are what a vertex-DP gate rejects.
+  const mustAccept: Array<{ a: string; b: string; why: string }> = [
+    { a: 'M0 0H10', b: 'M0 0L10 0', why: 'H vs L re-spelling' },
+    { a: 'M0 0L5 0L10 0', b: 'M0 0L10 0', why: 'collinear re-split 5,10→10' },
+    { a: 'M0 0H5H10', b: 'M0 0H10', why: 'ascending merge' },
+    { a: 'M0 0l1 0l1 0', b: 'M0 0l2 0', why: 'ascending relative split' },
+    { a: 'M0 0h10', b: 'M0 0H10', why: 'relative vs absolute' },
+    { a: 'M0 0H10V10L0 0Z', b: 'M0 0H10V10Z', why: 'implied close' },
+    { a: 'M0 0H10H5', b: 'M0 0h10h-5', why: 'same reversal, re-spelled' },
+    { a: 'M0 0L10 0.08L30 0', b: 'M0 0L30 0', why: 'perp 0.08 ≤ tol' },
+  ];
+
+  // Angle 0 in radians (radians are dimensionless); tolerance the near-collinear
+  // accept cases are evaluated at.
+  const PERP_TOL = 0.1;
+
+  it.each(mustReject)(
+    'rejects $why (both certificates fire or one does)',
+    ({ ref, cand, why }) => {
+      for (const tol of TIGHT) {
+        expect([why, pathsEquivalent(parse(ref), parse(cand), tol)]).toEqual([
+          why,
+          false,
+        ]);
+      }
+    }
+  );
+
+  it.each(mustAccept)('accepts $why', ({ a, b, why }) => {
+    const tol = why.startsWith('perp 0.08') ? PERP_TOL : 1e-9;
+    expect([why, pathsEquivalent(parse(a), parse(b), tol)]).toEqual([
+      why,
+      true,
+    ]);
+  });
+
+  it('is symmetric: greedy order does not change the verdict', () => {
+    // The gate must be a symmetric relation; swapping the arguments must never
+    // flip the verdict.
+    for (const { ref, cand } of mustReject) {
+      for (const tol of TIGHT) {
+        expect(pathsEquivalent(parse(ref), parse(cand), tol)).toBe(
+          pathsEquivalent(parse(cand), parse(ref), tol)
+        );
+      }
+    }
+    for (const { a, b } of mustAccept) {
+      expect(pathsEquivalent(parse(a), parse(b), PERP_TOL)).toBe(
+        pathsEquivalent(parse(b), parse(a), PERP_TOL)
+      );
+    }
+  });
+
+  it('agrees with the independent oracle on every reject case', () => {
+    // Each rejected candidate either fails structure (oracle: not a monotone
+    // reshape) or fails geometry (oracle deviation > budget). Never both-oracle-
+    // accept, which would mean the gate is unsound relative to the oracle.
+    for (const { ref, cand } of mustReject) {
+      for (const tol of TIGHT) {
+        if (pathVertices(ref).length < 2) continue;
+        const structural = isMonotoneReshapeOf(ref, cand, tol);
+        const geom =
+          polylineDeviation(pathVertices(ref), pathVertices(cand)) <= tol;
+        // If the oracle would call it equivalent on BOTH axes, the case is not
+        // a real counterexample — guard against a stale matrix entry.
+        expect(structural && geom).toBe(false);
+      }
+    }
+  });
+
+  it('production never emits any rejected candidate across precisions', () => {
+    // optimizePathData must never produce a candidate the matrix marks unsafe.
+    for (const { ref, cand } of mustReject) {
+      for (const precision of [0, 1, 2, 3]) {
+        const out = optimizePathData(ref, { precision }).data;
+        // The dangerous rewrite is never the chosen output.
+        expect(out).not.toBe(cand);
+        // The output is still equivalent to the source at the gate budget for
+        // this precision (rounding may move coordinates within that budget).
+        expect(
+          pathsEquivalent(parse(ref), parse(out), gateTolerance(precision))
+        ).toBe(true);
+      }
+    }
+  });
+});
+
+/**
+ * PR-G2B.2 §5 — the equivalence gate is bounded (no O(n²) blow-up).
+ *
+ * The structural turning-signature certificate runs in linear time on the full
+ * item list, so reversals are always caught exactly regardless of size. The
+ * geometric Hausdorff certificate is O(n²) in traversal length and is therefore
+ * uniformly subsampled to a fixed cap (`MAX_HAUSDORFF_POINTS`) before it runs.
+ * Without the cap, an adversarial path with tens of thousands of collinear
+ * vertices would escalate the gate from linear to quadratic time (a DoS
+ * amplifier on top of the token budget). This pins both the bound and that the
+ * subsampled gate is still sound on the structural cases.
+ */
+describe('PR-G2B.2 §5: the gate is bounded and stays sound on large inputs', () => {
+  // Many collinear vertices that merge into one straight run (structural match)
+  // but with a tiny interior wiggle, so the geometric certificate actually runs
+  // over a long traversal.
+  const wiggle = (n: number, amp: number): string => {
+    let d = 'M0 0';
+    let x = 0;
+    for (let i = 0; i < n; i++) {
+      x += 1;
+      d += `L${x} ${i % 2 ? amp : 0}`;
+    }
+    return d;
+  };
+
+  it('evaluates a very long traversal without quadratic blow-up', () => {
+    // 40k segments would be ~1.6 billion point-segment ops without the cap and
+    // is deliberately below the parser token budget. The bounded gate must
+    // complete quickly (assert generously to avoid CI flakiness).
+    const a = wiggle(40_000, 0);
+    const b = wiggle(40_000, 0.0005);
+    const start = Date.now();
+    const result = pathsEquivalent(parse(a), parse(b), 2e-3);
+    const elapsed = Date.now() - start;
+    // Within-budget wiggle → equivalent under the subsampled Hausdorff.
+    expect(result).toBe(true);
+    // Bounded work: a generous ceiling that the unbounded O(n²) path exceeds.
+    expect(elapsed).toBeLessThan(5_000);
+  });
+
+  it('still rejects a reversal far larger than the subsample cap', () => {
+    // 5k ascending steps then a full backtrack: the structural certificate
+    // catches this exactly even though the Hausdorff certificate is subsampled.
+    const ascending = Array.from({ length: 5_000 }, (_, i) => `H${i + 1}`);
+    const ref = `M0 0${ascending.join('')}H0`;
+    const cand = 'M0 0H0';
+    expect(pathsEquivalent(parse(ref), parse(cand), 1e-6)).toBe(false);
+  });
+});
