@@ -79,8 +79,8 @@ async function testWebpackPlugin() {
     );
 
     // Test 3: Different framework support
-    const vuePlugin = new SvgerWebpackPlugin({ framework: 'vue' });
-    const angularPlugin = new SvgerWebpackPlugin({ framework: 'angular' });
+    new SvgerWebpackPlugin({ framework: 'vue' });
+    new SvgerWebpackPlugin({ framework: 'angular' });
 
     console.log('  ✅ Multiple frameworks supported');
 
@@ -118,7 +118,7 @@ async function testVitePlugin() {
     );
 
     // Test 2: Virtual modules support
-    const virtualPlugin = svgerVitePlugin({
+    svgerVitePlugin({
       virtual: true,
     });
 
@@ -161,7 +161,7 @@ async function testRollupPlugin() {
     );
 
     // Test 2: Source maps support
-    const pluginWithSourceMap = svgerRollupPlugin({
+    svgerRollupPlugin({
       sourcemap: true,
     });
 
@@ -199,7 +199,7 @@ async function testNextJsPlugin() {
     );
 
     // Test 2: Standalone plugin
-    const plugin = new SvgerNextJsPlugin({
+    new SvgerNextJsPlugin({
       source: sourceDir,
       output: outputDir,
     });
@@ -245,7 +245,7 @@ async function testJestPreset() {
     );
 
     // Test 3: Custom transformer factory
-    const customTransformer = createJestTransformer({
+    createJestTransformer({
       framework: 'react',
       typescript: true,
     });

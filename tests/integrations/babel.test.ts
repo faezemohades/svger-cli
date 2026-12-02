@@ -157,8 +157,9 @@ describe('Babel integration (behavioral)', () => {
   });
 
   it('threads svgerOptimizationLevel to the processor', async () => {
-    const { svgProcessor } =
-      await import('../../src/processors/svg-processor.js');
+    const { svgProcessor } = await import(
+      '../../src/processors/svg-processor.js'
+    );
     const realGenerate = svgProcessor.generateComponent.bind(svgProcessor);
     const seen: Array<Record<string, unknown>> = [];
     const spy = jest

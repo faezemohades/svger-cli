@@ -106,8 +106,9 @@ describe('Webpack integration (behavioral)', () => {
   });
 
   it('threads svgerOptimizationLevel to the processor (plugin path)', async () => {
-    const { svgProcessor } =
-      await import('../../src/processors/svg-processor.js');
+    const { svgProcessor } = await import(
+      '../../src/processors/svg-processor.js'
+    );
     const realProcess = svgProcessor.processSVGFile.bind(svgProcessor);
     const seen: Array<Record<string, unknown>> = [];
     const spy = jest

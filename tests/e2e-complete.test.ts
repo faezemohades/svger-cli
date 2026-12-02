@@ -334,8 +334,7 @@ async function testErrorHandling() {
         out: outDir,
         config: { framework: 'react', typescript: true },
       }),
-    error =>
-      (error as { code?: string } | null)?.code === 'E_INVALID_SVG_XML'
+    error => (error as { code?: string } | null)?.code === 'E_INVALID_SVG_XML'
   );
   if (await FileSystem.exists(outDir)) {
     throw new Error('Invalid SVG input must not create output artifacts');
