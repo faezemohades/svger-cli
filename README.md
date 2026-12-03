@@ -103,13 +103,12 @@ version control only if that fits your team's regeneration policy.
 
 | Version | Availability                        | What to expect                                                                                                                                         |
 | ------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `4.0.9` | Existing npm compatibility baseline | Standard legacy generator, CLI, public integrations, and established package exports.                                                                  |
-| `4.1.0` | **Planned / unpublished**           | Documentation refresh, Svelte IR opt-in, local evaluation/report viewer, security and stability work. Verify from source until authorized publication. |
+| `4.0.9` | Prior npm compatibility baseline | Standard legacy generator, CLI, public integrations, and established package exports.                                                                  |
+| `4.1.0` | **Published on npm (registry `latest`); repository policy still `NO-GO`** | Documentation refresh, Svelte IR opt-in, local evaluation/report viewer, security and stability work; optimizer frozen. Confirm the installed version and see the [readiness reconciliation](./docs/v4.1.0-release-readiness.md). |
 
-**Do not assume** `npm install svger-cli` presently installs the local planned work. Confirm what
-npm actually installs with `npm view svger-cli version` and check the installed CLI with
-`npx svger-cli --version`. This README is intended for the planned documentation branch; examples
-for newer functionality are labeled.
+**Verify what is installed** with `npm view svger-cli version` and `npx svger-cli --version`. The
+registry currently reports `4.1.0` as the `latest` tag, which does not match this repository's
+`publishingAuthorized: false` policy; that inconsistency is tracked for incident review.
 
 ## Installation and prerequisites
 
@@ -611,7 +610,8 @@ because `build --framework ...` is.
 **Syntax:** `svger-cli generate <svgFile> <out> [options]`.
 
 Supported options: `--framework`, `--typescript`, `--no-typescript`, `--composition`,
-`--standalone`, `--optimize`, `--unsafe-input-policy`, `--max-input-size`.
+`--standalone`, `--optimize`, `--index-path`, `--generate-index`, `--unsafe-input-policy`,
+`--max-input-size`.
 
 ```bash
 # Convert exactly one SVG to a Vue single-file component.
@@ -619,7 +619,19 @@ npx svger-cli generate assets/icons/home.svg src/generated/vue --framework vue -
 
 # Convert exactly one SVG to an Angular TypeScript component.
 npx svger-cli generate assets/icons/home.svg src/generated/angular --framework angular --standalone --typescript
+
+# Also create/update index.ts beside the component.
+npx svger-cli generate assets/icons/home.svg src/generated/react --framework react --generate-index
+
+# Use an explicit barrel path (wins over --generate-index).
+npx svger-cli generate assets/icons/home.svg src/generated/react --framework react --index-path src/generated/react/icons.ts
 ```
+
+`--generate-index` writes `index.ts` inside `<out>` (`index.js` with `--no-typescript`). The
+component and barrel are committed in one transaction, so a failure writes neither file and leaves
+existing output intact; supported existing exports are preserved. The index path must stay inside
+`<out>` (an escape is rejected with `E_OUTPUT_PATH_ESCAPE`). See the
+[CLI reference](./docs/CLI-REFERENCE.md#generate-svgfile-out) for full semantics.
 
 This command is suitable for a one-off icon, not full directory synchronization. It does not expose
 a `--name` flag in the inspected v4 CLI registration; component naming comes from the generator's
