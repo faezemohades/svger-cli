@@ -13,7 +13,7 @@ BASE = "https://faezemohades.github.io/svger-cli/"
 PAGES = {
     "index": ("SVG to component documentation", "Learn to generate framework components from SVG files with SVGER-CLI.", """
 <p class="lead">SVGER-CLI converts admitted SVG files into source components for React, React Native, Vue, Angular, Svelte, Solid, Preact, Lit, and browser-native JavaScript.</p>
-<div class="callout"><strong>Release status:</strong> version 4.1.0 is published on npm. This site documents source behavior for that version; check the npm registry for the exact version available to your account. Optimizer development is frozen for this milestone.</div>
+<div class="callout"><strong>Release status:</strong> version 4.1.1 is the current npm <code>latest</code> (published 2026-12-03) under SEC-INC-001 closure. This site documents source behavior for that version; check the npm registry for the exact version available to your account. Optimizer development is frozen for this milestone.</div>
 <h2>Start with a workflow</h2><p>Install the CLI, select a target framework, build a directory, and compile the generated files in the consuming application. SVGER generates source; it does not install framework runtimes.</p>
 <pre><code>npm install --save-dev svger-cli
 npx svger build ./icons ./src/components/icons --framework react --typescript</code></pre>
@@ -186,7 +186,7 @@ def shell(slug, title, description, body):
 <form id="site-search" role="search"><label class="visually-hidden" for="search-query">Search documentation</label><input id="search-query" type="search" placeholder="Search docs" autocomplete="off"><button>Search</button><ul id="search-results" hidden></ul></form></header>
 <main id="main"><p class="eyebrow">Documentation · source-candidate behavior</p><h1>{escape(title)}</h1>{body}
 <p class="source-link">Related source and version caveats: <a href="https://github.com/faezemohades/svger-cli">SVGER-CLI repository</a>.</p></main>
-<footer><p>Static documentation, no telemetry. Benchmark runs only on request through the local companion. Documents source behavior for version 4.1.0; check the npm registry for the version available to your account.</p><a href="index.html">Documentation home</a></footer>
+<footer><p>Static documentation, no telemetry. Benchmark runs only on request through the local companion. Documents source behavior for version 4.1.1; check the npm registry for the version available to your account.</p><a href="index.html">Documentation home</a></footer>
 <script src="search.js" defer></script>{'<script src="benchmark.js" defer></script>' if slug == 'benchmark' else ''}</body></html>'''
 
 SITE.mkdir(parents=True, exist_ok=True)

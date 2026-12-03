@@ -103,12 +103,14 @@ version control only if that fits your team's regeneration policy.
 
 | Version | Availability                        | What to expect                                                                                                                                         |
 | ------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `4.0.9` | Prior npm compatibility baseline | Standard legacy generator, CLI, public integrations, and established package exports.                                                                  |
-| `4.1.0` | **Published on npm (registry `latest`); repository policy still `NO-GO`** | Documentation refresh, Svelte IR opt-in, local evaluation/report viewer, security and stability work; optimizer frozen. Confirm the installed version and see the [readiness reconciliation](./docs/v4.1.0-release-readiness.md). |
+| `4.1.1` | **Current npm `latest` (published 2026-12-03)** | Latest release: release hardening (safe-path SEC-INC-001 fixes), Svelte IR opt-in, local evaluation/report viewer, security and stability work. Published under the authorized, guarded release policy. |
+| `4.1.0` | Prior npm release                   | Documentation refresh and local evaluation tooling (pre-hardening).                                                                                    |
+| `4.0.9` | Prior npm compatibility baseline    | Standard legacy generator, CLI, public integrations, and established package exports.                                                                  |
 
 **Verify what is installed** with `npm view svger-cli version` and `npx svger-cli --version`. The
-registry currently reports `4.1.0` as the `latest` tag, which does not match this repository's
-`publishingAuthorized: false` policy; that inconsistency is tracked for incident review.
+registry reports `4.1.1` as the `latest` tag, consistent with this repository's
+`governance/release-policy.json`, which is now authorized (`publishingAuthorized: true`) following
+SEC-INC-001 closure. See the [release readiness record](./docs/v4.1.0-release-readiness.md).
 
 ## Installation and prerequisites
 
