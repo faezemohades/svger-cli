@@ -2,6 +2,7 @@ import { constants, promises as fs } from 'fs';
 import path from 'path';
 import { randomUUID } from 'crypto';
 import { DiagnosticError, ExitCode } from '../contracts/diagnostics.js';
+import { getPackageInfo } from '../utils/package-info.js';
 
 export type MigrationTarget = 'config' | 'imports' | 'plugins';
 
@@ -61,7 +62,9 @@ function migrateConfigObject(
       : [output.plugin];
   }
   delete output.plugin;
-  output.version = '4.1.0';
+  // Stamp the config-schema version with the toolkit that last wrote it so the
+  // recorded version tracks the package version automatically.
+  output.version = getPackageInfo().version;
   return output;
 }
 

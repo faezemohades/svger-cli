@@ -1,0 +1,1051 @@
+{
+  "schemaVersion": 1,
+  "package": "svger-cli@4.1.1",
+  "summary": {
+    "filename": "svger-cli-4.1.1.tgz",
+    "packedBytes": 328114,
+    "unpackedBytes": 1262525,
+    "entryCount": 164,
+    "groups": {
+      ".svgerconfig.example.json": 1,
+      "CHANGELOG.md": 1,
+      "LICENSE": 1,
+      "PRIVACY.md": 1,
+      "README.md": 1,
+      "SECURITY.md": 1,
+      "bin": 2,
+      "dist": 144,
+      "docs": 9,
+      "examples": 2,
+      "package.json": 1
+    }
+  },
+  "intentionalLargeGroups": {
+    "assets": "The development SVG corpus is retained in the source repository for local benchmarks and excluded from npm packages.",
+    "docs": "A curated set of user-facing Markdown supports offline package documentation; generated API media and internal archives are excluded."
+  },
+  "budgets": {
+    "approvedBaseline": {
+      "entryCount": 757,
+      "packedBytes": 616992,
+      "intentionalAssetCount": 0,
+      "growthTolerance": 0.05
+    },
+    "maximumEntryCount": 794,
+    "maximumPackedBytes": 640623
+  },
+  "forbiddenContentReview": {
+    "baselines": false,
+    "compatibilityReports": false,
+    "coverage": false,
+    "developmentGitHubFiles": false,
+    "generatedApiDocs": false,
+    "internalDocArchive": false,
+    "internalReports": false,
+    "sourceMaps": false,
+    "sourceTree": false,
+    "testFixtures": false,
+    "tests": false,
+    "temporaryOutput": false
+  },
+  "npmPackDryRun": {
+    "id": "svger-cli@4.1.1",
+    "name": "svger-cli",
+    "version": "4.1.1",
+    "size": 328114,
+    "unpackedSize": 1262525,
+    "shasum": "ee9a3d1f64759688dc76167bea31f76897c0cedd",
+    "integrity": "sha512-J0xPSBNPuDZ5j+CYl5FWqw/b0OyK6H3391VlfKmLMWZg+7yd0xNGisUhUko+2Vk0GNzkWLNdk/gXtrB8E4mdOw==",
+    "filename": "svger-cli-4.1.1.tgz",
+    "files": [
+      {
+        "path": ".svgerconfig.example.json",
+        "size": 2616,
+        "mode": 420
+      },
+      {
+        "path": "CHANGELOG.md",
+        "size": 65872,
+        "mode": 420
+      },
+      {
+        "path": "LICENSE",
+        "size": 1070,
+        "mode": 420
+      },
+      {
+        "path": "PRIVACY.md",
+        "size": 1778,
+        "mode": 420
+      },
+      {
+        "path": "README.md",
+        "size": 83554,
+        "mode": 420
+      },
+      {
+        "path": "SECURITY.md",
+        "size": 3305,
+        "mode": 420
+      },
+      {
+        "path": "bin/svg-tool.js",
+        "size": 46,
+        "mode": 493
+      },
+      {
+        "path": "bin/test-svger.js",
+        "size": 4564,
+        "mode": 493
+      },
+      {
+        "path": "dist/application/artifact-contract.js",
+        "size": 4770,
+        "mode": 420
+      },
+      {
+        "path": "dist/application/bounded-scheduler.js",
+        "size": 2443,
+        "mode": 420
+      },
+      {
+        "path": "dist/application/build-plan.js",
+        "size": 6071,
+        "mode": 420
+      },
+      {
+        "path": "dist/application/command.d.ts",
+        "size": 356,
+        "mode": 420
+      },
+      {
+        "path": "dist/application/command.js",
+        "size": 133,
+        "mode": 420
+      },
+      {
+        "path": "dist/application/index-barrel.d.ts",
+        "size": 4024,
+        "mode": 420
+      },
+      {
+        "path": "dist/application/index-barrel.js",
+        "size": 10589,
+        "mode": 420
+      },
+      {
+        "path": "dist/application/output-transaction.d.ts",
+        "size": 1797,
+        "mode": 420
+      },
+      {
+        "path": "dist/application/output-transaction.js",
+        "size": 27003,
+        "mode": 420
+      },
+      {
+        "path": "dist/application/source-discovery.js",
+        "size": 4927,
+        "mode": 420
+      },
+      {
+        "path": "dist/application/svg-compiler-application-service.d.ts",
+        "size": 2284,
+        "mode": 420
+      },
+      {
+        "path": "dist/application/svg-compiler-application-service.js",
+        "size": 23381,
+        "mode": 420
+      },
+      {
+        "path": "dist/builder.d.ts",
+        "size": 1343,
+        "mode": 420
+      },
+      {
+        "path": "dist/builder.js",
+        "size": 3675,
+        "mode": 420
+      },
+      {
+        "path": "dist/cache/content-addressable-cache.d.ts",
+        "size": 1730,
+        "mode": 420
+      },
+      {
+        "path": "dist/cache/content-addressable-cache.js",
+        "size": 7128,
+        "mode": 420
+      },
+      {
+        "path": "dist/clean.d.ts",
+        "size": 394,
+        "mode": 420
+      },
+      {
+        "path": "dist/clean.js",
+        "size": 746,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli.js",
+        "size": 27294,
+        "mode": 420
+      },
+      {
+        "path": "dist/commands/build-command.d.ts",
+        "size": 1734,
+        "mode": 420
+      },
+      {
+        "path": "dist/commands/build-command.js",
+        "size": 3280,
+        "mode": 420
+      },
+      {
+        "path": "dist/commands/migrate-command.d.ts",
+        "size": 362,
+        "mode": 420
+      },
+      {
+        "path": "dist/commands/migrate-command.js",
+        "size": 700,
+        "mode": 420
+      },
+      {
+        "path": "dist/commands/operational-commands.d.ts",
+        "size": 5681,
+        "mode": 420
+      },
+      {
+        "path": "dist/commands/operational-commands.js",
+        "size": 14705,
+        "mode": 420
+      },
+      {
+        "path": "dist/commands/recover-command.d.ts",
+        "size": 420,
+        "mode": 420
+      },
+      {
+        "path": "dist/commands/recover-command.js",
+        "size": 542,
+        "mode": 420
+      },
+      {
+        "path": "dist/compiler/create-svg-compiler.d.ts",
+        "size": 806,
+        "mode": 420
+      },
+      {
+        "path": "dist/compiler/create-svg-compiler.js",
+        "size": 2891,
+        "mode": 420
+      },
+      {
+        "path": "dist/compiler/ir-v1.js",
+        "size": 8219,
+        "mode": 420
+      },
+      {
+        "path": "dist/compiler/lower-svg-document-to-ir.js",
+        "size": 5310,
+        "mode": 420
+      },
+      {
+        "path": "dist/compiler/svelte-ir-emitter.js",
+        "size": 7056,
+        "mode": 420
+      },
+      {
+        "path": "dist/config.js",
+        "size": 1525,
+        "mode": 420
+      },
+      {
+        "path": "dist/configuration/resolver.d.ts",
+        "size": 820,
+        "mode": 420
+      },
+      {
+        "path": "dist/configuration/resolver.js",
+        "size": 8567,
+        "mode": 420
+      },
+      {
+        "path": "dist/contracts/diagnostics.d.ts",
+        "size": 2096,
+        "mode": 420
+      },
+      {
+        "path": "dist/contracts/diagnostics.js",
+        "size": 6049,
+        "mode": 420
+      },
+      {
+        "path": "dist/contracts/reporting.d.ts",
+        "size": 1662,
+        "mode": 420
+      },
+      {
+        "path": "dist/contracts/reporting.js",
+        "size": 3271,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/enhanced-plugin-manager.d.ts",
+        "size": 3086,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/enhanced-plugin-manager.js",
+        "size": 15785,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/error-handler.d.ts",
+        "size": 2068,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/error-handler.js",
+        "size": 8987,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/framework-templates.d.ts",
+        "size": 1628,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/framework-templates.js",
+        "size": 31909,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/logger.d.ts",
+        "size": 1240,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/logger.js",
+        "size": 3306,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/performance-engine.d.ts",
+        "size": 1982,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/performance-engine.js",
+        "size": 8961,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/plugin-manager.d.ts",
+        "size": 1344,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/plugin-manager.js",
+        "size": 6519,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/style-compiler.d.ts",
+        "size": 2798,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/style-compiler.js",
+        "size": 15116,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/template-manager.d.ts",
+        "size": 1739,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/template-manager.js",
+        "size": 16397,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 10603,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 10380,
+        "mode": 420
+      },
+      {
+        "path": "dist/integrations/babel.d.ts",
+        "size": 1566,
+        "mode": 420
+      },
+      {
+        "path": "dist/integrations/babel.js",
+        "size": 11941,
+        "mode": 420
+      },
+      {
+        "path": "dist/integrations/fs-utils.d.ts",
+        "size": 3696,
+        "mode": 420
+      },
+      {
+        "path": "dist/integrations/fs-utils.js",
+        "size": 8032,
+        "mode": 420
+      },
+      {
+        "path": "dist/integrations/jest-preset.d.ts",
+        "size": 1043,
+        "mode": 420
+      },
+      {
+        "path": "dist/integrations/jest-preset.js",
+        "size": 7475,
+        "mode": 420
+      },
+      {
+        "path": "dist/integrations/nextjs.d.ts",
+        "size": 1484,
+        "mode": 420
+      },
+      {
+        "path": "dist/integrations/nextjs.js",
+        "size": 5122,
+        "mode": 420
+      },
+      {
+        "path": "dist/integrations/rollup.d.ts",
+        "size": 742,
+        "mode": 420
+      },
+      {
+        "path": "dist/integrations/rollup.js",
+        "size": 11160,
+        "mode": 420
+      },
+      {
+        "path": "dist/integrations/virtual-module.d.ts",
+        "size": 3314,
+        "mode": 420
+      },
+      {
+        "path": "dist/integrations/virtual-module.js",
+        "size": 10409,
+        "mode": 420
+      },
+      {
+        "path": "dist/integrations/vite.d.ts",
+        "size": 1381,
+        "mode": 420
+      },
+      {
+        "path": "dist/integrations/vite.js",
+        "size": 34132,
+        "mode": 420
+      },
+      {
+        "path": "dist/integrations/webpack.d.ts",
+        "size": 2164,
+        "mode": 420
+      },
+      {
+        "path": "dist/integrations/webpack.js",
+        "size": 15075,
+        "mode": 420
+      },
+      {
+        "path": "dist/io/atomic-write.d.ts",
+        "size": 218,
+        "mode": 420
+      },
+      {
+        "path": "dist/io/atomic-write.js",
+        "size": 1246,
+        "mode": 420
+      },
+      {
+        "path": "dist/lock.d.ts",
+        "size": 629,
+        "mode": 420
+      },
+      {
+        "path": "dist/lock.js",
+        "size": 2033,
+        "mode": 420
+      },
+      {
+        "path": "dist/migration/migration-toolkit.d.ts",
+        "size": 770,
+        "mode": 420
+      },
+      {
+        "path": "dist/migration/migration-toolkit.js",
+        "size": 6652,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/advanced-stages.js",
+        "size": 10012,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/attribute-cleanup-stage.js",
+        "size": 14307,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/basic-cleaner.js",
+        "size": 5564,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/collapse-useless-groups.js",
+        "size": 3208,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/command-optimizer.js",
+        "size": 11237,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/index.js",
+        "size": 1413,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/move-attrs-to-parent.js",
+        "size": 3379,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/numeric-optimizer.js",
+        "size": 11384,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/optimizer-pipeline.js",
+        "size": 2466,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/path-deduplicator.js",
+        "size": 14129,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/path-parser.js",
+        "size": 14759,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/path-shortener.js",
+        "size": 9860,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/path-simplifier.js",
+        "size": 12699,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/production-optimizer.js",
+        "size": 3794,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/remove-hidden-empty.js",
+        "size": 3707,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/remove-unused-defs.js",
+        "size": 4946,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/safe-path-optimizer.js",
+        "size": 73628,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/safe-path-stage.js",
+        "size": 9616,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/shape-conversion.js",
+        "size": 9339,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/style-optimizer.js",
+        "size": 9968,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/svg-tree-parser.js",
+        "size": 10280,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/transform-collapsing.js",
+        "size": 16094,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/transform-optimizer.js",
+        "size": 10065,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/tree-serializer.js",
+        "size": 5012,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/tree-stages.js",
+        "size": 4216,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/types.d.ts",
+        "size": 5402,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/types.js",
+        "size": 3749,
+        "mode": 420
+      },
+      {
+        "path": "dist/optimizers/xml-attribute-transform.js",
+        "size": 12871,
+        "mode": 420
+      },
+      {
+        "path": "dist/plugins/builtins.js",
+        "size": 1757,
+        "mode": 420
+      },
+      {
+        "path": "dist/plugins/color-replacer.js",
+        "size": 4418,
+        "mode": 420
+      },
+      {
+        "path": "dist/plugins/gradient-optimizer.js",
+        "size": 7549,
+        "mode": 420
+      },
+      {
+        "path": "dist/plugins/stroke-normalizer.js",
+        "size": 6378,
+        "mode": 420
+      },
+      {
+        "path": "dist/plugins/watermark-remover.js",
+        "size": 4947,
+        "mode": 420
+      },
+      {
+        "path": "dist/processors/svg-processor.d.ts",
+        "size": 4280,
+        "mode": 420
+      },
+      {
+        "path": "dist/processors/svg-processor.js",
+        "size": 8522,
+        "mode": 420
+      },
+      {
+        "path": "dist/security/input-safety.d.ts",
+        "size": 2966,
+        "mode": 420
+      },
+      {
+        "path": "dist/security/input-safety.js",
+        "size": 4532,
+        "mode": 420
+      },
+      {
+        "path": "dist/security/svg-xml-safety.js",
+        "size": 11449,
+        "mode": 420
+      },
+      {
+        "path": "dist/services/config.d.ts",
+        "size": 1689,
+        "mode": 420
+      },
+      {
+        "path": "dist/services/config.js",
+        "size": 13286,
+        "mode": 420
+      },
+      {
+        "path": "dist/services/file-watcher.d.ts",
+        "size": 1462,
+        "mode": 420
+      },
+      {
+        "path": "dist/services/file-watcher.js",
+        "size": 6349,
+        "mode": 420
+      },
+      {
+        "path": "dist/services/svg-service.d.ts",
+        "size": 3945,
+        "mode": 420
+      },
+      {
+        "path": "dist/services/svg-service.js",
+        "size": 32056,
+        "mode": 420
+      },
+      {
+        "path": "dist/templates/ComponentTemplate.d.ts",
+        "size": 1149,
+        "mode": 420
+      },
+      {
+        "path": "dist/templates/ComponentTemplate.js",
+        "size": 1909,
+        "mode": 420
+      },
+      {
+        "path": "dist/types/index.d.ts",
+        "size": 6582,
+        "mode": 420
+      },
+      {
+        "path": "dist/types/index.js",
+        "size": 108,
+        "mode": 420
+      },
+      {
+        "path": "dist/types/integrations.d.ts",
+        "size": 7107,
+        "mode": 420
+      },
+      {
+        "path": "dist/types/integrations.js",
+        "size": 67,
+        "mode": 420
+      },
+      {
+        "path": "dist/types/plugin-system.d.ts",
+        "size": 4580,
+        "mode": 420
+      },
+      {
+        "path": "dist/types/plugin-system.js",
+        "size": 109,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/glob-match.d.ts",
+        "size": 1964,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/glob-match.js",
+        "size": 3880,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/native.d.ts",
+        "size": 3790,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/native.js",
+        "size": 11623,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/package-info.js",
+        "size": 2215,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/visual-diff.d.ts",
+        "size": 4611,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/visual-diff.js",
+        "size": 5103,
+        "mode": 420
+      },
+      {
+        "path": "dist/validation/semantic-visual-validation.d.ts",
+        "size": 2575,
+        "mode": 420
+      },
+      {
+        "path": "dist/validation/semantic-visual-validation.js",
+        "size": 8689,
+        "mode": 420
+      },
+      {
+        "path": "dist/validation/svg-component-extraction.d.ts",
+        "size": 1085,
+        "mode": 420
+      },
+      {
+        "path": "dist/validation/svg-component-extraction.js",
+        "size": 48564,
+        "mode": 420
+      },
+      {
+        "path": "dist/watch.d.ts",
+        "size": 906,
+        "mode": 420
+      },
+      {
+        "path": "dist/watch.js",
+        "size": 4198,
+        "mode": 420
+      },
+      {
+        "path": "docs/FRAMEWORK-GUIDE.md",
+        "size": 7861,
+        "mode": 420
+      },
+      {
+        "path": "docs/INTEGRATIONS.md",
+        "size": 14763,
+        "mode": 420
+      },
+      {
+        "path": "docs/MIGRATION-4.0.0.md",
+        "size": 7187,
+        "mode": 420
+      },
+      {
+        "path": "docs/OPTIONAL-DEPENDENCIES.md",
+        "size": 6015,
+        "mode": 420
+      },
+      {
+        "path": "docs/PIPELINE-INTEGRATION.md",
+        "size": 11858,
+        "mode": 420
+      },
+      {
+        "path": "docs/QUICK-REFERENCE.md",
+        "size": 6196,
+        "mode": 420
+      },
+      {
+        "path": "docs/README.md",
+        "size": 4151,
+        "mode": 420
+      },
+      {
+        "path": "docs/SAMPLE-SVGS-TESTING.md",
+        "size": 3146,
+        "mode": 420
+      },
+      {
+        "path": "docs/SUPPORT-MATRIX.md",
+        "size": 3737,
+        "mode": 420
+      },
+      {
+        "path": "examples/vite.config.example.js",
+        "size": 2292,
+        "mode": 420
+      },
+      {
+        "path": "examples/webpack.config.example.js",
+        "size": 2068,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 17027,
+        "mode": 420
+      }
+    ],
+    "entryCount": 164,
+    "bundled": []
+  },
+  "tarEntries": [
+    "package/LICENSE",
+    "package/dist/optimizers/advanced-stages.js",
+    "package/dist/application/artifact-contract.js",
+    "package/dist/io/atomic-write.js",
+    "package/dist/optimizers/attribute-cleanup-stage.js",
+    "package/dist/integrations/babel.js",
+    "package/dist/optimizers/basic-cleaner.js",
+    "package/dist/application/bounded-scheduler.js",
+    "package/dist/commands/build-command.js",
+    "package/dist/application/build-plan.js",
+    "package/dist/builder.js",
+    "package/dist/plugins/builtins.js",
+    "package/dist/clean.js",
+    "package/dist/cli.js",
+    "package/dist/optimizers/collapse-useless-groups.js",
+    "package/dist/plugins/color-replacer.js",
+    "package/dist/optimizers/command-optimizer.js",
+    "package/dist/application/command.js",
+    "package/dist/templates/ComponentTemplate.js",
+    "package/dist/config.js",
+    "package/dist/services/config.js",
+    "package/dist/cache/content-addressable-cache.js",
+    "package/dist/compiler/create-svg-compiler.js",
+    "package/dist/contracts/diagnostics.js",
+    "package/dist/core/enhanced-plugin-manager.js",
+    "package/dist/core/error-handler.js",
+    "package/dist/services/file-watcher.js",
+    "package/dist/core/framework-templates.js",
+    "package/dist/integrations/fs-utils.js",
+    "package/dist/utils/glob-match.js",
+    "package/dist/plugins/gradient-optimizer.js",
+    "package/dist/application/index-barrel.js",
+    "package/dist/index.js",
+    "package/dist/optimizers/index.js",
+    "package/dist/types/index.js",
+    "package/dist/security/input-safety.js",
+    "package/dist/types/integrations.js",
+    "package/dist/compiler/ir-v1.js",
+    "package/dist/integrations/jest-preset.js",
+    "package/dist/lock.js",
+    "package/dist/core/logger.js",
+    "package/dist/compiler/lower-svg-document-to-ir.js",
+    "package/dist/commands/migrate-command.js",
+    "package/dist/migration/migration-toolkit.js",
+    "package/dist/optimizers/move-attrs-to-parent.js",
+    "package/dist/utils/native.js",
+    "package/dist/integrations/nextjs.js",
+    "package/dist/optimizers/numeric-optimizer.js",
+    "package/dist/commands/operational-commands.js",
+    "package/dist/optimizers/optimizer-pipeline.js",
+    "package/dist/application/output-transaction.js",
+    "package/dist/utils/package-info.js",
+    "package/dist/optimizers/path-deduplicator.js",
+    "package/dist/optimizers/path-parser.js",
+    "package/dist/optimizers/path-shortener.js",
+    "package/dist/optimizers/path-simplifier.js",
+    "package/dist/core/performance-engine.js",
+    "package/dist/core/plugin-manager.js",
+    "package/dist/types/plugin-system.js",
+    "package/dist/optimizers/production-optimizer.js",
+    "package/dist/commands/recover-command.js",
+    "package/dist/optimizers/remove-hidden-empty.js",
+    "package/dist/optimizers/remove-unused-defs.js",
+    "package/dist/contracts/reporting.js",
+    "package/dist/configuration/resolver.js",
+    "package/dist/integrations/rollup.js",
+    "package/dist/optimizers/safe-path-optimizer.js",
+    "package/dist/optimizers/safe-path-stage.js",
+    "package/dist/validation/semantic-visual-validation.js",
+    "package/dist/optimizers/shape-conversion.js",
+    "package/dist/application/source-discovery.js",
+    "package/dist/plugins/stroke-normalizer.js",
+    "package/dist/core/style-compiler.js",
+    "package/dist/optimizers/style-optimizer.js",
+    "package/dist/compiler/svelte-ir-emitter.js",
+    "package/dist/application/svg-compiler-application-service.js",
+    "package/dist/validation/svg-component-extraction.js",
+    "package/dist/processors/svg-processor.js",
+    "package/dist/services/svg-service.js",
+    "package/bin/svg-tool.js",
+    "package/dist/optimizers/svg-tree-parser.js",
+    "package/dist/security/svg-xml-safety.js",
+    "package/dist/core/template-manager.js",
+    "package/bin/test-svger.js",
+    "package/dist/optimizers/transform-collapsing.js",
+    "package/dist/optimizers/transform-optimizer.js",
+    "package/dist/optimizers/tree-serializer.js",
+    "package/dist/optimizers/tree-stages.js",
+    "package/dist/optimizers/types.js",
+    "package/dist/integrations/virtual-module.js",
+    "package/dist/utils/visual-diff.js",
+    "package/examples/vite.config.example.js",
+    "package/dist/integrations/vite.js",
+    "package/dist/watch.js",
+    "package/dist/plugins/watermark-remover.js",
+    "package/examples/webpack.config.example.js",
+    "package/dist/integrations/webpack.js",
+    "package/dist/optimizers/xml-attribute-transform.js",
+    "package/.svgerconfig.example.json",
+    "package/package.json",
+    "package/CHANGELOG.md",
+    "package/docs/FRAMEWORK-GUIDE.md",
+    "package/docs/INTEGRATIONS.md",
+    "package/docs/MIGRATION-4.0.0.md",
+    "package/docs/OPTIONAL-DEPENDENCIES.md",
+    "package/docs/PIPELINE-INTEGRATION.md",
+    "package/PRIVACY.md",
+    "package/docs/QUICK-REFERENCE.md",
+    "package/docs/README.md",
+    "package/README.md",
+    "package/docs/SAMPLE-SVGS-TESTING.md",
+    "package/SECURITY.md",
+    "package/docs/SUPPORT-MATRIX.md",
+    "package/dist/io/atomic-write.d.ts",
+    "package/dist/integrations/babel.d.ts",
+    "package/dist/commands/build-command.d.ts",
+    "package/dist/builder.d.ts",
+    "package/dist/clean.d.ts",
+    "package/dist/application/command.d.ts",
+    "package/dist/templates/ComponentTemplate.d.ts",
+    "package/dist/services/config.d.ts",
+    "package/dist/cache/content-addressable-cache.d.ts",
+    "package/dist/compiler/create-svg-compiler.d.ts",
+    "package/dist/contracts/diagnostics.d.ts",
+    "package/dist/core/enhanced-plugin-manager.d.ts",
+    "package/dist/core/error-handler.d.ts",
+    "package/dist/services/file-watcher.d.ts",
+    "package/dist/core/framework-templates.d.ts",
+    "package/dist/integrations/fs-utils.d.ts",
+    "package/dist/utils/glob-match.d.ts",
+    "package/dist/application/index-barrel.d.ts",
+    "package/dist/index.d.ts",
+    "package/dist/types/index.d.ts",
+    "package/dist/security/input-safety.d.ts",
+    "package/dist/types/integrations.d.ts",
+    "package/dist/integrations/jest-preset.d.ts",
+    "package/dist/lock.d.ts",
+    "package/dist/core/logger.d.ts",
+    "package/dist/commands/migrate-command.d.ts",
+    "package/dist/migration/migration-toolkit.d.ts",
+    "package/dist/utils/native.d.ts",
+    "package/dist/integrations/nextjs.d.ts",
+    "package/dist/commands/operational-commands.d.ts",
+    "package/dist/application/output-transaction.d.ts",
+    "package/dist/core/performance-engine.d.ts",
+    "package/dist/core/plugin-manager.d.ts",
+    "package/dist/types/plugin-system.d.ts",
+    "package/dist/commands/recover-command.d.ts",
+    "package/dist/contracts/reporting.d.ts",
+    "package/dist/configuration/resolver.d.ts",
+    "package/dist/integrations/rollup.d.ts",
+    "package/dist/validation/semantic-visual-validation.d.ts",
+    "package/dist/core/style-compiler.d.ts",
+    "package/dist/application/svg-compiler-application-service.d.ts",
+    "package/dist/validation/svg-component-extraction.d.ts",
+    "package/dist/processors/svg-processor.d.ts",
+    "package/dist/services/svg-service.d.ts",
+    "package/dist/core/template-manager.d.ts",
+    "package/dist/optimizers/types.d.ts",
+    "package/dist/integrations/virtual-module.d.ts",
+    "package/dist/utils/visual-diff.d.ts",
+    "package/dist/integrations/vite.d.ts",
+    "package/dist/watch.d.ts",
+    "package/dist/integrations/webpack.d.ts"
+  ]
+}
