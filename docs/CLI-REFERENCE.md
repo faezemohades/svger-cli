@@ -63,13 +63,42 @@ a failed generation batch does not partially replace the output set.
 ### `generate <svgFile> <out>`
 
 Generate a component from one SVG file. It supports `--framework`, `--typescript`/`--no-typescript`,
-`--composition`, `--standalone`, `--optimize`, `--unsafe-input-policy`, and `--max-input-size`.
-`--signals` is not registered for this command.
+`--composition`, `--standalone`, `--optimize`, `--index-path`, `--generate-index`,
+`--unsafe-input-policy`, and `--max-input-size`. `--signals` is not registered for this command.
 
 ```sh
 svger generate ./icons/search.svg ./src/components --framework react
 svger generate ./icons/logo.svg ./src/components --framework svelte --no-typescript
 ```
+
+#### Barrel index (`--generate-index` / `--index-path`)
+
+```sh
+# Default index.ts alongside the component:
+svger generate ./icons/search.svg ./src/components --framework react --generate-index
+
+# Explicit barrel path (takes precedence over --generate-index):
+svger generate ./icons/search.svg ./src/components --framework react --index-path ./src/components/icons.ts
+```
+
+- **Default index generation.** `--generate-index` creates or updates `index.ts` inside `<out>`
+  (e.g. `./src/components/index.ts`). With `--no-typescript` the barrel is written as `index.js`.
+- **Explicit `--index-path` precedence.** If both flags are given, the explicit `--index-path` is
+  used. The extension follows `--typescript` / `--no-typescript` (`.ts` by default, `.js` for
+  JavaScript output).
+- **Transactional writes.** The component file and the barrel are published together in a single
+  output transaction. If anything fails — an invalid index path, an unparseable existing barrel, or
+  the commit itself — **neither** file is written, and any previously published component/index is
+  left untouched.
+- **Existing exports preserved.** Updating an existing barrel preserves its supported existing
+  exports and adds this component's export; it does not replace the file wholesale.
+- **Output-path containment.** The index path must resolve **inside** the generated output
+  directory. A path that escapes it (including via a symlink) is rejected with `E_OUTPUT_PATH_ESCAPE`;
+  a path that names a directory is rejected with `E_INDEX_PATH_INVALID`. Nothing is written on
+  rejection.
+- **Failure behavior and recovery.** Because the write is transactional there is no partial state:
+  fix the reported error (for example, move the index path inside `<out>`) and re-run. Use
+  `svger recover <out>` to inspect any interrupted output transaction.
 
 ### `watch <src> <out>`
 

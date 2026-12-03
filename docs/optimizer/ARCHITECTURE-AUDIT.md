@@ -10,6 +10,14 @@ before any optimization changes. It deliberately separates what code **exists**
 from what code **runs**, and what **changes output bytes**. Every claim below
 has a reproduction command.
 
+> **Historical record — superseded for current behavior.** The findings below
+> describe `main` @ `09acb073` (2026-11-30), before the PR-D…PR-G series. The
+> production pipeline has since been extended: `aggressive`/`maximum` now also
+> register `safe-path` and `attribute-cleanup`. For the current stage matrix,
+> measured results, and freeze status see
+> [`4.1.0-FREEZE-AND-HANDOFF.md`](./4.1.0-FREEZE-AND-HANDOFF.md). Sections 1, 2,
+> 4, and 5 below should be read as audit-time snapshots, not as the present state.
+
 ---
 
 ## 0. Headline finding

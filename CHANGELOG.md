@@ -5,10 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased] — planned 4.1.0 (not published)
+## [Unreleased] — planned 4.1.0 (registry status reconciled 2026-12-03)
 
-This section describes the current development branch. Version 4.1.0 is proposed, not released; the
-legacy compiler remains the default and the release authorization gate remains disabled.
+This section describes the current development branch. The npm registry lists `svger-cli@4.1.0` as a
+published version (`latest`, published 2026-10-22) even though the repository's release-authorization
+gate remains disabled and security incident SEC-INC-001 remains open, and no matching git tag or GitHub
+release exists. This discrepancy is an unmatched publication that must be reconciled under incident
+governance before any further publication. There is **no** authorization to republish 4.1.0. See
+`docs/v4.1.0-release-readiness.md` and `docs/optimizer/4.1.0-FREEZE-AND-HANDOFF.md`.
+The legacy compiler remains the default for component generation and the release authorization gate
+remains disabled.
+
+### Optimizer
+
+- Frozen competitive optimizer development for 4.1.0. The production stage matrix is verified as:
+  `none` → none; `basic` → basic-cleaning; `balanced` → basic-cleaning + numeric; `aggressive` →
+  balanced + safe-path (precision 2) + attribute-cleanup; `maximum` → balanced + safe-path
+  (precision 1) + attribute-cleanup.
+- Recorded the measured benchmark corpus result on `pr-g2b2-main` (606 fixtures). SVGer aggregate
+  reduction is 39.02 % (aggressive) / 37.73 % (maximum); SVGO reports 48.21 % (default) /
+  58.39 % (precision 2). Both aggregate and median favor SVGO; SVGer does not outperform SVGO on this
+  corpus.
+- Deferred the in-progress safe-path equivalence-gate rewrite (preserved on a stash) and the remaining
+  optimizer roadmap per the 4.1.0 freeze. See `docs/optimizer/4.1.0-FREEZE-AND-HANDOFF.md`.
 
 ### Added
 

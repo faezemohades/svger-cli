@@ -26,7 +26,7 @@
 | CPU | AMD Ryzen 9 7845HX (24 threads) |
 | RAM | 33 GB |
 | OS | Linux 6.12.112-1-MANJARO |
-| SVGer wiring under test | `basic-cleaning` + `numeric` stages only (mirrors `SVGProcessor.createOptimizer`) |
+| SVGer wiring under test | At the time of this recording: `basic-cleaning` + `numeric` stages only. The current production wiring is broader — see [`4.1.0-FREEZE-AND-HANDOFF.md`](./4.1.0-FREEZE-AND-HANDOFF.md) §3. |
 
 SVGO is installed in a **separate** environment with `npm install svgo@4.1.0
 --no-save --no-package-lock`. It is never added to svger-cli's dependencies, and

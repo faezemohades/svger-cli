@@ -45,40 +45,39 @@ silently dropped on one entry point and honored on another.
 
 ## Optimization levels
 
-The default is `basic`. The level selects an `OptConfig` (`getDefaultOptConfig` in
-`src/optimizers/types.ts`) **and** which pipeline stages run (`createOptimizer` in
-`src/processors/svg-processor.ts`). The component-generation path currently registers only the
-`basic-cleaning` and `numeric` stages; several cleaners and the richer stages (path merging, group
-collapsing, shape conversion, transform baking, path simplification) are present in the codebase but
-are **not wired into this pipeline**. This document describes the behavior you actually get, which
-was verified against the built `dist/` (see "What is and is not claimed" and the probe below) — not
-the aspirational `OptConfig` flags.
+The component-generation default is `basic`. The level selects an `OptConfig`
+(`getDefaultOptConfig` in `src/optimizers/types.ts`) **and** which pipeline stages run via the
+single authoritative wiring in `src/optimizers/production-optimizer.ts`
+(`registerStandardStages` / `createProductionOptimizer`), shared by the processor and the benchmark
+harness. (The standalone `optimize` command defaults to `balanced`.) Structural cleaners that are
+present in the codebase but not in this matrix — path merging, shape conversion, transform baking,
+path simplification by tolerance — are **not wired into the production pipeline**.
 
-| Level             | Pipeline stages              | Observable effect (measured)                                                                                                                                                       |
-| ----------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `none`            | none registered              | **Byte-preserving.** XML declaration, comments, whitespace, and full numeric precision are all kept. Use for exact source preservation/debugging.                                  |
-| `basic` (default) | `basic-cleaning` + `numeric` | Removes the XML declaration and comments, normalizes formatting whitespace, shortens hex colors (`#ffffff` → `#fff`), and rounds numeric attribute values to **3 decimal places**. |
-| `balanced`        | `basic-cleaning` + `numeric` | Identical output to `basic` for the current pipeline (the `balanced`-only `OptConfig` flags such as hidden-element removal are not applied by the basic cleaners).                 |
-| `aggressive`      | `basic-cleaning` + `numeric` | Same cleaning as `basic`, but numeric attribute values are rounded to **2 decimal places**.                                                                                        |
-| `maximum`         | `basic-cleaning` + `numeric` | Same cleaning as `basic`, but numeric attribute values are rounded to **1 decimal place**.                                                                                         |
+| Level             | Registered stages                                                       | Observable effect                                                                                                                                    |
+| ----------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `none`            | none                                                                    | **Byte-preserving.** XML declaration, comments, whitespace, and full numeric precision are all kept. Use for exact source preservation/debugging.   |
+| `basic`           | `basic-cleaning`                                                        | Removes the XML declaration and comments and normalizes formatting whitespace.                                                                        |
+| `balanced`        | `basic-cleaning`, `numeric`                                             | Adds `numeric` attribute handling (rounds numeric attributes; see note below).                                                                         |
+| `aggressive`      | `basic-cleaning`, `numeric`, `safe-path` (precision 2), `attribute-cleanup` | Adds geometry-gated path rewriting at **nominal path precision 2**, hex shortening, provably-redundant default presentation attribute removal, and empty-group collapse. |
+| `maximum`         | `basic-cleaning`, `numeric`, `safe-path` (precision 1), `attribute-cleanup` | Same stages as `aggressive` but `safe-path` at **nominal path precision 1**.                                                                          |
 
-> **Precision applies to numeric attributes, not path data.** The `numeric` stage transforms
-> attribute values (e.g. `x`, `y`, `width`, `cx`, `r`, `viewBox`) but deliberately leaves the path
-> `d` attribute untouched, because rounding path coordinates independently of a path-aware
-> simplifier can deform geometry. Measured on the built `dist/`: `<path d="M1.23456 …">` is
-> unchanged at every level, while `<rect x="1.23456">` becomes `1.235` / `1.23` / `1.2` at
-> `basic` / `aggressive` / `maximum` respectively. To round path data you must add the (currently
-> unregistered) `pathOptimizationStage`, which is off by default at every level.
+> **`maximum` is not guaranteed to be the smallest.** On the 606-fixture corpus `maximum` improves
+> the per-fixture *median* over `aggressive` while producing slightly *more* aggregate bytes. Choose
+> a level by measuring your own fixtures, not by assuming a strict size ordering.
 
-Example (built `dist/`, input `width="10.123456" fill="#ffffff"` plus an XML declaration and a
-comment):
+> **`safe-path` is geometry-gated and fail-closed.** It edits `<path d>` in place via admitted
+> source spans (never the lossy tree parser) and applies an equivalence gate bounded by a
+> deterministic work budget; when equivalence cannot be certified it retains the original admitted
+> path. See [`docs/optimizer/4.1.0-FREEZE-AND-HANDOFF.md`](./optimizer/4.1.0-FREEZE-AND-HANDOFF.md).
+> The `numeric` stage rounds attribute values such as `x`, `y`, `width`, `cx`, `r`, and `viewBox`;
+> it does not round path `d` coordinates (that is the job of `safe-path` at `aggressive`+).
 
 ```text
-none       | <?xml version="1.0"?><!-- c --><svg ...><rect width="10.123456" ... fill="#ffffff"/>...</svg>
-basic      | <svg ...><rect width="10.123" ... fill="#fff"/>...</svg>
-balanced   | <svg ...><rect width="10.123" ... fill="#fff"/>...</svg>
-aggressive | <svg ...><rect width="10.12" ... fill="#fff"/>...</svg>
-maximum    | <svg ...><rect width="10.1" ... fill="#fff"/>...</svg>
+none       | <?xml version="1.0"?><!-- c --><svg ...><rect width="10.123456" fill="#ffffff"/></svg>
+basic      | <svg ...><rect width="10.123456" fill="#ffffff"/></svg>      (cleaning only)
+balanced   | <svg ...><rect width="10.123" fill="#ffffff"/></svg>         (numeric rounding)
+aggressive | <svg ...><rect width="10.12" fill="#fff"/></svg>              (+ safe-path, attribute cleanup)
+maximum    | <svg ...><rect width="10.1" fill="#fff"/></svg>               (safe-path precision 1)
 ```
 
 The security re-scan (see [SVG Input Security Policy](./phase0-svg-input-security.md)) runs on
@@ -87,17 +86,19 @@ content.
 
 ## Which level should I use?
 
-- **`basic`** — the default and the recommended choice. Removes comments/declaration, normalizes
-  formatting, shortens colors, and rounds coordinates to a safe 3 decimals while preserving
-  geometry.
-- **`balanced`** — currently produces the same output as `basic`; kept for forward compatibility as
-  additional balanced-level stages are wired in.
-- **`aggressive`** — identical cleaning to `basic` but with 2-decimal coordinate rounding. Slightly
-  smaller output; review path-heavy artwork where sub-hundredth precision matters.
-- **`maximum`** — identical cleaning to `basic` but with 1-decimal coordinate rounding. Smallest
-  numeric payload; review output before shipping where exact geometry matters (logos, fine detail,
-  small viewBox scales).
+- **`basic`** — the component-generation default and the conservative choice. Cleaning only;
+  geometry is untouched.
+- **`balanced`** — the standalone `optimize` default. Adds numeric attribute rounding (safe for
+  attributes, path `d` is left alone).
+- **`aggressive`** — adds geometry-gated `safe-path` (nominal precision 2) and attribute cleanup.
+  Larger reductions; review path-heavy artwork. See the [freeze/handoff record](./optimizer/4.1.0-FREEZE-AND-HANDOFF.md).
+- **`maximum`** — same stages as `aggressive` with `safe-path` at nominal precision 1. Improves the
+  per-fixture median but is **not guaranteed** to be the smallest in aggregate; review output where
+  exact geometry matters (logos, fine detail, small viewBox scales).
 - **`none`** — bit-exact preservation of the source document structure; use only for debugging.
+
+For **fidelity-sensitive artwork**, prefer `basic` or `balanced`, keep the original SVG files in
+version control, and validate the generated output in a real renderer before shipping.
 
 ## Reproducible comparison procedure
 
@@ -145,15 +146,20 @@ compiler comparisons; reuse its conventions when producing a public report.
 
 These are known, deliberate limitations of the current optimizer and comparison approach:
 
-- **Fewer deformations than SVGO.** The component pipeline applies only the `basic-cleaning` and
-  `numeric` stages. Structural reductions common to SVGO presets (path merging, group collapsing,
-  shape-to-path conversion, transform baking, path simplification by tolerance) are implemented in
-  the codebase but are **not** applied during component generation. Expect smaller size deltas than
-  an SVGO preset would produce on path-heavy inputs; this is intentional because those transforms
-  carry higher geometry-fidelity risk.
-- **Precision-only level separation.** Beyond `basic`, levels differ only in numeric rounding
-  precision (3 → 2 → 1 decimals). There is no additional structural optimization at higher levels in
-  the current pipeline.
+- **Fewer deformations than SVGO.** The production pipeline applies `basic-cleaning`, `numeric`,
+  and (at `aggressive`/`maximum`) `safe-path` + `attribute-cleanup` (see the matrix above).
+  Structural reductions common to SVGO presets (path merging, shape-to-path conversion, transform
+  baking, path simplification by tolerance) are implemented in the codebase but are **not** applied
+  during component generation. Expect smaller size deltas than an SVGO preset would produce on
+  path-heavy inputs; this is intentional because those transforms carry higher geometry-fidelity risk.
+- **Levels differ by stages, not just precision.** `basic` → `balanced` adds `numeric`;
+  `balanced` → `aggressive` adds `safe-path` (precision 2) + `attribute-cleanup`; `maximum` differs
+  from `aggressive` only in `safe-path` precision (1). Higher levels are not a guaranteed size
+  ordering — measure per fixture.
+- **Measured corpus result.** On the 606-fixture baseline corpus SVGer `maximum` achieved a 37.73 %
+  aggregate raw reduction and a 47.91 % per-fixture median, versus SVGO 4.1.0 default 48.21 %
+  aggregate / 46.13 % median. SVGer does not currently beat SVGO overall. Full method and figures:
+  [freeze/handoff record](./optimizer/4.1.0-FREEZE-AND-HANDOFF.md#4-measured-results-verified-against-committed-artifacts).
 - **No bundled SVGO.** SVGER-CLI cannot be compared to a version of SVGO it does not ship. You must
   install SVGO separately and record its version and plugin config; comparisons are only meaningful
   when both tools are pinned and run on identical fixtures.
