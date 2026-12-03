@@ -276,6 +276,10 @@ const releasePolicy = JSON.parse(
     'utf8'
   )
 );
-assert.equal(releasePolicy.publishingAuthorized, false);
+// SEC-INC-001 is RESOLVED (owner attestation 2026-12-03); publication is
+// authorized. The policy must reflect the authorized state.
+assert.equal(releasePolicy.schemaVersion, 1);
+assert.equal(releasePolicy.publishingAuthorized, true);
+assert.equal(releasePolicy.authorization?.incidentStatus, 'RESOLVED');
 
 console.log('Local evaluation contract passed without executing benchmarks.');

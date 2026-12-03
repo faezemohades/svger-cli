@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { promises as fs } from 'node:fs';
+import fsSync, { promises as fs } from 'node:fs';
+import os from 'node:os';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,14 +35,102 @@ const releasePolicy = JSON.parse(
     'utf8'
   )
 );
-assert.equal(releasePolicy.publishingAuthorized, false);
-const releaseAuthorization = spawnSync(
-  process.execPath,
-  [path.join(repositoryRoot, 'scripts/check-release-authorization.mjs')],
-  { cwd: repositoryRoot, encoding: 'utf8' }
+// SEC-INC-001 is RESOLVED (owner attestation 2026-12-03); publication is
+// authorized. The policy must record the authorized state and the guard must
+// pass naturally for it.
+assert.equal(releasePolicy.schemaVersion, 1);
+assert.equal(releasePolicy.publishingAuthorized, true);
+assert.equal(releasePolicy.authorization?.incidentStatus, 'RESOLVED');
+
+const guardPath = path.join(
+  repositoryRoot,
+  'scripts/check-release-authorization.mjs'
 );
-assert.equal(releaseAuthorization.status, 1);
-assert.match(releaseAuthorization.stderr, /SEC-INC-001/u);
+const runGuard = env => {
+  const result = spawnSync(process.execPath, [guardPath], {
+    cwd: repositoryRoot,
+    encoding: 'utf8',
+    env: { ...process.env, ...env },
+  });
+  return result;
+};
+
+// The real policy authorizes publication: the guard exits 0.
+const releaseAuthorization = runGuard();
+assert.equal(
+  releaseAuthorization.status,
+  0,
+  `authorized policy must pass the guard; stderr: ${releaseAuthorization.stderr}`
+);
+assert.match(
+  releaseAuthorization.stdout,
+  /Release authorization is enabled/u
+);
+
+// FAIL-CLOSED coverage: the guard must reject every un-authorized / invalid
+// policy. Fixtures are written to a temp dir and passed via RELEASE_POLICY_PATH
+// so the real policy file is never mutated.
+const tempDir = fsSync.mkdtempSync(
+  path.join(os.tmpdir(), 'svger-release-policy-')
+);
+const writeFixture = (name, contents) => {
+  const file = path.join(tempDir, name);
+  fsSync.writeFileSync(file, contents);
+  return file;
+};
+try {
+  const failClosedCases = [
+    {
+      label: 'unauthorized (publishingAuthorized:false)',
+      file: writeFixture(
+        'unauthorized.json',
+        JSON.stringify({
+          schemaVersion: 1,
+          publishingAuthorized: false,
+          blocker: 'SEC-INC-001: test fixture hold',
+        })
+      ),
+      stderr: /SEC-INC-001/u,
+    },
+    {
+      label: 'wrong schemaVersion',
+      file: writeFixture(
+        'wrong-schema.json',
+        JSON.stringify({ schemaVersion: 2, publishingAuthorized: true })
+      ),
+      stderr: /disabled/u,
+    },
+    {
+      label: 'missing publishingAuthorized field',
+      file: writeFixture(
+        'missing-field.json',
+        JSON.stringify({ schemaVersion: 1 })
+      ),
+      stderr: /disabled/u,
+    },
+    {
+      label: 'malformed JSON',
+      file: writeFixture('malformed.json', '{ not valid json ]'),
+      stderr: /missing or malformed/u,
+    },
+    {
+      label: 'missing policy file',
+      file: path.join(tempDir, 'does-not-exist.json'),
+      stderr: /missing or malformed/u,
+    },
+  ];
+  for (const { label, file, stderr } of failClosedCases) {
+    const result = runGuard({ RELEASE_POLICY_PATH: file });
+    assert.equal(
+      result.status,
+      1,
+      `guard must fail closed for ${label}; got status ${result.status}`
+    );
+    assert.match(result.stderr, stderr, `stderr mismatch for ${label}`);
+  }
+} finally {
+  fsSync.rmSync(tempDir, { recursive: true, force: true });
+}
 
 // Active workflows must have read-only defaults and immutable third-party code.
 for (const file of activeWorkflows) {

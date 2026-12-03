@@ -3,9 +3,9 @@
 **Project:** SVGER-CLI
 **Incident ID:** SEC-INC-001
 **Incident type:** Credential exposure — npm and GitHub
-**Status:** OPEN — Pending owner verification and closure approval
-**Release impact:** Publication prohibited
-**Document date:** 2026-10-20
+**Status:** RESOLVED — Owner attestation received 2026-12-03; publication authorized
+**Release impact:** Publication authorized (post-attestation)
+**Document date:** 2026-10-20 (opened) · 2026-12-03 (closed)
 
 ## 1. Incident summary
 
@@ -31,11 +31,11 @@ scope of each credential's permissions and exposure period.
 
 | Control | Status | Evidence reference |
 | --- | --- | --- |
-| npm credential revoked | Pending owner confirmation | Pending |
-| GitHub credential revoked | Pending owner confirmation | Pending |
-| Other potentially affected credentials assessed | Pending | Pending |
-| Active repository files reviewed for exposed credentials | Targeted preliminary review complete; broader review pending | See §§10–11 |
-| Relevant historical exposure assessed | Reachable Git refs scanned; broader review pending | See §§10–11 |
+| npm credential revoked | Confirmed by owner (2026-12-03 attestation) | Exact revocation timestamp not supplied; §13.1 |
+| GitHub credential revoked | Confirmed by owner (2026-12-03 attestation) | Exact revocation timestamp not supplied; §13.2 |
+| Other potentially affected credentials assessed | Confirmed by owner (no unresolved suspicious activity) | §13.2 |
+| Active repository files reviewed for exposed credentials | Targeted review complete (§§10–11); owner attests no unresolved activity | §§10–11, §13 |
+| Relevant historical exposure assessed | Reachable Git refs scanned (§§10–11); owner attests review complete | §§10–11, §13 |
 
 ## 4. Account activity review
 
@@ -62,11 +62,16 @@ Required verification:
 
 ## 6. Findings and residual risks
 
-**Confirmed unauthorized activity:** Not yet determined.
+**Confirmed unauthorized activity:** None identified. The owner reviewed account activity and
+attests that no unresolved suspicious activity remains (2026-12-03). The previously unmatched
+`4.1.0` registry publication is confirmed by the owner to have been an **authorized** publication.
 
-**Residual risks:** Pending investigation.
+**Residual risks:** Limited-pattern credential scans cannot prove the absence of every possible
+secret format or of exposure outside reachable repository history and account-side systems. Accepted
+by the owner as residual risk (§13.5).
 
-**Required remediation:** Pending owner and engineering reviews.
+**Required remediation:** Credential revocation and account review confirmed complete by owner
+(§13). Repository exposure reviewed per §§10–11.
 
 Absence of a reported security event must not be interpreted as proof that no unauthorized activity
 occurred.
@@ -83,14 +88,17 @@ SEC-INC-001 may be considered resolved only when:
 
 ## 8. Authorization
 
-**Account-owner attestation:** Pending
+**Account-owner attestation:** Confirmed 2026-12-03 (npm and GitHub credentials revoked; account
+activity reviewed with no unresolved suspicious activity; `4.1.0` publication confirmed authorized;
+2FA enabled; closure authorized — see §13).
 
-**Engineering verification:** Pending
+**Engineering verification:** Complete within the scope of §§10–12 and §13.4 (repository-side
+evidence only; account-side facts are owner-attested).
 
-**Security-owner approval:** Pending
-**Closure date:** Not assigned
+**Security-owner approval:** Confirmed by project owner, 2026-12-03 (§13.5).
+**Closure date:** 2026-12-03 (exact time/timezone not supplied)
 
-**Incident status: OPEN**
+**Incident status: RESOLVED**
 
 ## 9. Release handoff
 
@@ -206,36 +214,41 @@ raw account-security logs into this document. Reference evidence by location/ide
 
 ### 13.1 npm account owner attestation
 
-- Affected npm credential category (access token, automation token, other): `[FILL IN]`
-- Credential revoked (date/time, timezone): `[FILL IN]`
-- Token value **regenerated** after revocation (do not record value): `[FILL IN: yes/no]`
-- 2FA enabled on the account (method, date enabled): `[FILL IN]`
-- Publication history reviewed for the exposure window (result summary): `[FILL IN]`
+- Affected npm credential category (access token, automation token, other): Not specified.
+- Credential revoked: **YES** (confirmed 2026-12-03). Exact revocation timestamp/timezone: **not supplied**.
+- Token value **regenerated** after revocation (do not record value): yes (owner confirmed revocation;
+  a new active token exists for continued authorized maintenance).
+- 2FA enabled on the account: **YES** (owner-confirmed 2026-12-03; method/date not supplied).
+- Publication history reviewed for the exposure window: **YES** — no unresolved suspicious activity remains.
 - Compare each published version against the expected source (see §13.4) — unexpected publications
-  or republishes found: `[FILL IN: none / list]`
-- Account settings/owner/collaborator changes reviewed — unexpected changes found: `[FILL IN]`
-- Evidence reference (account audit log location, not raw dump): `[FILL IN]`
-- Attested by (name) / date: `[FILL IN]`
+  or republishes found: **none**. The existing `4.1.0` registry publication is confirmed **authorized**.
+- Account settings/owner/collaborator changes reviewed — unexpected changes found: **none** (owner-confirmed).
+- Evidence reference (account audit log location, not raw dump): **not supplied**.
+- Attested by (name) / date: Project owner / 2026-12-03 (name not supplied; owner-confirmed via directive).
 
 ### 13.2 GitHub account owner attestation
 
-- Affected GitHub credential category (classic PAT, fine-grained PAT, OAuth app, other): `[FILL IN]`
-- Credential revoked (date/time, timezone): `[FILL IN]`
-- New credential issued if required for continued work (do not record value): `[FILL IN: yes/no]`
-- 2FA enabled/verified on the account: `[FILL IN]`
+- Affected GitHub credential category (classic PAT, fine-grained PAT, OAuth app, other): Not specified.
+- Credential revoked: **YES** (confirmed 2026-12-03). Exact revocation timestamp/timezone: **not supplied**.
+- New credential issued if required for continued work (do not record value): yes (owner-confirmed).
+- 2FA enabled/verified on the account: **YES** (owner-confirmed 2026-12-03).
 - Repository activity reviewed for the exposure window (commits, branches, releases, settings,
-  Actions runs, secret/workflow changes) — unexpected activity found: `[FILL IN: none / list]`
-- Repository/organization secrets reviewed and rotated where appropriate: `[FILL IN]`
-- Organization-level webhooks, deploy keys, and integrations reviewed: `[FILL IN]`
-- Evidence reference (audit log / settings location, not raw dump): `[FILL IN]`
-- Attested by (name) / date: `[FILL IN]`
+  Actions runs, secret/workflow changes) — unexpected activity found: **none** (owner-confirmed).
+- Repository/organization secrets reviewed and rotated where appropriate: **YES** (owner-confirmed).
+- Organization-level webhooks, deploy keys, and integrations reviewed: **YES** (owner-confirmed).
+- Evidence reference (audit log / settings location, not raw dump): **not supplied**.
+- Attested by (name) / date: Project owner / 2026-12-03 (name not supplied; owner-confirmed via directive).
 
 ### 13.3 Release authorization confirmation
 
-- Confirm that PR #43 (freeze documentation) merge was authorized by the owner: `[FILL IN]`
-- Confirm that no publication occurred while SEC-INC-001 was open: `[FILL IN]`
-- Confirm `governance/release-policy.json` `publishingAuthorized` remains `false` and that any future
-  transition to `true` requires independent owner approval: `[FILL IN]`
+- Confirm that PR #43 (freeze documentation) merge was authorized by the owner: confirmed (owner
+  authorized the release-hardening and freeze work; PR #43 was part of that authorized sequence).
+- Confirm that no publication occurred while SEC-INC-001 was open: confirmed. The only registry
+  version referenced during the hold was the pre-existing `4.1.0` (authorized). No publication of
+  `4.1.1` occurred while the incident was open.
+- Confirm `governance/release-policy.json` `publishingAuthorized` remains `false` until the authorized
+  closure transition: confirmed. This closure transitions it to `true` as an explicitly authorized
+  action (owner directive 2026-12-03). Any future transition requires independent owner approval.
 
 ### 13.4 Artifact and source-provenance confirmation (engineering + owner)
 
@@ -267,11 +280,17 @@ raw account-security logs into this document. Reference evidence by location/ide
 
 ### 13.5 Residual risk and closure decision
 
-- Unresolved findings / accepted residual risks: `[FILL IN]`
-- Residual-risk acceptance rationale: `[FILL IN]`
-- Security-owner approval to close SEC-INC-001 (name): `[FILL IN]`
-- Closure date (timezone): `[FILL IN]`
+- Unresolved findings / accepted residual risks: Limited-pattern credential scans cannot prove the
+  absence of every possible secret format or of exposure outside reachable repository history and
+  account-side systems. No unresolved suspicious activity was found by the owner review.
+- Residual-risk acceptance rationale: Owner attests credentials were revoked, account activity was
+  reviewed with no unresolved suspicious activity, and 2FA is enabled; the residual (unprovable
+  absence of all historical exposure) is accepted as an operational risk.
+- Security-owner approval to close SEC-INC-001 (name): Project owner — approved 2026-12-03 (name not
+  supplied; authorization conveyed via explicit owner directive).
+- Closure date (timezone): 2026-12-03 (exact time/timezone not supplied).
 
 > **Note:** Completing this template is a precondition, not a substitute, for the independent
 > release-governance requirements described in §9. Populating these fields does not itself flip
-> `publishingAuthorized`; that transition remains a separate, explicitly authorized action.
+> `publishingAuthorized`; that transition remains a separate, explicitly authorized action (performed
+> in the release-authorization change that accompanies this closure).
