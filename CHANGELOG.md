@@ -5,6 +5,42 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.1.1] — release hardening (prepared 2026-12-03, not published)
+
+Release-preparation candidate on branch `release/4.1.1-hardening`, prepared from the frozen `main`
+baseline `71eb49d`. **Not published.** Publication remains blocked by SEC-INC-001 and the disabled
+release-authorization gate (`governance/release-policy.json` `publishingAuthorized: false`); this
+entry records the source-level hardening and does not authorize any npm operation. This version is
+intended to supersede the unmatched `4.1.0` registry publication under incident governance.
+
+### Security
+
+- Contained SEC-INC-001 Finding 2 (arc equivalence tolerance). The `safe-path` optimizer's
+  `arcsEqual` check now requires a **bit-identical** arc descriptor (endpoints, radii, rotation, and
+  large-arc/sweep flags must all match exactly). Any sub-tolerance arc perturbation is rejected and
+  the original path is preserved (fail-closed) rather than silently rewritten. Added regression tests
+  under `src/__tests__/safe-path-optimizer.test.ts` covering rejected radius/rotation/endpoint
+  changes, accepted identical arcs, and exact preservation of fractional arcs.
+- Contained SEC-INC-001 Finding 1 (traversal-order polyline equivalence). A re-audit against the
+  compiled `dist` reproduced the counterexample `M0 0L10 0L10 10L0 10` vs
+  `M0 0L10 10L10 0L0 0L0 10` (a square retraced by a diagonal-first route over the same point set):
+  the pre-fix gate returned `true`. The earlier release-preparation note that Finding 1 "was already
+  contained in `main`" was **incorrect** and is retracted; both the symmetric-Hausdorff and
+  reversal-vertex certificates are set-based and cannot see a traversal-order change on unequal-length
+  reduced chains. The fix adds an **ordered-subsequence certificate** to the unequal-length branch of
+  `straightGroupsEquivalent`: the shorter reduced chain must appear, in order, as a subsequence of the
+  longer chain (greedy forward match, exact, work-budgeted, fail-closed). A legitimate merge/re-split
+  only removes monotone-collinear interior vertices, so its surviving vertices remain an ordered
+  subsequence and still pass. Added regressions under `src/__tests__/safe-path-monotonicity.test.ts`
+  (rejected diagonal-first square, accepted order-preserving re-splits, production never emits the
+  reordered route).
+
+### Changed
+
+- Bumped package version to `4.1.1` (`package.json`, `package-lock.json`, and the
+  `src/utils/package-info.ts` fallback). The migration toolkit now stamps the config `version` from
+  the package version instead of a hard-coded literal, preventing future version drift.
+
 ## [Unreleased] — planned 4.1.0 (registry status reconciled 2026-12-03)
 
 This section describes the current development branch. The npm registry lists `svger-cli@4.1.0` as a

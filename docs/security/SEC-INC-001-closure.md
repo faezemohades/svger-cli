@@ -195,3 +195,76 @@ exposure.
 No release authorization, publishing guard, package allowlist, or unrelated README/package-report
 change was modified as part of this handoff. Publication remains prohibited pending incident closure
 and the independent release-governance requirements in §9.
+
+## 13. Owner attestation template — 2026-12-03
+
+This section is a **fill-in template**. It must be completed and signed by the accountable account
+owners and security owner before SEC-INC-001 can be marked RESOLVED. The engineering team cannot
+verify account-side facts; only the account owners can attest to them. Do **not** pre-fill these
+fields with unverified statements, and do **not** paste credentials, token values, session data, or
+raw account-security logs into this document. Reference evidence by location/identifier only.
+
+### 13.1 npm account owner attestation
+
+- Affected npm credential category (access token, automation token, other): `[FILL IN]`
+- Credential revoked (date/time, timezone): `[FILL IN]`
+- Token value **regenerated** after revocation (do not record value): `[FILL IN: yes/no]`
+- 2FA enabled on the account (method, date enabled): `[FILL IN]`
+- Publication history reviewed for the exposure window (result summary): `[FILL IN]`
+- Compare each published version against the expected source (see §13.4) — unexpected publications
+  or republishes found: `[FILL IN: none / list]`
+- Account settings/owner/collaborator changes reviewed — unexpected changes found: `[FILL IN]`
+- Evidence reference (account audit log location, not raw dump): `[FILL IN]`
+- Attested by (name) / date: `[FILL IN]`
+
+### 13.2 GitHub account owner attestation
+
+- Affected GitHub credential category (classic PAT, fine-grained PAT, OAuth app, other): `[FILL IN]`
+- Credential revoked (date/time, timezone): `[FILL IN]`
+- New credential issued if required for continued work (do not record value): `[FILL IN: yes/no]`
+- 2FA enabled/verified on the account: `[FILL IN]`
+- Repository activity reviewed for the exposure window (commits, branches, releases, settings,
+  Actions runs, secret/workflow changes) — unexpected activity found: `[FILL IN: none / list]`
+- Repository/organization secrets reviewed and rotated where appropriate: `[FILL IN]`
+- Organization-level webhooks, deploy keys, and integrations reviewed: `[FILL IN]`
+- Evidence reference (audit log / settings location, not raw dump): `[FILL IN]`
+- Attested by (name) / date: `[FILL IN]`
+
+### 13.3 Release authorization confirmation
+
+- Confirm that PR #43 (freeze documentation) merge was authorized by the owner: `[FILL IN]`
+- Confirm that no publication occurred while SEC-INC-001 was open: `[FILL IN]`
+- Confirm `governance/release-policy.json` `publishingAuthorized` remains `false` and that any future
+  transition to `true` requires independent owner approval: `[FILL IN]`
+
+### 13.4 Artifact and source-provenance confirmation (engineering + owner)
+
+**Engineering evidence recorded 2026-12-03** (repository environment, Node.js v24.13.1 / npm 11.8.0):
+
+- `npm run package:conformance` packed the v4.1.1 candidate as `svger-cli-4.1.1.tgz`
+  (164 entries, 326,691 packed bytes / 1,258,073 unpacked bytes).
+- Tarball SHA-1 (`shasum`): `97839416559ae4b30d28890203a88fe70a4e5e8a`
+- Tarball SHA-512 (`integrity`):
+  `sha512-79EwavU8EYNR9yBib1WnPA4s4vpFFjbixcxTL5QjItWK+HfCZg4RISsmXvQLxbqObUJ2D9kP53iTKubaH7y3qQ==`
+- Forbidden-content review: **pass** — no `.github/`, `reports/`, `docs/security/`, tests, source
+  tree, source maps, coverage, baselines, compatibility reports, or temporary output in the archive.
+  See `reports/package-conformance-v4.1.1.json`.
+- Budget check: within approved baseline (max entry count 794, max packed bytes 640,623).
+- **Owner action still required:** re-pack the candidate on the machine and account that performs the
+  actual publication, then compare the published artifact's registry `shasum` (SHA-1) and `integrity`
+  (SHA-512) against the values above. The candidate tarball is an engineering artifact only; it
+  has **not** been published.
+
+- For each published registry version, record the source commit (gitHead) and confirm it maps to a
+  reviewed commit: `[FILL IN]`
+
+### 13.5 Residual risk and closure decision
+
+- Unresolved findings / accepted residual risks: `[FILL IN]`
+- Residual-risk acceptance rationale: `[FILL IN]`
+- Security-owner approval to close SEC-INC-001 (name): `[FILL IN]`
+- Closure date (timezone): `[FILL IN]`
+
+> **Note:** Completing this template is a precondition, not a substitute, for the independent
+> release-governance requirements described in §9. Populating these fields does not itself flip
+> `publishingAuthorized`; that transition remains a separate, explicitly authorized action.

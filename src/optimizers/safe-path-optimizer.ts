@@ -1200,6 +1200,47 @@ function reversalsReachedByVertices(
 }
 
 /**
+ * Is `shorter` an ORDER-PRESERVING subsequence of `longer` within `eps`?
+ *
+ * Each vertex of `shorter` must coincide (within `eps`) with a distinct vertex
+ * of `longer`, matched greedily forward so the *order* is preserved. This is a
+ * needed certificate for the unequal-length (merge/re-split) branch of
+ * `straightGroupsEquivalent`: a legitimate merge/re-split of a straight run
+ * yields a shorter chain whose remaining vertices are exactly a subset, in
+ * order, of the longer chain. A traversal-ORDER change — e.g. tracing a square
+ * in a different route so the same point set is visited in a different order
+ * (the SEC-INC-001 Finding 1 counterexample) — is NOT an ordered subsequence of
+ * the reference and is rejected, even though both chains cover the same point
+ * set (so set-Hausdorff alone would wrongly accept it).
+ *
+ * Greedy forward matching is exact for the "is there any order-preserving
+ * embedding" question. Work is charged to the shared budget (fail-closed).
+ */
+function isOrderedSubsequenceWithin(
+  shorter: Array<[number, number]>,
+  longer: Array<[number, number]>,
+  eps: number,
+  work: { count: number; cap: number }
+): boolean {
+  let j = 0;
+  for (const p of shorter) {
+    let matched = false;
+    while (j < longer.length) {
+      work.count++;
+      if (work.count > work.cap) return false;
+      if (near(p, longer[j], eps)) {
+        matched = true;
+        j++;
+        break;
+      }
+      j++;
+    }
+    if (!matched) return false;
+  }
+  return true;
+}
+
+/**
  * The ordered vertices of a straight-run primitive group (the `LINE`s between
  * two barriers, or the whole subpath if there are none). The first vertex is the
  * group's start; each subsequent vertex is a `LINE.to`.
@@ -1214,8 +1255,8 @@ function lineGroupVertices(
 }
 
 /**
- * Compare two *ordered straight polyline* groups under two EXACT certificates
- * (the sound replacement for the old subsampled Hausdorff):
+ * Compare two *ordered straight polyline* groups under EXACT certificates (the
+ * sound replacement for the old subsampled Hausdorff):
  *
  *   (1) **Reversal-vertex coincidence** (`reversalVertices` +
  *       `reversalsReachedByVertices`, both directions) — every backtrack
@@ -1231,8 +1272,25 @@ function lineGroupVertices(
  *       perpendicular excursions that the reversal certificate cannot see
  *       (e.g. `M0 0L10 0.08L30 0` vs its chord), and it is EXACT — no sampling —
  *       so a violation between two vertices can never be skipped.
+ *   (3) **Ordered-subsequence certificate** (`isOrderedSubsequenceWithin`,
+ *       both directions) — the shorter chain's vertices must appear, *in order*,
+ *       as a subsequence of the longer chain's vertices. Certificates (1) and
+ *       (2) are both *set*-based: they accept whenever the two polylines cover
+ *       the same point *set* within the budget, regardless of traversal order.
+ *       That is enough when the routes match, but it wrongly accepts a
+ *       traversal-ORDER change that visits the same set of points in a different
+ *       sequence — the SEC-INC-001 Finding 1 counterexample, where a square is
+ *       retraced by a diagonal-first route (`M0 0L10 0L10 10L0 10` vs
+ *       `M0 0L10 10L10 0L0 0L0 10`): after `reduceLineRun` the two chains have
+ *       *unequal* lengths (4 vs 5), neither has reversal vertices, and every
+ *       vertex of each lies on the other's polyline, so (1)+(2) pass. The
+ *       ordered-subsequence check rejects it because the shorter chain's
+ *       vertices are not an in-order subset of the longer chain. A legitimate
+ *       merge/re-split only *removes* monotone-collinear interior vertices, so
+ *       its surviving vertices ARE an ordered subsequence of the original — that
+ *       case still passes.
  *
- * Both certificates are exact; all work is charged to the shared `work` budget
+ * All certificates are exact; work is charged to the shared `work` budget
  * (fail-closed).
  */
 function straightGroupsEquivalent(
@@ -1263,7 +1321,9 @@ function straightGroupsEquivalent(
   // rounding, so the vertex counts are equal after reduction): compare
   // vertex-to-vertex in order. This is an exact bound (it implies the symmetric
   // Hausdorff is within `eps`, and is itself required for a shape-preserving
-  // correspondence) and runs in O(n).
+  // correspondence) and runs in O(n). Two equal-length chains that match
+  // vertex-for-vertex are, by construction, also an ordered subsequence of each
+  // other, so certificate (3) is satisfied too and no extra check is needed.
   if (va.length === vb.length) {
     work.count += va.length;
     if (work.count > work.cap) return false;
@@ -1272,9 +1332,10 @@ function straightGroupsEquivalent(
     }
     return true;
   }
-  // General path (a legitimate merge/re-split shortens one side): exact
-  // symmetric Hausdorff, every vertex within `eps` of the other polyline. One
-  // side is the reduced (short) chain, so this stays bounded.
+  // General path (a legitimate merge/re-split shortens one side).
+  //
+  // (2) Exact symmetric Hausdorff: every vertex within `eps` of the other
+  // polyline. One side is the reduced (short) chain, so this stays bounded.
   for (const p of va) {
     work.count += vb.length;
     if (work.count > work.cap) return false;
@@ -1285,6 +1346,13 @@ function straightGroupsEquivalent(
     if (work.count > work.cap) return false;
     if (pointPolyDist(p, va) > eps) return false;
   }
+  // (3) Ordered-subsequence certificate, both directions. A legitimate merge
+  // removes only monotone-collinear interior vertices, so the shorter chain is
+  // an in-order subset of the longer. A traversal-ORDER change (same point set,
+  // different route) is not, and is rejected.
+  const shorter = va.length <= vb.length ? va : vb;
+  const longer = va.length <= vb.length ? vb : va;
+  if (!isOrderedSubsequenceWithin(shorter, longer, eps, work)) return false;
   return true;
 }
 
@@ -1304,22 +1372,45 @@ function curvesEqual(
   return true;
 }
 
-/** ARC↔ARC: endpoints within `eps` and exact descriptor (radii/rotation/flags). */
+/**
+ * ARC↔ARC equivalence gate (SEC-INC-001 / Finding 2 containment).
+ *
+ * Containment rationale: difference in a single arc parameter *within* a
+ * coordinate tolerance does NOT bound the rendered geometric deviation. Two
+ * arcs whose radii, rotation, or endpoints differ by less than `eps` can sweep
+ * visibly different curves (e.g. a radius pair just above/below the endpoint
+ * distance crosses the SVG "scale up radii" special case and the drawn arc
+ * changes shape entirely). A tolerance-based comparison therefore cannot
+ * certify arc equivalence.
+ *
+ * To fail closed, an arc is treated as equivalent to the reference only when
+ * its descriptor is **exactly** equal: identical endpoints, radii, rotation and
+ * both flags, bit for bit. Any coordinate rounding or merge that perturbs an
+ * arc — even by less than a tolerance step — is rejected, so the caller keeps
+ * the original admitted path (`optLevel` conservative containment). This is a
+ * deliberate restriction, not a redesign: the rewrite pipeline may still round
+ * and re-encode arcs, but a rounded arc that is not bit-identical to the source
+ * arc will simply not be selected.
+ *
+ * `eps` is retained in the signature for call-site symmetry and future use but
+ * must NOT loosen arc equivalence; the `start`/`end`/descriptor are compared
+ * exactly.
+ */
 function arcsEqual(
   a: { start: [number, number]; end: [number, number]; arc: number[] },
   b: { start: [number, number]; end: [number, number]; arc: number[] },
-  eps: number
+  _eps: number
 ): boolean {
-  if (!near(a.start, b.start, eps)) return false;
-  if (!near(a.end, b.end, eps)) return false;
+  // Endpoints must be bit-identical (an arc endpoint is a positional
+  // coordinate; combined with a differing radius the deviation is unbounded).
+  if (a.start[0] !== b.start[0] || a.start[1] !== b.start[1]) return false;
+  if (a.end[0] !== b.end[0] || a.end[1] !== b.end[1]) return false;
   if (a.arc.length !== b.arc.length) return false;
-  return (
-    Math.abs(a.arc[0] - b.arc[0]) <= eps &&
-    Math.abs(a.arc[1] - b.arc[1]) <= eps &&
-    Math.abs(a.arc[2] - b.arc[2]) <= eps &&
-    a.arc[3] === b.arc[3] &&
-    a.arc[4] === b.arc[4]
-  );
+  // Radii, rotation, and flags must all be bit-identical.
+  for (let k = 0; k < a.arc.length; k++) {
+    if (a.arc[k] !== b.arc[k]) return false;
+  }
+  return true;
 }
 
 /**

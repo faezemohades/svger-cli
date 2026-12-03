@@ -208,6 +208,66 @@ describe('safe-path-optimizer: optimization output', () => {
 });
 
 /**
+ * SEC-INC-001 / Finding 2 containment: an arc is equivalent to the reference
+ * only when its descriptor is bit-identical. A parameter difference *within* a
+ * tolerance does not bound the rendered geometric deviation, so the gate must
+ * reject it (fail closed) rather than round/perturb arcs.
+ */
+describe('safe-path-optimizer: arc equivalence containment (SEC-INC-001 Finding 2)', () => {
+  it('rejects an arc whose radius differs sub-tolerance', () => {
+    expect(
+      pathsEquivalent(
+        parsePathData('M0 0A5 5 0 0 1 10 10')!,
+        parsePathData('M0 0A5.005 5 0 0 1 10 10')!,
+        0.02
+      )
+    ).toBe(false);
+  });
+
+  it('rejects an arc whose rotation differs sub-tolerance', () => {
+    expect(
+      pathsEquivalent(
+        parsePathData('M0 0A5 5 0 0 1 10 10')!,
+        parsePathData('M0 0A5 5 0.5 0 1 10 10')!,
+        0.02
+      )
+    ).toBe(false);
+  });
+
+  it('rejects an arc whose endpoint differs sub-tolerance', () => {
+    expect(
+      pathsEquivalent(
+        parsePathData('M0 0A5 5 0 0 1 10 10')!,
+        parsePathData('M0 0A5 5 0 0 1 10.01 10')!,
+        0.02
+      )
+    ).toBe(false);
+  });
+
+  it('accepts a bit-identical arc (representation-only form)', () => {
+    expect(
+      pathsEquivalent(
+        parsePathData('M0 0A5 5 0 0 1 10 10')!,
+        parsePathData('M0 0a5 5 0 0 1 10 10')!,
+        0.02
+      )
+    ).toBe(true);
+  });
+
+  it('preserves a fractional arc exactly instead of rounding it', () => {
+    // A fractional arc endpoint that would round under precision 2 must keep
+    // the source values (only representation-only savings are permitted).
+    const input = 'M0.123 0.123 A5.5 5.5 0 0 1 10.129 10.131';
+    const out = optimizePathData(input, { precision: 2 }).data;
+    const segs = toAbsoluteSegments(parsePathData(out)!).filter(
+      s => s.type === 'A'
+    );
+    expect(segs.length).toBe(1);
+    expect(segs[0].values).toEqual([5.5, 5.5, 0, 0, 1, 10.129, 10.131]);
+  });
+});
+
+/**
  * PR-D: geometry-preserving path deepening. These assert the *observable*
  * effects of the simplification pass (H/V conversion, zero-length removal,
  * implied-closing-line removal, collinear coalescing) through `optimizePathData`,

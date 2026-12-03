@@ -230,7 +230,7 @@ const packageJson = JSON.parse(
 const lockJson = JSON.parse(
   await readFile(new URL('../../package-lock.json', import.meta.url), 'utf8')
 );
-assert.equal(packageJson.version, '4.1.0');
+assert.equal(packageJson.version, '4.1.1');
 assert.equal(lockJson.version, packageJson.version);
 assert.equal(lockJson.packages[''].version, packageJson.version);
 const readme = await readFile(

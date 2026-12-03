@@ -1392,3 +1392,68 @@ describe('PR-G2B.2 §6: exact-gate regression tests (review response)', () => {
     ).toBeLessThanOrEqual(budget + 1e-6);
   });
 });
+
+/**
+ * SEC-INC-001 Finding 1 — traversal-ORDER containment.
+ *
+ * The set-based certificates (reversal-vertex coincidence + symmetric
+ * Hausdorff) bound the *set* of covered points but not the *order* in which the
+ * pen visits them. A straight run retraced by a different route over the same
+ * point set therefore passed the gate even though the drawn stroke differs in
+ * traversal. The minimal counterexample is a square traced clockwise vs a
+ * diagonal-first route over the same four corners:
+ *
+ *   ref = M0 0 L10 0 L10 10 L0 10          (clockwise square)
+ *   bad = M0 0 L10 10 L10 0 L0 0 L0 10     (diagonal-first, same point set)
+ *
+ * After `reduceLineRun` the chains are unequal length (4 vs 5), neither has a
+ * reversal vertex, and every vertex of each lies on the other's polyline — so
+ * the pre-fix gate returned `true`. The ordered-subsequence certificate rejects
+ * it (the shorter chain is not an in-order subset of the longer).
+ */
+describe('SEC-INC-001 Finding 1: traversal-order containment', () => {
+  const REF = 'M0 0L10 0L10 10L0 10';
+  const BAD = 'M0 0L10 10L10 0L0 0L0 10';
+
+  it('rejects the diagonal-first square traversal (set-equal, order-different)', () => {
+    for (const tol of [1e-9, 1e-6, 0.1]) {
+      expect(pathsEquivalent(parse(REF), parse(BAD), tol)).toBe(false);
+      // Symmetric verdict: argument order does not matter.
+      expect(pathsEquivalent(parse(BAD), parse(REF), tol)).toBe(false);
+    }
+  });
+
+  it('still accepts a legitimate merge/re-split that keeps the traversal order', () => {
+    // Re-splitting a straight edge into two collinear pieces (more vertices) is
+    // an ordered-subsequence relation and must be accepted.
+    expect(
+      pathsEquivalent(parse('M0 0L10 0'), parse('M0 0L5 0L10 0'), 1e-9)
+    ).toBe(true);
+    // Merging mono-collinear interior vertices of an ascending run (fewer
+    // vertices) is also an ordered subsequence and must be accepted.
+    expect(
+      pathsEquivalent(
+        parse('M0 0L5 0L10 0L10 10'),
+        parse('M0 0L10 0L10 10'),
+        1e-9
+      )
+    ).toBe(true);
+    // The same *closed* square route expressed differently (absolute vs
+    // relative) stays accepted: every corner is preserved in the same order.
+    expect(
+      pathsEquivalent(parse(`${REF}Z`), parse('M0 0h10v10h-10z'), 1e-9)
+    ).toBe(true);
+  });
+
+  it('production keeps the original square (does not emit the reordered route)', () => {
+    for (const precision of [0, 1, 2, 3]) {
+      const out = optimizePathData(REF, { precision }).data;
+      // Whatever is emitted must remain trail-order-equivalent to the source,
+      // and never the reordered route.
+      expect(out).not.toBe(BAD);
+      expect(
+        pathsEquivalent(parse(REF), parse(out), gateTolerance(precision))
+      ).toBe(true);
+    }
+  });
+});

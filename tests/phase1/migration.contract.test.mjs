@@ -35,7 +35,7 @@ const migrated = await runMigration({
 assert.equal(migrated.wrote, true);
 assert.equal(migrated.backups.length, 1);
 const config = JSON.parse(await fs.readFile(configPath, 'utf8'));
-assert.equal(config.version, '4.1.0');
+assert.equal(config.version, '4.1.1');
 assert.deepEqual(config.plugins, ['color-replacer']);
 assert.equal(
   await fs.readFile(`${configPath}.svger-v4.bak`, 'utf8'),

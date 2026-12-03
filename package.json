@@ -1,6 +1,6 @@
 {
   "name": "svger-cli",
-  "version": "4.1.0",
+  "version": "4.1.1",
   "description": "Generate React, React Native, Vue, Angular, Svelte, Solid, Preact, Lit, and vanilla components from SVG files.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
