@@ -1,5 +1,13 @@
 {
   "schemaVersion": 1,
-  "publishingAuthorized": false,
-  "blocker": "SEC-INC-001: revoke exposed npm and GitHub tokens and review account activity before enabling publication."
+  "publishingAuthorized": true,
+  "blocker": null,
+  "authorization": {
+    "incident": "SEC-INC-001",
+    "incidentStatus": "RESOLVED",
+    "closureDate": "2026-12-03",
+    "attestationDate": "2026-12-03",
+    "attestedBy": "Project owner",
+    "reference": "docs/security/SEC-INC-001-closure.md"
+  }
 }
