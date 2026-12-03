@@ -22,10 +22,10 @@ remains disabled.
   `none` → none; `basic` → basic-cleaning; `balanced` → basic-cleaning + numeric; `aggressive` →
   balanced + safe-path (precision 2) + attribute-cleanup; `maximum` → balanced + safe-path
   (precision 1) + attribute-cleanup.
-- Recorded the measured benchmark corpus result on `pr-g2b2-main` (606 fixtures). SVGer aggregate
-  reduction is 39.02 % (aggressive) / 37.73 % (maximum); SVGO reports 48.21 % (default) /
-  58.39 % (precision 2). Both aggregate and median favor SVGO; SVGer does not outperform SVGO on this
-  corpus.
+- Recorded the measured benchmark corpus result on `pr-g2b2-main` (606 fixtures). SVGO wins aggregate
+  compression (SVGO default 48.21 % vs SVGer maximum 37.73 %); SVGer maximum has the higher median
+  per-fixture reduction (47.91 % vs SVGO default 46.13 %). These are distinct metrics and SVGer does
+  not beat SVGO on aggregate compression.
 - Deferred the in-progress safe-path equivalence-gate rewrite (preserved on a stash) and the remaining
   optimizer roadmap per the 4.1.0 freeze. See `docs/optimizer/4.1.0-FREEZE-AND-HANDOFF.md`.
 

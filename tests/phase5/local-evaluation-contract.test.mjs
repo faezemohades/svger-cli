@@ -247,7 +247,29 @@ const changelog = await readFile(
   new URL('../../CHANGELOG.md', import.meta.url),
   'utf8'
 );
-assert.match(changelog, /planned 4\.1\.0 \(not published\)/u);
+// The changelog must reflect the registry reconciliation: 4.1.0 is already
+// present on the npm registry as an unmatched publication while the source
+// candidate remains unqualified and publication stays NO-GO.
+assert.match(
+  changelog,
+  /planned 4\.1\.0 \(registry status reconciled/u,
+  'changelog header records the registry-status reconciliation for 4.1.0'
+);
+assert.match(
+  changelog,
+  /The npm registry lists `svger-cli@4\.1\.0` as a\s+published version/u,
+  'changelog distinguishes the published registry artifact from the source candidate'
+);
+assert.match(
+  changelog,
+  /no matching git tag or GitHub\s+release exists/u,
+  'changelog records the unmatched publication (no tag/release) for incident reconciliation'
+);
+assert.match(
+  changelog,
+  /There is \*\*no\*\* authorization to republish 4\.1\.0/u,
+  'changelog preserves the NO-GO decision against republishing 4.1.0'
+);
 const releasePolicy = JSON.parse(
   await readFile(
     new URL('../../governance/release-policy.json', import.meta.url),
