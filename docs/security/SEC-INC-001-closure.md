@@ -241,11 +241,18 @@ raw account-security logs into this document. Reference evidence by location/ide
 
 **Engineering evidence recorded 2026-12-03** (repository environment, Node.js v24.13.1 / npm 11.8.0):
 
-- `npm run package:conformance` packed the v4.1.1 candidate as `svger-cli-4.1.1.tgz`
-  (164 entries, 326,691 packed bytes / 1,258,073 unpacked bytes).
-- Tarball SHA-1 (`shasum`): `97839416559ae4b30d28890203a88fe70a4e5e8a`
+- `npm run package:conformance` packed the **final** v4.1.1 candidate (post Finding 1 containment,
+  from merged `main` `b792f33`) as `svger-cli-4.1.1.tgz`
+  (164 entries, 328,114 packed bytes / 1,262,525 unpacked bytes).
+- Tarball SHA-1 (`shasum`): `ee9a3d1f64759688dc76167bea31f76897c0cedd`
 - Tarball SHA-512 (`integrity`):
-  `sha512-79EwavU8EYNR9yBib1WnPA4s4vpFFjbixcxTL5QjItWK+HfCZg4RISsmXvQLxbqObUJ2D9kP53iTKubaH7y3qQ==`
+  `sha512-J0xPSBNPuDZ5j+CYl5FWqw/b0OyK6H3391VlfKmLMWZg+7yd0xNGisUhUko+2Vk0GNzkWLNdk/gXtrB8E4mdOw==`
+- **Superseded prior measurement (pre-Finding-1-fix):** 326,691 packed bytes / 1,258,073 unpacked
+  bytes, SHA-1 `97839416559ae4b30d28890203a88fe70a4e5e8a`, SHA-512
+  `sha512-79EwavU8EYNR9yBib1WnPA4s4vpFFjbixcxTL5QjItWK+HfCZg4RISsmXvQLxbqObUJ2D9kP53iTKubaH7y3qQ==`.
+  That build did not contain the Finding 1 ordered-subsequence containment and is **not** the
+  release candidate; the values above are authoritative for the final package and match
+  `reports/package-conformance-v4.1.1.json`.
 - Forbidden-content review: **pass** — no `.github/`, `reports/`, `docs/security/`, tests, source
   tree, source maps, coverage, baselines, compatibility reports, or temporary output in the archive.
   See `reports/package-conformance-v4.1.1.json`.
