@@ -5,13 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [4.1.1] — release hardening (prepared 2026-12-03, not published)
+## [4.1.1] — 2026-12-03 (published)
 
-Release-preparation candidate on branch `release/4.1.1-hardening`, prepared from the frozen `main`
-baseline `71eb49d`. **Not published.** Publication remains blocked by SEC-INC-001 and the disabled
-release-authorization gate (`governance/release-policy.json` `publishingAuthorized: false`); this
-entry records the source-level hardening and does not authorize any npm operation. This version is
-intended to supersede the unmatched `4.1.0` registry publication under incident governance.
+**Published to npm as `svger-cli@4.1.1` (`latest`) on 2026-12-03** under the explicit owner
+release-authorization directive following **SEC-INC-001 closure**. The `release:authorization` guard
+(`governance/release-policy.json` `publishingAuthorized: true`, gated by `prepublishOnly`) passed
+naturally before publication; the guard still fails closed on any missing, malformed, or
+non-authorized policy. Publication was performed manually by the authorized maintainer, not via CI.
+
+- **Published artifact:** `svger-cli@4.1.1` — shasum (SHA-1)
+  `ee9a3d1f64759688dc76167bea31f76897c0cedd`, integrity (SHA-512)
+  `sha512-J0xPSBNPuDZ5j+CYl5FWqw/b0OyK6H3391VlfKmLMWZg+7yd0xNGisUhUko+2Vk0GNzkWLNdk/gXtrB8E4mdOw==`,
+  328,114 bytes compressed / 1,262,525 unpacked, 164 entries. Source commit `11e3d62`, tag `v4.1.1`.
+  The tarball is byte-identical to the pre-authorization candidate (same shasum/integrity/size).
+- **Distribution tag:** `latest` → `4.1.1` (supersedes `4.1.0`, which is now an authorized prior
+  release under the reconciled incident scope).
+
+Source-level hardening (prepared 2026-12-03 from the frozen `main` baseline):
 
 ### Security
 
